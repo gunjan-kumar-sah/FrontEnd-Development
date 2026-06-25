@@ -1,0 +1,119 @@
+import javafx.application.Application;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.geometry.*;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+import java.util.Timer;
+import java.util.stream.*;
+import org.apache.pdfbox.pdmodel.*;
+import org.apache.pdfbox.text.PDFTextStripper;
+
+public class OfflineStudentAssistant extends Application {
+
+    TextArea outputArea = new TextArea();
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    // Load offline dictionary
+    Map<String, String> loadDictionary(String filename) throws IOException {
+        Map<String, String> dict = new HashMap<>();
+        List<String> lines = Files.readAllLines(Paths.get(filename));
+        for (String line : lines) {
+            String[] parts = line.split(" - ");
+            if (parts.length == 2)
+                dict.put(parts[0].toLowerCase(), parts[1]);
+        }
+        return dict;
+    }
+
+    // Simple PDF summarizer (extract top 3 longest sentences)
+    String summarizePDF(File file) throws Exception {
+        PDDocument doc = PDDocument.load(file);
+        PDFTextStripper stripper = new PDFTextStripper();
+        String text = stripper.getText(doc);
+        doc.close();
+
+        String[] sentences = text.split("(?<=[.!?])\\s+");
+        return Arrays.stream(sentences)
+                .sorted((a, b) -> b.length() - a.length())
+                .limit(3)
+                .collect(Collectors.joining("\n"));
+    }
+
+    // Set smart reminder
+    void setReminder(String message, int delaySeconds) {
+        new Timer().schedule(new TimerTask() {
+            public void run() {
+                javafx.application.Platform.runLater(() -> {
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION, message);
+                    alert.setHeaderText("Reminder");
+                    alert.showAndWait();
+                });
+            }
+        }, delaySeconds * 1000);
+    }
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        primaryStage.setTitle("Offline AI Student Assistant");
+
+        VBox root = new VBox(10);
+        root.setPadding(new Insets(10));
+
+        Button btnSummarize = new Button("Summarize PDF");
+        Button btnDictionary = new Button("Search Dictionary");
+        Button btnReminder = new Button("Set Reminder");
+
+        TextField wordField = new TextField();
+        wordField.setPromptText("Enter a word...");
+
+        TextField reminderField = new TextField("Reminder message");
+        TextField delayField = new TextField("Delay in seconds");
+
+        // Action: Summarize PDF
+        btnSummarize.setOnAction(e -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Open PDF File");
+            File file = fileChooser.showOpenDialog(primaryStage);
+            if (file != null) {
+                try {
+                    String summary = summarizePDF(file);
+                    outputArea.setText("Summary:\n" + summary);
+                } catch (Exception ex) {
+                    outputArea.setText("Error: " + ex.getMessage());
+                }
+            }
+        });
+
+        // Action: Dictionary Lookup
+        btnDictionary.setOnAction(e -> {
+            try {
+                Map<String, String> dict = loadDictionary("dictionary.txt");
+                String word = wordField.getText().trim().toLowerCase();
+                String meaning = dict.getOrDefault(word, "Word not found in dictionary.");
+                outputArea.setText("Meaning of '" + word + "':\n" + meaning);
+            } catch (IOException ex) {
+                outputArea.setText("Dictionary file not found.");
+            }
+        });
+
+        // Action: Set Reminder
+        btnReminder.setOnAction(e -> {
+            String msg = reminderField.getText();
+            int delay = Integer.parseInt(delayField.getText());
+            setReminder(msg, delay);
+            outputArea.setText("Reminder set for " + delay + " seconds from now.");
+        });
+
+        root.getChildren().addAll(btnSummarize, wordField, btnDictionary, reminderField, delayField, btnReminder, outputArea);
+
+        primaryStage.setScene(new Scene(root, 600, 400));
+        primaryStage.show();
+    }
+}

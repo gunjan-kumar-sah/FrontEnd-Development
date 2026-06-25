@@ -1,0 +1,70 @@
+/* Reset and base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #ffe5ec, #fff3f5);
+  color: #444;
+  text-align: center;
+  padding: 40px;
+  overflow-x: hidden;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  z-index: 1;
+}
+h1 {
+  font-size: 3em;
+  color: #b30059;
+  text-shadow: 1px 1px 2px white;
+}
+p {
+  font-size: 1.2em;
+  margin: 10px 0 30px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1.1em;
+  background: #ff3399;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(255, 51, 153, 0.3);
+}
+
+/* Rakhi Animation */
+.rakhi-animation {
+  width: 200px;
+  height: 200px;
+  margin: 20px auto;
+  border-radius: 50%;
+  border: 10px dashed #ff99cc;
+  animation: spin 6s linear infinite;
+  background: radial-gradient(circle, #ffd6e7 40%, #ff99cc 60%);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Countdown */
+.countdown {
+  margin-top: 40px;
+}
+#timer {
+  font-size: 2em;
+  color: #b30059;
+  margin-top: 10px;
+}

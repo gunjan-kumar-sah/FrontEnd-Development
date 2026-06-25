@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Personality Quiz</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for animations and font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light gray background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* More rounded corners */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Softer shadow */
+            padding: 2.5rem; /* Increased padding */
+            text-align: center;
+            opacity: 0; /* Hidden initially for fade-in */
+            transform: translateY(20px); /* Slightly below for slide-up */
+            animation: fadeInSlideUp 0.7s ease-out forwards;
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-section {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            min-height: 150px; /* Ensure consistent height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .question-section.fade-out {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .question-section.fade-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .option-button {
+            transition: all 0.3s ease;
+        }
+
+        .option-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-button.selected {
+            background-color: #6366f1; /* Indigo 500 */
+            color: white;
+            border-color: #6366f1;
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background-color: #e0e7ff; /* Indigo 100 */
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #4f46e5; /* Indigo 600 */
+            border-radius: 9999px;
+            transition: width 0.4s ease-in-out;
+        }
+
+        .result-section {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.7s ease-out forwards;
+            padding-top: 1rem;
+        }
+
+        .result-section h2 {
+            color: #4f46e5; /* Indigo 600 */
+            font-size: 2.5rem; /* Larger font for type */
+            margin-bottom: 0.5rem;
+        }
+
+        .result-section p {
+            color: #4b5563; /* Gray 700 */
+            line-height: 1.6;
+        }
+
+        .restart-button {
+            transition: all 0.3s ease;
+        }
+
+        .restart-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-5">
+
+    <div id="quizContainer" class="quiz-container">
+        <h1 class="text-4xl font-bold text-gray-800 mb-6">Personality Quiz</h1>
+
+        <div class="progress-bar-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div id="questionSection" class="question-section">
+            <!-- Questions will be loaded here by JavaScript -->
+        </div>
+
+        <div id="resultSection" class="result-section hidden">
+            <h2 id="personalityType" class="text-indigo-600 font-extrabold mb-2"></h2>
+            <p id="personalityDescription" class="text-gray-700 text-lg leading-relaxed"></p>
+            <button id="restartQuizBtn" class="mt-8 px-8 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 restart-button">
+                Restart Quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data: Questions and their impact on personality dimensions
+        // Each option has 'scores' which are added to the total for each dimension.
+        // E/I: Extraversion/Introversion
+        // S/N: Sensing/Intuition
+        // T/F: Thinking/Feeling
+        // J/P: Judging/Perceiving
+        const questions = [
+            {
+                question: "When you go to a party, you are more likely to:",
+                options: [
+                    { text: "Mingle with many different people, even strangers.", scores: { E: 1, I: -1 } },
+                    { text: "Stick with a few people you know well.", scores: { E: -1, I: 1 } }
+                ]
+            },
+            {
+                question: "Which of the following describes you better?",
+                options: [
+                    { text: "Realistic, practical, and grounded.", scores: { S: 1, N: -1 } },
+                    { text: "Imaginative, innovative, and theoretical.", scores: { S: -1, N: 1 } }
+                ]
+            },
+            {
+                question: "When making a decision, you tend to rely more on:",
+                options: [
+                    { text: "Logic, objective facts, and analysis.", scores: { T: 1, F: -1 } },
+                    { text: "Values, personal feelings, and impact on others.", scores: { T: -1, F: 1 } }
+                ]
+            },
+            {
+                question: "You prefer to:",
+                options: [
+                    { text: "Have things organized and planned.", scores: { J: 1, P: -1 } },
+                    { text: "Be flexible and spontaneous.", scores: { J: -1, P: 1 } }
+                ]
+            },
+            {
+                question: "After a long week, you prefer to:",
+                options: [
+                    { text: "Go out with friends and socialize.", scores: { E: 1, I: -1 } },
+                    { text: "Spend quiet time alone or with a close few.", scores: { E: -1, I: 1 } }
+                ]
+            },
+            {
+                question: "When learning something new, you prefer:",
+                options: [
+                    { text: "Step-by-step instructions and practical examples.", scores: { S: 1, N: -1 } },
+                    { text: "Understanding the big picture and abstract concepts.", scores: { S: -1, N: 1 } }
+                ]
+            },
+            {
+                question: "When giving feedback, you are usually:",
+                options: [
+                    { text: "Direct and honest, even if it might seem blunt.", scores: { T: 1, F: -1 } },
+                    { text: "Tactful and considerate of others' feelings.", scores: { T: -1, F: 1 } }
+                ]
+            },
+            {
+                question: "Your approach to tasks is more:",
+                options: [
+                    { text: "Structured and methodical.", scores: { J: 1, P: -1 } },
+                    { text: "Adaptable and open to new information.", scores: { J: -1, P: 1 } }
+                ]
+            },
+            {
+                question: "In a group setting, you are more likely to:",
+                options: [
+                    { text: "Initiate conversations and lead discussions.", scores: { E: 1, I: -1 } },
+                    { text: "Listen carefully and contribute when you have something important to say.", scores: { E: -1, I: 1 } }
+                ]
+            },
+            {
+                question: "You are more interested in:",
+                options: [
+                    { text: "What is real and tangible.", scores: { S: 1, N: -1 } },
+                    { text: "Future possibilities and hidden meanings.", scores: { S: -1, N: 1 } }
+                ]
+            }
+        ];
+
+        // Personality Type Descriptions
+        const personalityTypes = {
+            "ESTJ": "The Executive: Organized, logical, traditional, and dedicated. You are a natural leader who thrives on order and efficiency.",
+            "ESTP": "The Entrepreneur: Energetic, action-oriented, adaptable, and resourceful. You enjoy new experiences and solving problems on the fly.",
+            "ESFJ": "The Consul: Warm, conscientious, cooperative, and popular. You are a social butterfly who genuinely cares about others.",
+            "ESFP": "The Entertainer: Spontaneous, enthusiastic, outgoing, and fun-loving. You live in the moment and love to be the center of attention.",
+            "ISTJ": "The Logistician: Practical, factual, responsible, and reserved. You are a reliable and diligent individual who values integrity.",
+            "ISTP": "The Virtuoso: Observant, analytical, practical, and independent. You are a master of tools and enjoy exploring how things work.",
+            "ISFJ": "The Defender: Dedicated, warm, protective, and responsible. You are a loyal and supportive individual who puts others first.",
+            "ISFP": "The Adventurer: Artistic, charming, sensitive, and flexible. You are a creative soul who enjoys exploring the world through your senses.",
+            "ENTJ": "The Commander: Strategic, decisive, assertive, and natural leaders. You are driven to achieve your goals and inspire others.",
+            "ENFJ": "The Protagonist: Charismatic, inspiring, altruistic, and influential. You are a natural-born leader who champions causes you believe in.",
+            "ENFP": "The Campaigner: Enthusiastic, creative, sociable, and free-spirited. You are a true people-person with a vibrant imagination.",
+            "ENTP": "The Debater: Clever, curious, intellectual, and challenging. You love to explore new ideas and debate different perspectives.",
+            "INTJ": "The Architect: Strategic, independent, analytical, and visionary. You are a master planner with a thirst for knowledge.",
+            "INTP": "The Logician: Logical, innovative, analytical, and curious. You love to explore complex ideas and theories.",
+            "INFJ": "The Advocate: Insightful, compassionate, idealistic, and quiet. You are a deep thinker who strives to make a positive impact.",
+            "INFP": "The Mediator: Idealistic, empathetic, creative, and gentle. You are a compassionate soul who seeks harmony and personal growth."
+        };
+
+        // DOM Elements
+        const quizContainer = document.getElementById('quizContainer');
+        const questionSection = document.getElementById('questionSection');
+        const progressBar = document.getElementById('progressBar');
+        const resultSection = document.getElementById('resultSection');
+        const personalityTypeElement = document.getElementById('personalityType');
+        const personalityDescriptionElement = document.getElementById('personalityDescription');
+        const restartQuizBtn = document.getElementById('restartQuizBtn');
+
+        // Quiz State Variables
+        let currentQuestionIndex = 0;
+        let userScores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+        let selectedOption = null; // To track the currently selected option for styling
+
+        // --- Functions ---
+
+        /**
+         * Loads a question and its options into the DOM.
+         * Applies fade-out/fade-in animation for smooth transitions.
+         */
+        function loadQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                // Fade out current question before loading new one
+                questionSection.classList.add('fade-out');
+                questionSection.classList.remove('fade-in');
+
+                setTimeout(() => {
+                    const q = questions[currentQuestionIndex];
+                    questionSection.innerHTML = `
+                        <h2 class="text-2xl font-semibold text-gray-800 mb-6">${q.question}</h2>
+                        <div class="flex flex-col space-y-4 w-full">
+                            ${q.options.map((option, index) => `
+                                <button
+                                    class="option-button w-full py-3 px-6 bg-gray-50 text-gray-700 rounded-xl border border-gray-200 text-lg font-medium shadow-sm hover:bg-indigo-50 hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50"
+                                    data-option-index="${index}"
+                                >
+                                    ${option.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <button id="nextQuestionBtn" class="mt-8 px-8 py-3 bg-indigo-500 text-white font-semibold rounded-full shadow-md hover:bg-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 opacity-50 cursor-not-allowed" disabled>
+                            Next
+                        </button>
+                    `;
+
+                    // Reset selected option
+                    selectedOption = null;
+
+                    // Add event listeners to new option buttons
+                    document.querySelectorAll('.option-button').forEach(button => {
+                        button.addEventListener('click', handleOptionClick);
+                    });
+
+                    // Add event listener to Next button
+                    document.getElementById('nextQuestionBtn').addEventListener('click', handleNextQuestion);
+
+                    // Update progress bar
+                    updateProgressBar();
+
+                    // Fade in the new question
+                    questionSection.classList.remove('fade-out');
+                    questionSection.classList.add('fade-in');
+                }, 500); // Wait for fade-out to complete
+            } else {
+                // All questions answered, show results
+                showResults();
+            }
+        }
+
+        /**
+         * Handles the click event on an option button.
+         * Updates styling and enables the "Next" button.
+         * @param {Event} event - The click event.
+         */
+        function handleOptionClick(event) {
+            // Remove 'selected' class from previously selected button
+            if (selectedOption) {
+                selectedOption.classList.remove('selected');
+            }
+
+            // Add 'selected' class to the clicked button
+            const clickedButton = event.target;
+            clickedButton.classList.add('selected');
+            selectedOption = clickedButton;
+
+            // Enable the Next button
+            const nextButton = document.getElementById('nextQuestionBtn');
+            nextButton.disabled = false;
+            nextButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextButton.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+        }
+
+        /**
+         * Handles the click event on the "Next" button.
+         * Records the selected answer's scores and moves to the next question.
+         */
+        function handleNextQuestion() {
+            if (!selectedOption) {
+                // Should not happen if button is disabled, but good for safety
+                console.warn("No option selected!");
+                return;
+            }
+
+            const optionIndex = parseInt(selectedOption.dataset.optionIndex);
+            const selectedScores = questions[currentQuestionIndex].options[optionIndex].scores;
+
+            // Accumulate scores
+            for (const dimension in selectedScores) {
+                userScores[dimension] += selectedScores[dimension];
+            }
+
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        /**
+         * Updates the width of the progress bar based on the current question index.
+         */
+        function updateProgressBar() {
+            const progress = (currentQuestionIndex / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        /**
+         * Calculates the final personality type based on accumulated scores.
+         * Determines the dominant trait for each of the four dimensions.
+         * @returns {string} The 4-letter personality type (e.g., "ISTJ").
+         */
+        function calculatePersonalityType() {
+            let type = "";
+            type += userScores.E >= userScores.I ? "E" : "I";
+            type += userScores.S >= userScores.N ? "S" : "N";
+            type += userScores.T >= userScores.F ? "T" : "F";
+            type += userScores.J >= userScores.P ? "J" : "P";
+            return type;
+        }
+
+        /**
+         * Displays the final personality results.
+         * Hides the question section and shows the result section with animations.
+         * Saves the result to LocalStorage.
+         */
+        function showResults() {
+            questionSection.classList.add('fade-out'); // Fade out the last question
+            setTimeout(() => {
+                questionSection.classList.add('hidden'); // Hide after fade out
+                resultSection.classList.remove('hidden'); // Show results
+                resultSection.classList.add('fade-in'); // Trigger fade-in animation
+
+                const finalType = calculatePersonalityType();
+                const description = personalityTypes[finalType] || "No description available for this type.";
+
+                personalityTypeElement.textContent = finalType;
+                personalityDescriptionElement.textContent = description;
+
+                // Save result to LocalStorage
+                try {
+                    localStorage.setItem('lastPersonalityResult', JSON.stringify({ type: finalType, description: description }));
+                } catch (e) {
+                    console.error("Failed to save to LocalStorage:", e);
+                }
+
+            }, 500); // Wait for fade-out
+        }
+
+        /**
+         * Resets the quiz to its initial state.
+         * Clears scores, resets index, and reloads the first question.
+         */
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            userScores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            selectedOption = null;
+
+            resultSection.classList.add('hidden'); // Hide results
+            questionSection.classList.remove('hidden', 'fade-out'); // Show questions
+            questionSection.classList.add('fade-in'); // Trigger fade-in
+
+            loadQuestion();
+            updateProgressBar();
+        }
+
+        /**
+         * Checks LocalStorage for a previously saved result and displays it if found.
+         */
+        function loadSavedResult() {
+            try {
+                const savedResult = localStorage.getItem('lastPersonalityResult');
+                if (savedResult) {
+                    const { type, description } = JSON.parse(savedResult);
+                    questionSection.classList.add('hidden');
+                    resultSection.classList.remove('hidden');
+                    resultSection.classList.add('fade-in');
+
+                    personalityTypeElement.textContent = type;
+                    personalityDescriptionElement.textContent = description;
+                    progressBar.style.width = '100%'; // Show full progress if result loaded
+                } else {
+                    loadQuestion(); // Start quiz if no saved result
+                }
+            } catch (e) {
+                console.error("Failed to load from LocalStorage:", e);
+                loadQuestion(); // Start quiz if loading fails
+            }
+        }
+
+        // --- Event Listeners ---
+        restartQuizBtn.addEventListener('click', resetQuiz);
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', loadSavedResult);
+    </script>
+</body>
+</html>

@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHARISHI UNIVERSITY</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom CSS for animations and overrides */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Tailwind slate-50 */
+            color: #334155; /* Tailwind slate-700 */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .container {
+            max-width: 1280px; /* Slightly wider container */
+            margin: 0 auto;
+            padding: 0 2rem; /* Increased padding for better spacing */
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Preloader styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.7s ease-out; /* Smoother fade out */
+        }
+        .spinner {
+            border: 8px solid #e2e8f0; /* Light grey */
+            border-top: 8px solid #3b82f6; /* Blue */
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header fixed on scroll */
+        .header-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.98), rgba(240, 248, 255, 0.98)); /* Lighter gradient */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Deeper, more pronounced shadow */
+            z-index: 1000;
+            transition: all 0.4s ease-in-out;
+        }
+
+        /* Navigation link hover effect */
+        .nav-link {
+            position: relative;
+            padding-bottom: 0.3rem; /* Reduced padding for thinner look */
+            font-weight: 600; /* Bolder */
+            font-size: 1rem; /* Standard size */
+            color: #475569; /* Tailwind slate-600 */
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 50%; /* Start from center */
+            transform: translateX(-50%); /* Center the line */
+            bottom: 0;
+            width: 0;
+            height: 3px; /* Thinner underline */
+            background-color: #3b82f6; /* Vibrant blue underline */
+            transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
+            border-radius: 2px;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #1d4ed8; /* Tailwind blue-700 */
+            transform: translateY(-2px); /* Subtle lift */
+            text-shadow: 0 0 8px rgba(59, 130, 246, 0.4); /* Subtle text shadow */
+        }
+
+        /* Button hover effect */
+        .btn-primary {
+            background: linear-gradient(45deg, #3b82f6, #6366f1); /* Gradient background */
+            color: white;
+            padding: 0.7rem 1.6rem; /* Adjusted padding for thinner navbar */
+            border-radius: 0.75rem; /* More rounded */
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother, more complex transition */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Deeper shadow */
+            font-weight: 700; /* Bolder */
+            letter-spacing: 0.02em; /* Slightly less spacing */
+            border: none; /* Remove default border */
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-size: 0.95rem; /* Slightly smaller font for compactness */
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: -1;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02); /* More pronounced hover */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            filter: brightness(1.1); /* Slight brightness increase */
+        }
+        /* Specific button colors for variety */
+        .btn-primary.green {
+            background: linear-gradient(45deg, #10b981, #059669);
+        }
+        .btn-primary.green:hover {
+            filter: brightness(1.1);
+        }
+        .btn-primary.yellow {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+        }
+        .btn-primary.yellow:hover {
+            filter: brightness(1.1);
+        }
+        .btn-primary.purple {
+            background: linear-gradient(45deg, #8b5cf6, #7c3aed);
+        }
+        .btn-primary.purple:hover {
+            filter: brightness(1.1);
+        }
+        .btn-primary.indigo {
+            background: linear-gradient(45deg, #6366f1, #4f46e5);
+        }
+        .btn-primary.indigo:hover {
+            filter: brightness(1.1);
+        }
+
+
+        /* Card hover effect */
+        .card {
+            background-color: white;
+            border-radius: 1rem; /* Even more rounded */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Deeper, softer shadow */
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother, more complex transition */
+            overflow: hidden;
+            border: 1px solid #f1f5f9; /* Subtle border */
+            position: relative;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            border-radius: 1rem;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .card:hover::before {
+            opacity: 1;
+        }
+        .card:hover {
+            transform: translateY(-10px); /* More pronounced lift */
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2); /* Even deeper shadow */
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%); /* Subtle background gradient on hover */
+        }
+        .card > * { /* Ensure content stays above pseudo-element */
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Image hover effect */
+        .image-hover-zoom img {
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .image-hover-zoom:hover img {
+            transform: scale(1.1); /* More zoom */
+        }
+
+        /* Section reveal animation */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(60px); /* Start further down */
+        }
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out; /* Slower, smoother reveal */
+        }
+
+        /* Hero Slider specific styles */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.25rem; /* Even more rounded */
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); /* Prominent shadow */
+            height: 500px; /* Taller */
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother slide transition */
+        }
+        .slider-item {
+            min-width: 100%;
+            flex-shrink: 0;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9); /* Stronger text shadow */
+        }
+        .slider-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Darker overlay */
+        }
+        .slider-content {
+            position: relative;
+            z-index: 10;
+            padding: 2.5rem;
+            animation: fadeInUp 1.2s forwards ease-out; /* Initial animation */
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 2rem; /* Lower dots */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem; /* Wider gap */
+            z-index: 20;
+        }
+        .slider-dot {
+            width: 14px; /* Larger dots */
+            height: 14px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 3px solid transparent; /* Thicker border */
+        }
+        .slider-dot.active {
+            background-color: white;
+            border-color: #3b82f6; /* Blue border for active */
+            transform: scale(1.3); /* Slightly larger active dot */
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Hamburger menu for mobile */
+        .hamburger {
+            display: none; /* Hidden by default */
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 38px; /* Slightly larger */
+            height: 32px; /* Slightly larger */
+            position: relative;
+            z-index: 1100;
+        }
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 4px; /* Thicker lines */
+            background-color: #334155;
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(14px) rotate(45deg); /* Adjusted for new height */
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-14px) rotate(-45deg); /* Adjusted for new height */
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; /* Adjusted to match thinner header */
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                padding: 1rem 0;
+                z-index: 999;
+                animation: slideDownFadeIn 0.4s ease-out forwards;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .nav-menu a {
+                padding: 0.85rem 1.75rem; /* More padding */
+                border-bottom: 1px solid #e2e8f0; /* Tailwind slate-200 */
+                font-size: 1.1rem; /* Slightly larger for mobile */
+            }
+            .nav-menu a:last-child {
+                border-bottom: none;
+            }
+            .nav-menu .btn-primary {
+                margin: 1.5rem 1.75rem; /* More margin */
+                text-align: center;
+            }
+            @keyframes slideDownFadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-30px); /* Deeper slide */
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        /* Floating Live Chat Button */
+        .live-chat-btn {
+            position: fixed;
+            bottom: 2.5rem; /* Slightly higher */
+            right: 2.5rem; /* Slightly further from edge */
+            background: linear-gradient(45deg, #10b981, #059669); /* Gradient */
+            color: white;
+            width: 70px; /* Larger */
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem; /* Larger icon */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Deeper shadow */
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 999;
+        }
+        .live-chat-btn:hover {
+            background: linear-gradient(45deg, #059669, #047857); /* Darker gradient */
+            transform: translateY(-7px) scale(1.08); /* More pronounced hover */
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Back to Top button */
+        #back-to-top {
+            position: fixed;
+            bottom: 2.5rem; /* Align with chat button */
+            right: 7.5rem; /* Adjust to be next to chat button */
+            background: linear-gradient(45deg, #6366f1, #4f46e5); /* Gradient */
+            color: white;
+            width: 60px; /* Larger */
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.9rem; /* Larger icon */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Deeper shadow */
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 998; /* Below chat button */
+            opacity: 0;
+            visibility: hidden;
+        }
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+        #back-to-top:hover {
+            background: linear-gradient(45deg, #4f46e5, #3730a3); /* Darker gradient */
+            transform: translateY(-7px) scale(1.08); /* More pronounced hover */
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Search bar */
+        .search-bar-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            width: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            padding: 0.5rem 1rem 0.5rem 2.5rem; /* Adjusted padding for icon and thinner input */
+            border-radius: 0.5rem; /* Slightly less rounded for sleekness */
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem; /* Slightly smaller font */
+            height: 40px; /* Fixed height for consistency */
+        }
+        .search-input.active {
+            width: 200px; /* Slightly narrower for sleekness */
+            opacity: 1;
+            visibility: visible;
+            padding-left: 1rem;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+        }
+        .search-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem; /* Adjusted padding */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569; /* Tailwind slate-600 */
+            transition: color 0.3s ease, transform 0.2s ease;
+            position: absolute; /* Position icon inside input area */
+            left: 0.3rem; /* Closer to the edge */
+        }
+        .search-icon-btn:hover {
+            color: #3b82f6;
+            transform: scale(1.1);
+        }
+        .search-icon-btn svg {
+            width: 24px; /* Slightly smaller icon */
+            height: 24px;
+        }
+        .search-input.active + .search-icon-btn {
+            left: auto; /* Reset position for active state */
+            right: 0.3rem; /* Move icon to the right */
+            color: #3b82f6; /* Change color when active */
+        }
+
+
+        /* Language switcher */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem; /* Tighter gap */
+        }
+        .lang-btn {
+            background: none;
+            border: 1px solid #94a3b8; /* Tailwind slate-400 */
+            cursor: pointer;
+            padding: 0.3rem 0.7rem; /* Smaller padding */
+            border-radius: 0.35rem; /* More rounded */
+            transition: all 0.3s ease;
+            font-weight: 600; /* Bolder */
+            color: #64748b; /* Tailwind slate-500 */
+            font-size: 0.8rem; /* Smaller font */
+        }
+        .lang-btn.active, .lang-btn:hover {
+            background-color: #e0f2fe; /* Light blue when active/hover */
+            color: #1e40af; /* Darker blue text */
+            border-color: #3b82f6; /* Vibrant blue border */
+            box-shadow: 0 1px 6px rgba(59, 130, 246, 0.2); /* Subtle shadow */
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 2000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.7); /* Darker, more opaque overlay */
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 3rem; /* More padding */
+            border-radius: 1.25rem; /* More rounded */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4); /* Deeper shadow */
+            max-width: 600px; /* Wider */
+            width: 90%;
+            position: relative;
+            animation: zoomIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        .modal.closing .modal-content {
+            animation: zoomOut 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        .modal.closing {
+            animation: fadeOut 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.85); opacity: 0; } /* Start smaller */
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes zoomOut {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(0.85); opacity: 0; } /* End smaller */
+        }
+
+        .close-button {
+            color: #64748b; /* Tailwind slate-500 */
+            position: absolute;
+            top: 18px; /* Adjusted position */
+            right: 25px; /* Adjusted position */
+            font-size: 36px; /* Larger close button */
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #334155; /* Tailwind slate-700 */
+            text-decoration: none;
+            transform: rotate(90deg); /* Spin on hover */
+        }
+
+        /* Form group styling */
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem; /* More space */
+            font-weight: 600;
+            color: #334155;
+            font-size: 1rem; /* Slightly larger font */
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="number"],
+        .form-group input[type="password"],
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem; /* More padding */
+            border: 1px solid #cbd5e1; /* Tailwind slate-300 */
+            border-radius: 0.75rem; /* More rounded */
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background-color: #fdfdfd; /* Slightly off-white background */
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #3b82f6; /* Tailwind blue-500 */
+            box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.4); /* Stronger, softer focus ring */
+            outline: none;
+        }
+        .form-group textarea {
+            min-height: 160px; /* Taller textarea */
+            resize: vertical;
+        }
+        .form-submit-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem 1.75rem; /* Larger button */
+            background: linear-gradient(45deg, #3b82f6, #6366f1); /* Gradient */
+            color: white;
+            border: none;
+            border-radius: 0.75rem; /* More rounded */
+            font-size: 1.2rem; /* Larger font */
+            font-weight: 700; /* Bolder text */
+            cursor: pointer;
+            transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        .form-submit-btn:hover {
+            background: linear-gradient(45deg, #2563eb, #4f46e5); /* Darker gradient */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        #form-message, #alumni-form-message, #login-form-message {
+            margin-top: 1.5rem; /* More margin */
+            padding: 1rem; /* More padding */
+            border-radius: 0.75rem; /* More rounded */
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            font-size: 0.95rem;
+        }
+        #form-message.success, #alumni-form-message.success, #login-form-message.success {
+            background-color: #d1fae5; /* Tailwind green-100 */
+            color: #065f46; /* Tailwind green-800 */
+            border: 1px solid #a7f3d0;
+        }
+        #form-message.error, #alumni-form-message.error, #login-form-message.error {
+            background-color: #fee2e2; /* Tailwind red-100 */
+            color: #991b1b; /* Tailwind red-800 */
+            border: 1px solid #fca5a5;
+        }
+
+        /* Testimonial Carousel specific styles */
+        .testimonial-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        .testimonial-wrapper {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
+        }
+        .testimonial-item {
+            min-width: 100%;
+            flex-shrink: 0;
+            padding: 3rem; /* More padding */
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            animation: fadeIn 1s ease-out forwards; /* Fade in each testimonial */
+        }
+        .testimonial-item p.italic {
+            font-size: 1.15rem; /* Larger quote */
+            line-height: 1.7;
+        }
+        .testimonial-item img {
+            border: 4px solid #e0f2fe; /* Light blue border */
+        }
+        .testimonial-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.7); /* Darker */
+            color: white;
+            border: none;
+            padding: 1.2rem; /* Larger buttons */
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            font-size: 1.4rem; /* Larger icon */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .testimonial-nav-btn:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        .testimonial-nav-btn.left {
+            left: 2rem;
+        }
+        .testimonial-nav-btn.right {
+            right: 2rem;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 0.75rem; /* Space between items */
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 1.4rem; /* More padding */
+            font-size: 1.2rem; /* Larger font */
+            font-weight: 600;
+            color: #334155;
+            background-color: #f1f5f9; /* Tailwind slate-100 */
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 0.75rem;
+        }
+        .faq-question:hover {
+            background-color: #e2e8f0; /* Tailwind slate-200 */
+            color: #1e40af;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .faq-question.active {
+            background-color: #dbeafe; /* Tailwind blue-100 */
+            color: #1e40af; /* Darker blue text */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        .faq-question svg {
+            transition: transform 0.3s ease;
+        }
+        .faq-question.active svg {
+            transform: rotate(180deg);
+            color: #1e40af;
+        }
+        .faq-answer {
+            padding: 0 1.4rem;
+            background-color: white;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.7s ease-out, padding 0.7s ease-out; /* Smoother transition */
+            color: #475569;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            border-bottom-left-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .faq-answer.active {
+            max-height: 300px; /* Increased max height for more content */
+            padding-top: 1rem;
+            padding-bottom: 1.4rem;
+        }
+
+        /* Section backgrounds/gradients */
+        #home {
+            background: linear-gradient(135deg, #e0f2fe 0%, #c3dafe 100%); /* Lighter, more vibrant gradient */
+        }
+        #about, #alumni, #faq, #online-lms { /* Added online-lms to white background */
+            background-color: #ffffff;
+        }
+        #courses, #departments, #admissions, #student-corner, #facilities, #events, #gallery, #faculty-directory { /* Consistent light background */
+            background-color: #f8fafc;
+        }
+        #achievements {
+            background: linear-gradient(45deg, #3b82f6 0%, #6366f1 100%); /* Stronger, more appealing gradient */
+        }
+
+        /* Footer social icons */
+        footer a {
+            font-size: 1.5rem; /* Larger icons */
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        footer a:hover {
+            color: #3b82f6; /* Blue on hover */
+            transform: translateY(-3px);
+        }
+
+        /* General text styling */
+        h1, h2, h3, h4 {
+            color: #52ed15; /* Darker heading color */
+        }
+        p {
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header id="header" class="bg-white py-3 shadow-md transition-all duration-300 ease-in-out">
+        <div class="container flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="logo.png" alt="College Logo" class="h-12 w-12 rounded-full">
+                <div class="text-xl font-extrabold text-blue-700">MUIT</div>
+                <div class="text-sm text-gray-500 hidden md:block">MUIT Lucknow/Noida</div>
+            </div>
+            
+            <!-- Navigation Menu (Desktop) -->
+            <nav class="nav-menu hidden md:flex items-center space-x-6">
+                <a href="#home" class="nav-link text-gray-700 hover:text-blue-600" data-lang-key="nav-home">Home</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-blue-600" data-lang-key="nav-about">About Us</a>
+                <a href="#courses" class="nav-link text-gray-700 hover:text-blue-600" data-lang-key="nav-courses">Courses</a>
+                <a href="#admissions" class="nav-link text-gray-700 hover:text-blue-600" data-lang-key="nav-admissions">Admissions</a>
+                <a href="#student-corner" class="nav-link text-gray-700 hover:text-blue-600" data-lang-key="nav-student-corner">Student Corner</a>
+                <a href="#facilities" class="nav-link text-gray-700 hover:text-blue-600" data-lang-key="nav-facilities">Facilities</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600" data-lang-key="nav-contact">Contact Us</a>
+                
+                <!-- Search Bar -->
+                <div class="search-bar-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search...">
+                    <button id="search-toggle" class="search-icon-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="hi">HI</button>
+                </div>
+
+                <a href="#" class="btn-primary" onclick="openModal('login-modal')" data-lang-key="login-btn">Login</a>
+            </nav>
+
+            <!-- Hamburger Menu (Mobile) -->
+            <div class="hamburger md:hidden" id="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <nav id="mobile-nav-menu" class="nav-menu hidden flex-col md:hidden">
+            <a href="#home" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-home">Home</a>
+            <a href="#about" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-about">About Us</a>
+            <a href="#courses" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-courses">Courses</a>
+            <a href="#admissions" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-admissions">Admissions</a>
+            <a href="#student-corner" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-student-corner">Student Corner</a>
+            <a href="#facilities" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-facilities">Facilities</a>
+            <a href="#contact" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-contact">Contact Us</a>
+            <div class="search-bar-container px-4 py-2">
+                <input type="text" id="mobile-search-input" class="search-input active w-full" placeholder="Search...">
+            </div>
+            <div class="lang-switcher px-4 py-2">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="hi">HI</button>
+            </div>
+            <a href="#" class="btn-primary mx-4 mt-2 text-center" onclick="openModal('login-modal')" data-lang-key="login-btn">Student/Faculty Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Homepage Section -->
+        <section id="home" class="relative pt-20 pb-16 md:pt-24 md:pb-20 bg-gradient-to-r from-blue-50 to-indigo-50 section-hidden">
+            <div class="container flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-800 leading-tight mb-4" data-lang-key="home-heading">
+                        Welcome to Our MUIT LUCKNOW!
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8" data-lang-key="home-tagline">
+                        Nurturing Minds, Building Futures.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#admissions" class="btn-primary" data-lang-key="apply-now">Apply Now</a>
+                        <a href="#gallery" class="btn-primary green" data-lang-key="campus-tour">Campus Tour</a>
+                        <a href="#contact" class="btn-primary yellow" data-lang-key="contact-us">Contact Us</a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full mt-8 lg:mt-0">
+                    <div class="slider-container h-96">
+                        <div class="slider-wrapper h-full">
+                            <div class="slider-item" style="background-image: url('add.webp');">
+                                <div class="slider-content">
+                                    <h2 class="text-3xl font-bold" data-lang-key="slider-announcement-1-title">Admissions Open for 2025-26!</h2>
+                                    <p class="text-lg mt-2" data-lang-key="slider-announcement-1-desc">Apply now for various undergraduate and postgraduate programs.</p>
+                                </div>
+                            </div>
+                            <div class="slider-item" style="background-image: url('event.jpg');">
+                                <div class="slider-content">
+                                    <h2 class="text-3xl font-bold" data-lang-key="slider-announcement-2-title">Annual Tech Fest Coming Soon!</h2>
+                                    <p class="text-lg mt-2" data-lang-key="slider-announcement-2-desc">Join us for a celebration of innovation and technology.</p>
+                                </div>
+                            </div>
+                            <div class="slider-item" style="background-image: url('scholorship.jpg');">
+                                <div class="slider-content">
+                                    <h2 class="text-3xl font-bold" data-lang-key="slider-announcement-3-title">New Scholarship Opportunities</h2>
+                                    <p class="text-lg mt-2" data-lang-key="slider-announcement-3-desc">Explore financial aid options for deserving students.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slider-dots"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Us Section -->
+        <section id="about" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="about-heading">About Us</h2>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="history-title">Our Rich History</h3>
+                        <p class="text-gray-600 leading-relaxed" data-lang-key="history-content">
+                           The Maharishi University of Information Technology (MUIT) was established under MUIT Uttar Pradesh Act No. 31 of 2001 Notification No. 573 dated 06 October, 2001. Maharishi University has developed phenomenally since its inception to be recognized as a premier University in the country today. It offers Bachelor, Master and Doctoral programmes in one of the widest range of disciplines, including Science, Commerce, Management, Humanities, Pharmacy, Engineering, Animation, Journalism & Mass Communication, Law and Enrichment Courses. Our goal for every student is enlightenment — the systematic development of full potential from within. This is the key to true fulfillment in daily life and any career.
+                        </p>
+                    </div>
+                    <div class="image-hover-zoom rounded-xl overflow-hidden">
+                        <img src="about.avif" alt="College History" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div class="image-hover-zoom rounded-xl overflow-hidden order-2 md:order-1">
+                        <img src="mission.jpg" alt="Mission and Vision" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="mission-vision-title">Mission & Vision</h3>
+                        <p class="text-gray-600 leading-relaxed mb-4" data-lang-key="mission-content">
+                            **Mission:** The mission of MUIT (Maharishi University of Information Technology) is to cultivate well-rounded individuals through holistic education, emphasizing both personal and professional growth, and equipping them to tackle global challenges in their respective fields. The vision is to transform students into leaders and competent human resources, particularly in management, commerce, and related areas, with enhanced employability and entrepreneurial skills. 
+
+                        </p>
+                        <p class="text-gray-600 leading-relaxed" data-lang-key="vision-content">
+                            **Vision:** To transform students into corporate leaders and competent human resources.<br>
+To enhance employability and entrepreneurial skills.<br>
+To provide a holistic education that fosters personal and professional growth.<br>
+To prepare students to handle global challenges in management and commerce.<br>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center mb-16">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="principal-message-title">Principal's Message</h3>
+                    <div class="flex flex-col items-center">
+                        <img src="principal1.jpeg" alt="Principal's Photo" class="w-36 h-36 rounded-full object-cover mb-4 shadow-lg">
+                        <p class="text-gray-600 leading-relaxed max-w-2xl mx-auto" data-lang-key="principal-message-content">
+                            "It is with immense pleasure that I welcome you to College Name. Our institution is dedicated to fostering an environment of academic rigor, intellectual curiosity, and personal growth. We believe in nurturing well-rounded individuals who are not only academically proficient but also socially responsible and ethically sound. Join us on this exciting journey of discovery and learning."
+                        </p>
+                        <p class="font-semibold text-lg mt-4 text-blue-600" data-lang-key="principal-name">Dr. Anjali Sharma</p>
+                        <p class="text-gray-500 text-sm" data-lang-key="principal-designation">Principal, MUIT Lucknow</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 text-center mb-6" data-lang-key="accreditation-title">Accreditation & Affiliations</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 justify-items-center">
+                        <div class="card p-4 flex flex-col items-center justify-center text-center">
+                            <img src="naac.png" alt="NAAC Logo" class="h-12 mb-2 grayscale hover:grayscale-0 transition-all duration-300">
+                            <p class="text-sm font-medium text-gray-600">NAAC Accredited 'A' Grade</p>
+                        </div>
+                        <div class="card p-4 flex flex-col items-center justify-center text-center">
+                            <img src="ugc.avif" alt="UGC Logo" class="h-12 mb-2 grayscale hover:grayscale-0 transition-all duration-300">
+                            <p class="text-sm font-medium text-gray-600">UGC Approved</p>
+                        </div>
+                        <div class="card p-4 flex flex-col items-center justify-center text-center">
+                            <img src="aicte.jpeg" alt="AICTE Logo" class="h-12 mb-2 grayscale hover:grayscale-0 transition-all duration-300">
+                            <p class="text-sm font-medium text-gray-600">AICTE Approved</p>
+                        </div>
+                        <div class="card p-4 flex flex-col items-center justify-center text-center">
+                            <img src="university.jpg" alt="Affiliated University Logo" class="h-12 mb-2 grayscale hover:grayscale-0 transition-all duration-300">
+                            <p class="text-sm font-medium text-gray-600" data-lang-key="affiliated-university">Affiliated to State University</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Courses / Academics Section -->
+        <section id="courses" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="courses-heading">Our Programs</h2>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Undergraduate Courses -->
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-6xl text-blue-500 mb-4">🎓</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3" data-lang-key="ug-courses-title">Undergraduate Courses</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="ug-courses-desc">
+                            Explore a wide range of bachelor's degrees designed to build strong foundational knowledge.
+                        </p>
+                        <button class="btn-primary text-sm" onclick="openModal('ug-courses-modal')" data-lang-key="view-details">View Details</button>
+                    </div>
+
+                    <!-- Postgraduate Courses -->
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-6xl text-green-500 mb-4">📚</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3" data-lang-key="pg-courses-title">Postgraduate Courses</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="pg-courses-desc">
+                            Advance your expertise with our specialized master's and doctoral programs.
+                        </p>
+                        <button class="btn-primary text-sm green" onclick="openModal('pg-courses-modal')" data-lang-key="view-details">View Details</button>
+                    </div>
+
+                    <!-- Diploma/Certificate Courses -->
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-6xl text-yellow-500 mb-4">📜</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3" data-lang-key="diploma-courses-title">Diploma & Certificate Courses</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="diploma-courses-desc">
+                            Gain practical skills and certifications for career enhancement.
+                        </p>
+                        <button class="btn-primary text-sm yellow" onclick="openModal('diploma-courses-modal')" data-lang-key="view-details">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Course Details Modals (Hidden by default) -->
+                <div id="ug-courses-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeModal('ug-courses-modal')">&times;</span>
+                        <h3 class="text-2xl font-bold mb-4" data-lang-key="ug-modal-title">Undergraduate Courses</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li class="mb-2">B.Tech (Computer Science, Electronics, Mechanical) - 4 Years</li>
+                            <li class="mb-2">B.Sc (Physics, Chemistry, Mathematics, Biology) - 3 Years</li>
+                            <li class="mb-2">B.Com (Honours, General) - 3 Years</li>
+                            <li class="mb-2">B.A (English, History, Political Science, Economics) - 3 Years</li>
+                            <li>BBA (Bachelor of Business Administration) - 3 Years</li>
+                        </ul>
+                        <p class="mt-4 text-sm text-gray-500" data-lang-key="modal-fees-syllabus">
+                            For detailed fees and syllabus, please refer to the prospectus.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="pg-courses-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeModal('pg-courses-modal')">&times;</span>
+                        <h3 class="text-2xl font-bold mb-4" data-lang-key="pg-modal-title">Postgraduate Courses</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li class="mb-2">M.Tech (Software Engineering, Data Science) - 2 Years</li>
+                            <li class="mb-2">M.Sc (Physics, Chemistry, Mathematics) - 2 Years</li>
+                            <li class="mb-2">M.Com (Master of Commerce) - 2 Years</li>
+                            <li>M.A (English Literature, History) - 2 Years</li>
+                        </ul>
+                        <p class="mt-4 text-sm text-gray-500" data-lang-key="modal-fees-syllabus">
+                            For detailed fees and syllabus, please refer to the prospectus.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="diploma-courses-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeModal('diploma-courses-modal')">&times;</span>
+                        <h3 class="text-2xl font-bold mb-4" data-lang-key="diploma-modal-title">Diploma & Certificate Courses</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li class="mb-2">Diploma in Web Development - 6 Months</li>
+                            <li class="mb-2">Certificate in Digital Marketing - 3 Months</li>
+                            <li class="mb-2">Diploma in Financial Management - 1 Year</li>
+                            <li>Certificate in Data Analytics - 4 Months</li>
+                        </ul>
+                        <p class="mt-4 text-sm text-gray-500" data-lang-key="modal-fees-syllabus">
+                            For detailed fees and syllabus, please refer to the prospectus.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Departments Section -->
+        <section id="departments" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="departments-heading">Our Departments</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Department Card Example -->
+                    <div class="card p-6 text-center">
+                        <img src="computer_science.jpg" alt="Computer Science Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-cs-title">Computer Science</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-cs-desc">
+                            Innovating the future with cutting-edge technology and research.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="commerce.jpeg" alt="Commerce Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-commerce-title">Commerce</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-commerce-desc">
+                            Shaping future business leaders and financial experts.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="arts.jpeg" alt="Arts Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-arts-title">Arts & Humanities</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-arts-desc">
+                            Fostering creativity, critical thinking, and cultural understanding.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="science.jpeg" alt="Science Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-science-title">Science</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-science-desc">
+                            Exploring the natural world through rigorous inquiry and discovery.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="manegement.jpg" alt="Management Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-management-title">Management</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-management-desc">
+                            Developing strategic thinkers and effective leaders for tomorrow's challenges.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="education.webp" alt="Education Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-education-title">Education</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-education-desc">
+                            Training the next generation of inspiring educators and researchers.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Admissions Section -->
+        <section id="admissions" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="admissions-heading">Admissions</h2>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="admission-process-title">Admission Process</h3>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-3">
+                            <li data-lang-key="process-step-1">• The application fee is Rs. 200/- to be paid either in cash or DD or online transaction. </li>
+                            <li data-lang-key="process-step-2">• Admission form can be submitted either at Admission cell, Noida campus or through website. </li>
+                            <li data-lang-key="process-step-3">•The applicant must fill the complete form before submitting. They must double check their information before submission. </li>
+                            <li data-lang-key="process-step-4">• There is no refund for the application fee. </li>
+                            <li data-lang-key="process-step-5">Disclaimer: Cash to be given at MUIT Noida accounts department only. Cheque / DD shall be in the name of 'Maharishi University of Information Technology'</li>
+                        </ol>
+                    </div>
+                    <div class="image-hover-zoom rounded-xl overflow-hidden">
+                        <img src="Admission_process.jpg" alt="Admission Process" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div class="image-hover-zoom rounded-xl overflow-hidden order-2 md:order-1">
+                        <img src="Eligibility_criteria1.jpeg" alt="Eligibility Criteria" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="eligibility-title">Eligibility Criteria</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="eligibility-desc">
+                           The eligibility criteria for Maharishi University of Information Technology (MUIT) vary depending on the specific course. Generally, for undergraduate programs like B.Tech, a minimum of 45% in 10+2 (with Science and Maths for B.Tech) is required, while for other undergraduate programs like BBA, a minimum of 45% in 10+2 is needed. For postgraduate courses like LL.M., a Bachelor's degree in Law with a minimum of 55% is typically required
+                        </p>
+                        <ul class="list-disc list-inside text-gray-600">
+                            <li data-lang-key="eligibility-point-1">Undergraduate: 10+2 with minimum 50% marks.</li>
+                            <li data-lang-key="eligibility-point-2">Postgraduate: Relevant Bachelor's Degree with minimum 55% marks.</li>
+                            <li data-lang-key="eligibility-point-3">MUIT may conduct its own entrance exam (MUIT-ET) or consider scores from other national-level exams like JEE Main, CUET, or XAT for certain programs. </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center mb-16">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="important-dates-title">Important Dates</h3>
+                    <div class="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto">
+                        <ul class="text-gray-700 text-lg space-y-3">
+                            <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="date-1">
+                                <span>Application Start Date:</span> <span class="font-semibold text-blue-600">March 1, 2025</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="date-2">
+                                <span>Application End Date:</span> <span class="font-semibold text-red-600">May 31, 2025</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="date-3">
+                                <span>Entrance Exam (if applicable):</span> <span class="font-semibold text-purple-600">June 15, 2025</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="date-4">
+                                <span>Merit List Publication:</span> <span class="font-semibold text-green-600">July 5, 2025</span>
+                            </li>
+                            <li class="flex justify-between items-center" data-lang-key="date-5">
+                                <span>Admission & Enrollment:</span> <span class="font-semibold text-blue-600">July 10-20, 2025</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="#" class="btn-primary purple" data-lang-key="download-prospectus">Download Prospectus (PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Student Corner Section -->
+        <section id="student-corner" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="student-corner-heading">Student Corner</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                    <a href="#" class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-5xl text-indigo-500 mb-3">🗓️</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="timetable-title">Timetable</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="timetable-desc">View your class schedule.</p>
+                    </a>
+                    <a href="#" class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-5xl text-red-500 mb-3">📋</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="attendance-title">Attendance Portal</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="attendance-desc">Check your attendance record.</p>
+                    </a>
+                    <a href="#" class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-5xl text-yellow-500 mb-3">🏆</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="exam-results-title">Exam Results</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="exam-results-desc">Access your examination scores.</p>
+                    </a>
+                    <a href="#" class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-5xl text-green-500 mb-3">💰</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="scholarships-title">Scholarships</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="scholarships-desc">Explore available financial aid.</p>
+                    </a>
+                </div>
+
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-blue-700 mb-8" data-lang-key="clubs-activities-title">Student Clubs & Activities</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="card p-6">
+                            <img src="Coding_club.png" alt="Coding Club" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="club-1-title">Coding Club</h4>
+                            <p class="text-gray-600 text-sm" data-lang-key="club-1-desc">
+                                Foster your programming skills and participate in hackathons.
+                            </p>
+                        </div>
+                        <div class="card p-6">
+                            <img src="Debate_club.webp" alt="Debate Club" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="club-2-title">Debate Society</h4>
+                            <p class="text-gray-600 text-sm" data-lang-key="club-2-desc">
+                                Sharpen your public speaking and critical thinking abilities.
+                            </p>
+                        </div>
+                        <div class="card p-6">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOivDNYvKz7rgiQBAPtSX6gGkK1Ew6U8ScDw&s" alt="Cultural Club" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="club-3-title">Cultural Committee</h4>
+                            <p class="text-gray-600 text-sm" data-lang-key="club-3-desc">
+                                Celebrate diversity through arts, music, and traditional events.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Campus Facilities -->
+        <section id="facilities" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="facilities-heading">Campus Facilities</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6 text-center">
+                        <img src="library.jpeg" alt="Central Library" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-library-title">Central Library</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-library-desc">
+                            A vast collection of books, journals, and digital resources for all disciplines.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="Labs.jpg" alt="Modern Laboratories" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-labs-title">Modern Laboratories</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-labs-desc">
+                            State-of-the-art labs for science, engineering, and computer studies.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLXR76MskeLQpTyT1dCKMRvNI3zoL978XyPA&s" alt="Sports Complex" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-sports-title">Sports Complex</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-sports-desc">
+                            Facilities for indoor and outdoor sports, promoting physical well-being.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="hostel.jpg" alt="Hostel Accommodation" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-hostel-title">Hostel Accommodation</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-hostel-desc">
+                            Comfortable and secure on-campus housing for students.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="Auditorium.jpeg" alt="Auditorium" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-auditorium-title">Modern Auditorium</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-auditorium-desc">
+                            Equipped for large events, seminars, and cultural performances.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="Cafeteria.jpg" alt="Cafeteria" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-cafeteria-title">Cafeteria & Mess</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-cafeteria-desc">
+                            Hygienic and diverse food options for students and staff.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Achievements / Statistics -->
+        <section id="achievements" class="py-16 md:py-24 bg-gradient-to-r from-blue-700 to-indigo-700 text-white section-hidden">
+            <div class="container text-center">
+                <h2 class="text-4xl font-bold mb-12" data-lang-key="achievements-heading">Our Achievements</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="flex flex-col items-center p-6 bg-white bg-opacity-10 rounded-lg shadow-lg">
+                        <div class="text-5xl font-bold text-yellow-300 mb-2 counter" data-target="25">0</div>
+                        <p class="text-lg font-semibold" data-lang-key="achievement-years">Years of Excellence</p>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-white bg-opacity-10 rounded-lg shadow-lg">
+                        <div class="text-5xl font-bold text-green-300 mb-2 counter" data-target="10000">0</div>
+                        <p class="text-lg font-semibold" data-lang-key="achievement-students">Students Graduated</p>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-white bg-opacity-10 rounded-lg shadow-lg">
+                        <div class="text-5xl font-bold text-red-300 mb-2 counter" data-target="90">0</div>
+                        <p class="text-lg font-semibold" data-lang-key="achievement-placement">Placement Rate (%)</p>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-white bg-opacity-10 rounded-lg shadow-lg">
+                        <div class="text-5xl font-bold text-blue-300 mb-2 counter" data-target="500">0</div>
+                        <p class="text-lg font-semibold" data-lang-key="achievement-faculty">Expert Faculty</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Testimonials -->
+        <section id="testimonials" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="testimonials-heading">What Our Students Say</h2>
+
+                <div class="testimonial-carousel relative max-w-4xl mx-auto">
+                    <div class="testimonial-wrapper">
+                        <!-- Testimonial Item 1 -->
+                        <div class="testimonial-item">
+                            <p class="text-lg italic text-gray-700 mb-6" data-lang-key="testimonial-1-quote">
+                                "Maharishi University of Information Technology Noida/Lucknow provided an incredible learning environment. The faculty were supportive, and the practical exposure I gained was invaluable for my career."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <img src="arti.jpg" alt="Student 1" class="w-20 h-20 rounded-full object-cover mb-3 shadow-md">
+                                <p class="font-semibold text-lg text-blue-600" data-lang-key="testimonial-1-name">Arti Kumari</p>
+                                <p class="text-gray-500 text-sm" data-lang-key="testimonial-1-course">B.A, Batch 2024</p>
+                            </div>
+                        </div>
+                        <!-- Testimonial Item 2 -->
+                        <div class="testimonial-item">
+                            <p class="text-lg italic text-gray-700 mb-6" data-lang-key="testimonial-2-quote">
+                                "The campus life at Maharishi University of Information Technology Noida/Lucknow is vibrant and inclusive. I made lifelong friends and participated in numerous clubs that shaped my personality."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <img src="gunjan.jpg" alt="Student 2" class="w-20 h-20 rounded-full object-cover mb-3 shadow-md">
+                                <p class="font-semibold text-lg text-blue-600" data-lang-key="testimonial-2-name">Gunjan Kumar Sah</p>
+                                <p class="text-gray-500 text-sm" data-lang-key="testimonial-2-course">B.Tech, Batch 2024</p>
+                            </div>
+                        </div>
+                        <!-- Testimonial Item 3 -->
+                        <div class="testimonial-item">
+                            <p class="text-lg italic text-gray-700 mb-6" data-lang-key="testimonial-3-quote">
+                                "The research opportunities at College Name are exceptional. I was able to work on a project that truly made a difference, guided by brilliant professors."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <img src="https://placehold.co/80x80/fcd34d/ffffff?text=S3" alt="Student 3" class="w-20 h-20 rounded-full object-cover mb-3 shadow-md">
+                                <p class="font-semibold text-lg text-blue-600" data-lang-key="testimonial-3-name">Saurabh Sharma</p>
+                                <p class="text-gray-500 text-sm" data-lang-key="testimonial-3-course">BBA, Batch 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="testimonial-nav-btn left" aria-label="Previous testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="testimonial-nav-btn right" aria-label="Next testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Faculty Directory -->
+        <section id="faculty-directory" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="faculty-heading">Meet Our Esteemed Faculty</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Faculty Card 1 -->
+                    <div class="card p-6 text-center">
+                        <img src="https://wlkoad.muituniversity.in/upload/Image/aea8cadc-512e-44f6-a6be-b54bf9689713_IMG-20231024-WA0033%20-%20Dr.%20Rakesh%20Kumar%20Yadav.jpg?_gl=1*cgoq8o*_gcl_au*MjEyMzQ3OTkxMi4xNzUyMjcyMTU3" alt="Professor Anand Singh" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="faculty-1-name">Dr. Rakesh kumar Yadav</h3>
+                        <p class="text-blue-600 mb-2" data-lang-key="faculty-1-dept">Head, Computer Science</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="faculty-1-specialty">AI & Machine Learning</p>
+                        <a href="#" class="text-blue-500 hover:underline text-sm mt-2 block" data-lang-key="view-profile">View Profile</a>
+                    </div>
+                    <!-- Faculty Card 2 -->
+                    <div class="card p-6 text-center">
+                        <img src="https://wlkoad.muituniversity.in/upload/Image/c24d6c52-aac2-4e52-8aae-df604a1f13e6_KalyanArchaayra.jpg?_gl=1*13cm8o2*_gcl_au*MjEyMzQ3OTkxMi4xNzUyMjcyMTU3" alt="Dr. Meena Devi" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="faculty-2-name">Dr. Kalyana Acharya</h3>
+                        <p class="text-blue-600 mb-2" data-lang-key="faculty-2-dept">Professor, computer Vision</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="faculty-2-specialty">Dean Of B.tech Department</p>
+                        <a href="#" class="text-blue-500 hover:underline text-sm mt-2 block" data-lang-key="view-profile">View Profile</a>
+                    </div>
+                    <!-- Faculty Card 3 -->
+                    <div class="card p-6 text-center">
+                        <img src="https://wlkoad.muituniversity.in/upload/Image/ab9f57d8-5aa7-4f07-be2e-a736cba3de8f_SAMIR.jpg?_gl=1*1djxmbo*_gcl_au*MjEyMzQ3OTkxMi4xNzUyMjcyMTU3" alt="Dr. Rajesh Kumar" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="faculty-3-name">Dr. Samir sir</h3>
+                        <p class="text-blue-600 mb-2" data-lang-key="faculty-3-dept">Associate Professor, SOC</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="faculty-3-specialty">Science of Consciousness</p>
+                        <a href="#" class="text-blue-500 hover:underline text-sm mt-2 block" data-lang-key="view-profile">View Profile</a>
+                    </div>
+                    <!-- Faculty Card 4 -->
+                    <div class="card p-6 text-center">
+                        <img src="https://wlkoad.muituniversity.in/upload/Image/ea41ca7a-9d7c-4215-a51b-352aa0f83a32_RupamMa'am1.jpg?_gl=1*q5sqe1*_gcl_au*MjEyMzQ3OTkxMi4xNzUyMjcyMTU3" alt="Prof. Sangeeta Rao" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="faculty-4-name">Dr. Rupam Singh</h3>
+                        <p class="text-blue-600 mb-2" data-lang-key="faculty-4-dept">Professor, Maharishi School of Humanities</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="faculty-4-specialty">Psychology</p>
+                        <a href="#" class="text-blue-500 hover:underline text-sm mt-2 block" data-lang-key="view-profile">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Events & News Section -->
+        <section id="events" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="events-news-heading">Events & News</h2>
+
+                <div class="grid md:grid-cols-2 gap-10 mb-16">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="upcoming-events-title">Upcoming Events</h3>
+                        <div id="event-calendar" class="bg-white p-6 rounded-lg shadow-md">
+                            <!-- Placeholder for a full event calendar (e.g., FullCalendar.js integration) -->
+                            <p class="text-gray-600 text-center py-8" data-lang-key="calendar-placeholder">
+                                Loading Event Calendar... (Integration with FullCalendar.js or similar)
+                            </p>
+                            <ul class="list-disc list-inside text-gray-700 space-y-3">
+                                <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="event-1">
+                                    <span>Annual Sports Day:</span> <span class="font-semibold text-blue-600">August 15, 2025</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="event-2">
+                                    <span>Inter-College Debate Competition:</span> <span class="font-semibold text-green-600">September 10, 2025</span>
+                                </li>
+                                <li class="flex justify-between items-center" data-lang-key="event-3">
+                                    <span>Alumni Meet 2025:</span> <span class="font-semibold text-purple-600">October 26, 2025</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="latest-news-title">Latest News</h3>
+                        <div class="space-y-6">
+                            <div class="card p-4">
+                                <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="news-1-title">College Ranks Top in State Survey</h4>
+                                <p class="text-gray-600 text-sm mb-2" data-lang-key="news-1-date">July 5, 2025</p>
+                                <p class="text-gray-600 text-sm" data-lang-key="news-1-desc">
+                                    Our college has been recognized as the top institution in the recent state-wide academic survey.
+                                </p>
+                                <a href="#" class="text-blue-600 hover:underline text-sm mt-2 block" data-lang-key="read-more">Read More</a>
+                            </div>
+                            <div class="card p-4">
+                                <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="news-2-title">Student Wins National Coding Championship</h4>
+                                <p class="text-gray-600 text-sm mb-2" data-lang-key="news-2-date">June 28, 2025</p>
+                                <p class="text-gray-600 text-sm" data-lang-key="news-2-desc">
+                                    Congratulations to our final year B.Tech student, [Student Name], for winning the prestigious national coding championship.
+                                </p>
+                                <a href="#" class="text-blue-600 hover:underline text-sm mt-2 block" data-lang-key="read-more">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="newsletter-title">College Newsletters</h3>
+                    <a href="https://placehold.co/600x400/3b82f6/ffffff?text=Newsletter+2024.pdf" target="_blank" class="btn-primary indigo mr-4" data-lang-key="download-newsletter-1">Download 2024 Newsletter</a>
+                    <a href="https://placehold.co/600x400/3b82f6/ffffff?text=Newsletter+2023.pdf" target="_blank" class="btn-primary indigo" data-lang-key="download-newsletter-2">Download 2023 Newsletter</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Alumni Section -->
+        <section id="alumni" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="alumni-heading">Alumni Network</h2>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="alumni-registration-title">Alumni Registration</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6" data-lang-key="alumni-registration-desc">
+                            Join our vibrant alumni network! Register to connect with old friends, mentor current students, and stay updated on college events and initiatives.
+                        </p>
+                        <form id="alumniRegistrationForm" class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                            <div class="mb-4 form-group">
+                                <label for="alumniName" data-lang-key="alumniName">Full Name:</label>
+                                <input type="text" id="alumniName" name="alumniName" required>
+                            </div>
+                            <div class="mb-4 form-group">
+                                <label for="alumniEmail" data-lang-key="alumniEmail">Email:</label>
+                                <input type="email" id="alumniEmail" name="alumniEmail" required>
+                            </div>
+                            <div class="mb-6 form-group">
+                                <label for="alumniBatch" data-lang-key="alumniBatch">Graduation Year:</label>
+                                <input type="number" id="alumniBatch" name="alumniBatch" min="1950" max="2025" required>
+                            </div>
+                            <button type="submit" class="form-submit-btn" data-lang-key="register-btn">Register Now</button>
+                            <div id="alumni-form-message" class="mt-4 text-center text-sm"></div>
+                        </form>
+                    </div>
+                    <div class="image-hover-zoom rounded-xl overflow-hidden">
+                        <img src="https://wlkoad.muituniversity.in/upload/EventsImg/dbc8210d-5c58-4521-af85-b6eb23dd49b4_7%20(1).webp" alt="Alumni Network" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-semibold text-gray-800 text-center mb-8" data-lang-key="success-stories-title">Success Stories</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <img src="https://placehold.co/100x100/fcd34d/000000?text=Alumni+1" alt="Alumni 1" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h4 class="text-xl font-semibold text-gray-800" data-lang-key="alumni-story-1-name">Ms. Priya Singh</h4>
+                        <p class="text-gray-500 text-sm mb-3" data-lang-key="alumni-story-1-title">TCS junior Software Developer</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="alumni-story-1-desc">
+                            "MUIT lucknow provided me with the foundation and confidence to pursue my entrepreneurial dreams. The faculty support was immense."
+                        </p>
+                    </div>
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <img src="https://placehold.co/100x100/86efac/000000?text=Alumni+2" alt="Alumni 2" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h4 class="text-xl font-semibold text-gray-800" data-lang-key="alumni-story-2-name">Mr. Aman Srivastava</h4>
+                        <p class="text-gray-500 text-sm mb-3" data-lang-key="alumni-story-2-title">Lead Scientist, Global Pharma</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="alumni-story-2-desc">
+                            "The research facilities and academic environment here were crucial for my scientific career."
+                        </p>
+                    </div>
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <img src="https://placehold.co/100x100/a78bfa/000000?text=Alumni+3" alt="Alumni 3" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h4 class="text-xl font-semibold text-gray-800" data-lang-key="alumni-story-3-name">Mr. Saket Guha</h4>
+                        <p class="text-gray-500 text-sm mb-3" data-lang-key="alumni-story-3-title">IEEE Member</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="alumni-story-3-desc">
+                            "My time at MUIT shaped my perspective and ignited my passion for literature and teaching."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="alumni-meet-title">Alumni Meet 2025</h3>
+                    <p class="text-gray-600 text-lg mb-4" data-lang-key="alumni-meet-desc">
+                        Join us for the annual Alumni Meet to reconnect, network, and celebrate our shared legacy.
+                    </p>
+                    <p class="text-blue-700 font-bold text-xl mb-4" data-lang-key="alumni-meet-date-time">Date: October 07, 2025 | Time: 10:00 AM onwards</p>
+                    <p class="text-gray-600 text-md mb-6" data-lang-key="alumni-meet-venue">Venue: College Auditorium</p>
+                    <a href="#" class="btn-primary purple" data-lang-key="register-alumni-meet">Register for Alumni Meet</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Gallery Section -->
+        <section id="gallery" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="gallery-heading">Our Gallery</h2>
+
+                <h3 class="text-2xl font-semibold text-gray-800 text-center mb-8" data-lang-key="campus-life-photos">Campus Life & Events Photos</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-16">
+                    <!-- Gallery Item 1 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://www.muit.in/assets/img/lucknow.jpg')">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwi-lDFWL-v1hKB6dyCEUj1h1zKfbLU_2gRhdVmVWBC_W6OsspqVF1pA8HTSSCJUKJPrw&usqp=CAU" alt="Campus Life" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 2 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://www.shutterstock.com/image-photo/team-biologists-work-activity-research-260nw-1040850607.jpg')">
+                        <img src="https://www.shutterstock.com/image-photo/team-biologists-work-activity-research-260nw-1040850607.jpg" alt="Lab Activity" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 3 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://muitnoida.edu.in/upload/Image/0f7a7a84-f025-46c2-ac8b-0a922798dac1_02%20(1).webp')">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJRMs7hRPNeL1ntkvDkZILsG6gCNxShY7DIQ&s" alt="Sports Day" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 4 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://muitnoida.edu.in/upload/Image/ec440faa-8592-4db7-8d51-c1a17e6cf55d_HV1-ezgif.com-jpg-to-webp-converter.webp')">
+                        <img src="https://images.shiksha.com/mediadata/images/1653370732phpcNy5Ci.jpeg" alt="Hostel Life" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 5 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://i.ytimg.com/vi/fiBqXDbR3e4/maxresdefault.jpg')">
+                        <img src="https://i.ytimg.com/vi/fiBqXDbR3e4/maxresdefault.jpg" alt="Convocation" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 6 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://muitnoida.edu.in/upload/Image/87509b59-b935-4700-9c7d-4f8c529d89c1_Mix3.webp')">
+                        <img src="https://muitnoida.edu.in/upload/Image/87509b59-b935-4700-9c7d-4f8c529d89c1_Mix3.webp" alt="Classroom" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                     <!-- Gallery Item 7 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSYd8r4YWzEe7lUg7Yr2mef4-8CeA0gjezmA&s')">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSYd8r4YWzEe7lUg7Yr2mef4-8CeA0gjezmA&s">
+                    </div>
+                     <!-- Gallery Item 8 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY62R-CWxBm_x3xaLF_t7aYPS8UL9PdmZkYQ&s')">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY62R-CWxBm_x3xaLF_t7aYPS8UL9PdmZkYQ&s" alt="Campus Life" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Add more gallery items as needed -->
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="virtual-tour-title">Virtual Campus Tour</h3>
+                    <div class="relative aspect-video max-w-3xl mx-auto rounded-xl overflow-hidden shadow-lg">
+                        <!-- Replace with your actual YouTube or Vimeo embed code -->
+                        <iframe src="video.mp4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal for Gallery -->
+        <div id="lightbox-modal" class="modal">
+            <span class="close-button" onclick="closeModal('lightbox-modal')">&times;</span>
+            <img class="modal-content" id="lightbox-image" src="" alt="Gallery Image">
+        </div>
+
+        <!-- New Section: FAQ -->
+        <section id="faq" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="faq-heading">Frequently Asked Questions</h2>
+
+                <div class="max-w-3xl mx-auto">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                            <span data-lang-key="faq-q1">What are the admission requirements?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div id="faq-answer-1" class="faq-answer">
+                            <p data-lang-key="faq-a1">Admission requirements vary by program. Generally, a minimum of 50% marks in 10+2 for undergraduate courses and a relevant bachelor's degree for postgraduate courses are required. Please refer to the Admissions section for detailed criteria.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                            <span data-lang-key="faq-q2">Do you offer scholarships?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div id="faq-answer-2" class="faq-answer">
+                            <p data-lang-key="faq-a2">Yes, College Name offers various scholarships based on merit, financial need, and specific categories. Details can be found in the Student Corner section under 'Scholarships'.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                            <span data-lang-key="faq-q3">What are the career opportunities after graduation?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div id="faq-answer-3" class="faq-answer">
+                            <p data-lang-key="faq-a3">Our dedicated placement cell works tirelessly to connect students with top companies. Graduates from College Name are highly sought after in various industries, including IT, finance, education, and research.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+                            <span data-lang-key="faq-q4">Is hostel accommodation available?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div id="faq-answer-4" class="faq-answer">
+                            <p data-lang-key="faq-a4">Yes, we provide comfortable and secure on-campus hostel accommodation for both male and female students. Please visit the Facilities section or contact the administration for more details.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Contact Us Section -->
+        <section id="contact" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="contact-heading">Contact Us</h2>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="get-in-touch-title">Get In Touch</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="contact-intro">
+                            We'd love to hear from you! Reach out to us through the contact form, or find our details below.
+                        </p>
+                        <div class="space-y-4 mb-8">
+                            <p class="flex items-center text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
+                                <span data-lang-key="address">Maharishi University of Information Technology, Lucknow, India</span>
+                            </p>
+                            <p class="flex items-center text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.106l-1.742-.58a1.125 1.125 0 01-.62-.952V8.82c0-.409-.21-.76-.519-.97l-2.612-1.627a1.125 1.125 0 00-1.449-.27l-1.474.87a1.125 1.125 0 01-1.292.175l-1.474-.87a1.125 1.125 0 00-1.449.27L3.92 7.85c-.309.21-.519.561-.519.97v3.94c0 .394-.21.745-.519.954l-2.612 1.627a1.125 1.125 0 00-.27 1.449l.87 1.474a1.125 1.125 0 01.175 1.292l-.87 1.474a1.125 1.125 0 00.27 1.449l1.627 2.612c.21.309.561.519.97.519h3.94c.394 0 .745-.21.954-.519l1.627-2.612a1.125 1.125 0 001.449-.27l.87-1.474a1.125 1.125 0 01.175-1.292l-1.474-.87a1.125 1.125 0 00-.27-1.449z" />
+                                </svg>
+                                <span data-lang-key="phone">Phone: +91 7079503713</span>
+                            </p>
+                            <p class="flex items-center text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                                <span data-lang-key="email">Email: gunjankrsah@802128gmail.com</span>
+                            </p>
+                        </div>
+
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="find-us-title">Find Us on Map</h3>
+                        <div class="relative aspect-video rounded-xl overflow-hidden shadow-lg">
+                            <!-- Replace with your actual Google Maps embed iframe -->
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.2281361866997!2d80.94111181504484!3d26.89458848314152!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399955d40f6fa5d3%3A0xcbbfd14d99d6e6b6!2sMaharishi%20University%20of%20Information%20Technology!5e0!3m2!1sen!2sin!4v1696413667857!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-container">
+                        <h3 class="text-2xl font-bold mb-4 text-center" data-lang-key="send-message-form-title">Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name" data-lang-key="name">Your Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" data-lang-key="email">Your Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject" data-lang-key="subject">Subject</label>
+                                <input type="text" id="subject" name="subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="message" data-lang-key="message">Message</label>
+                                <textarea id="message" name="message" required></textarea>
+                            </div>
+                            <button type="submit" class="form-submit-btn" data-lang-key="sendMessage">Send Message</button>
+                        </form>
+                        <div id="form-message"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extra Feature: Online Classes / LMS Integration Placeholder -->
+        <section id="online-lms" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container text-center">
+                <h2 class="text-4xl font-bold text-blue-700 mb-8" data-lang-key="online-lms-heading">Online Classes & LMS</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8" data-lang-key="online-lms-desc">
+                    Access your online courses, learning materials, and assignments through our integrated Learning Management System. Engage in virtual classrooms and collaborative learning environments.
+                </p>
+                <a href="#" class="btn-primary indigo" data-lang-key="access-lms">Access LMS Portal</a>
+                <div class="mt-8 image-hover-zoom rounded-xl overflow-hidden inline-block">
+                    <img src="lms_platform.webp" alt="LMS Platform" class="w-full h-auto object-cover">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Live Chat Button -->
+    <div class="live-chat-btn" onclick="openModal('live-chat-modal')" aria-label="Live Chat">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Live Chat Modal -->
+    <div id="live-chat-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('live-chat-modal')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4" data-lang-key="live-chat-title">Live Chat Support</h3>
+            <p class="text-gray-700 mb-4" data-lang-key="live-chat-desc">
+                Our support team is here to help you. Please type your message below.
+            </p>
+            <!-- In a real scenario, this would be a third-party chat widget integration -->
+            <div class="bg-gray-100 p-4 rounded-md h-48 overflow-y-auto mb-4">
+                <p class="text-gray-500" data-lang-key="chat-placeholder">Chat messages will appear here...</p>
+            </div>
+            <input type="text" placeholder="Type your message..." class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button class="btn-primary w-full mt-4" data-lang-key="send-message-btn">Send</button>
+        </div>
+    </div>
+
+    <!-- Student/Faculty Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('login-modal')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4 text-center" data-lang-key="login-modal-title">Student / Faculty Login</h3>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username" data-lang-key="username-label">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" data-lang-key="password-label">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="form-submit-btn" data-lang-key="login-btn-submit">Login</button>
+            </form>
+            <div id="login-form-message" class="mt-4 text-center text-sm"></div>
+            <p class="text-center text-sm text-gray-600 mt-4" data-lang-key="forgot-password">
+                <a href="#" class="text-blue-600 hover:underline">Forgot Password?</a> | <a href="#" class="text-blue-600 hover:underline">Register</a>
+            </p>
+        </div>
+    </div>
+
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div class="mb-4 md:mb-0">
+                <p>&copy; 2025 Maharishi University of information technology, Lucknow. All rights reserved.</p>
+                <p class="text-sm text-gray-400" data-lang-key="copyright-info">Designed with ❤️ for Education</p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" data-lang-key="privacy-policy">Privacy Policy</a>
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" data-lang-key="terms-of-service">Terms of Service</a>
+            </div>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Language Translation Data ---
+        const translations = {
+            en: {
+                "nav-home": "Home",
+                "nav-about": "About Us",
+                "nav-courses": "Courses",
+                "nav-admissions": "Admissions",
+                "nav-student-corner": "Student Corner",
+                "nav-facilities": "Facilities",
+                "nav-contact": "Contact Us",
+                "login-btn": "Login",
+                "home-heading": "Welcome to Our MUIT LUCKNOW!",
+                "home-tagline": "Nurturing Minds, Building Futures.",
+                "apply-now": "Apply Now",
+                "campus-tour": "Campus Tour",
+                "contact-us": "Contact Us",
+                "slider-announcement-1-title": "Admissions Open for 2025-26!",
+                "slider-announcement-1-desc": "Apply now for various undergraduate and postgraduate programs.",
+                "slider-announcement-2-title": "Annual Tech Fest Coming Soon!",
+                "slider-announcement-2-desc": "Join us for a celebration of innovation and technology.",
+                "slider-announcement-3-title": "New Scholarship Opportunities",
+                "slider-announcement-3-desc": "Explore financial aid options for deserving students.",
+                "about-heading": "About Us",
+                "history-title": "Our Rich History",
+                "history-content": "The Maharishi University of Information Technology (MUIT) was established under MUIT Uttar Pradesh Act No. 31 of 2001 Notification No. 573 dated 06 October, 2001. Maharishi University has developed phenomenally since its inception to be recognized as a premier University in the country today. It offers Bachelor, Master and Doctoral programmes in one of the widest range of disciplines, including Science, Commerce, Management, Humanities, Pharmacy, Engineering, Animation, Journalism & Mass Communication, Law and Enrichment Courses. Our goal for every student is enlightenment — the systematic development of full potential from within. This is the key to true fulfillment in daily life and any career.",
+                "mission-vision-title": "Mission & Vision",
+                "mission-content": "**Mission:** to cultivate well-rounded individuals through holistic education, emphasizing both personal and professional growth, and equipping them to tackle global challenges in their respective fields. The vision is to transform students into leaders and competent human resources, particularly in management, commerce, and related areas, with enhanced employability and entrepreneurial skills.",
+                "vision-content": "**Vision:** To transform students into corporate leaders and competent human resources.To enhance employability and entrepreneurial skills.To provide a holistic education that fosters personal and professional growth.To prepare students to handle global challenges in management and commerce. ",
+                "principal-message-title": "Vice Chancellor's Message",
+                "principal-message-content": "\"It is with immense pleasure that I welcome you to Maharishi University Of Information Technology,Lucknow. Our institution is dedicated to fostering an environment of academic rigor, intellectual curiosity, and personal growth. We believe in nurturing well-rounded individuals who are not only academically proficient but also socially responsible and ethically sound. Join us on this exciting journey of discovery and learning.\"",
+                "principal-name": "Dr. Bhanu Pratap Singh",
+                "principal-designation": "Vice Chancellor, Maharishi University of Information Technology,Lucknow",
+                "accreditation-title": "Accreditation & Affiliations",
+                "affiliated-university": "Affiliated to State University",
+                "courses-heading": "Our Programs",
+                "ug-courses-title": "Undergraduate Courses",
+                "ug-courses-desc": "Explore a wide range of bachelor's degrees designed to build strong foundational knowledge.",
+                "pg-courses-title": "Postgraduate Courses",
+                "pg-courses-desc": "Advance your expertise with our specialized master's and doctoral programs.",
+                "diploma-courses-title": "Diploma & Certificate Courses",
+                "diploma-courses-desc": "Gain practical skills and certifications for career enhancement.",
+                "view-details": "View Details",
+                "ug-modal-title": "Undergraduate Courses",
+                "pg-modal-title": "Postgraduate Courses",
+                "diploma-modal-title": "Diploma & Certificate Courses",
+                "modal-fees-syllabus": "For detailed fees and syllabus, please refer to the prospectus.",
+                "departments-heading": "Our Departments",
+                "dept-cs-title": "Computer Science",
+                "dept-cs-desc": "Innovating the future with cutting-edge technology and research.",
+                "dept-commerce-title": "Commerce",
+                "dept-commerce-desc": "Shaping future business leaders and financial experts.",
+                "dept-arts-title": "Arts & Humanities",
+                "dept-arts-desc": "Fostering creativity, critical thinking, and cultural understanding.",
+                "dept-science-title": "Science",
+                "dept-science-desc": "Exploring the natural world through rigorous inquiry and discovery.",
+                "dept-management-title": "Management",
+                "dept-management-desc": "Developing strategic thinkers and effective leaders for tomorrow's challenges.",
+                "dept-education-title": "Education",
+                "dept-education-desc": "Training the next generation of inspiring educators and researchers.",
+                "learn-more": "Learn More",
+                "admissions-heading": "Admissions",
+                "admission-process-title": "Admission Process",
+                "process-step-1": "• The application fee is Rs. 200/- to be paid either in cash or DD or online transaction. ",
+                "process-step-2": "• Admission form can be submitted either at Admission cell, Noida campus or through website. ",
+                "process-step-3": "•The applicant must fill the complete form before submitting. They must double check their information before submission",
+                "process-step-4": "• There is no refund for the application fee. ",
+                "process-step-5": "Disclaimer: Cash to be given at MUIT Noida accounts department only. Cheque / DD shall be in the name of 'Maharishi University of Information Technology'",
+                "eligibility-title": "Eligibility Criteria",
+                "eligibility-desc": "The eligibility criteria for Maharishi University of Information Technology (MUIT) vary depending on the specific course. Generally, for undergraduate programs like B.Tech, a minimum of 45% in 10+2 (with Science and Maths for B.Tech) is required, while for other undergraduate programs like BBA, a minimum of 45% in 10+2 is needed. For postgraduate courses like LL.M., a Bachelor's degree in Law with a minimum of 55% is typically required",
+                "eligibility-point-1": "Undergraduate: 10+2 with minimum 50% marks.",
+                "eligibility-point-2": "Postgraduate: Relevant Bachelor's Degree with minimum 55% marks.",
+                "eligibility-point-3": "MUIT may conduct its own entrance exam (MUIT-ET) or consider scores from other national-level exams like JEE Main, CUET, or XAT for certain programs. ",
+                "important-dates-title": "Important Dates",
+                "date-1": "Application Start Date: --  30-March-2025",
+                "date-2": "Application End Date:  --   30-July-2026",
+                "date-3": "Entrance Exam (if applicable): --  28-Aprail-2025",
+                "date-4": "Merit List Publication:  -- 1-June-2025",
+                "date-5": "Admission & Enrollment: -- Contact Me",
+                "download-prospectus": "Download Prospect us (PDF)",
+                "student-corner-heading": "Student Corner",
+                "timetable-title": "Timetable",
+                "timetable-desc": "View your class schedule.",
+                "attendance-title": "Attendance Portal",
+                "attendance-desc": "Check your attendance record.",
+                "exam-results-title": "Exam Results",
+                "exam-results-desc": "Access your examination scores.",
+                "scholarships-title": "Scholarships",
+                "scholarships-desc": "Explore available financial aid.",
+                "clubs-activities-title": "Student Clubs & Activities",
+                "club-1-title": "Coding Club",
+                "club-1-desc": "Foster your programming skills and participate in hackathons.",
+                "club-2-title": "Debate Society",
+                "club-2-desc": "Sharpen your public speaking and critical thinking abilities.",
+                "club-3-title": "Cultural Committee",
+                "club-3-desc": "Celebrate diversity through arts, music, and traditional events.",
+                "facilities-heading": "Campus Facilities",
+                "facility-library-title": "Central Library",
+                "facility-library-desc": "A vast collection of books, journals, and digital resources for all disciplines.",
+                "facility-labs-title": "Modern Laboratories",
+                "facility-labs-desc": "State-of-the-art labs for science, engineering, and computer studies.",
+                "facility-sports-title": "Sports Complex",
+                "facility-sports-desc": "Facilities for indoor and outdoor sports, promoting physical well-being.",
+                "facility-hostel-title": "Hostel Accommodation",
+                "facility-hostel-desc": "Comfortable and secure on-campus housing for students.",
+                "facility-auditorium-title": "Modern Auditorium",
+                "facility-auditorium-desc": "Equipped for large events, seminars, and cultural performances.",
+                "facility-cafeteria-title": "Cafeteria & Mess",
+                "facility-cafeteria-desc": "Hygienic and diverse food options for students and staff.",
+                "achievements-heading": "Our Achievements",
+                "achievement-years": "Years of Excellence",
+                "achievement-students": "Students Graduated",
+                "achievement-placement": "Placement Rate (%)",
+                "achievement-faculty": "Expert Faculty",
+                "testimonials-heading": "What Our Students Say",
+                "testimonial-1-quote": "\"Maharishi University of Information Technology Noida provided an incredible learning environment. The faculty were supportive, and the practical exposure I gained was invaluable for my career.\"",
+                "testimonial-1-name": "Arti Kumari",
+                "testimonial-1-course": "B.A, Batch 2024",
+                "testimonial-2-quote": "\"The campus life at Maharishi University of Information Technology Lucknow is vibrant and inclusive. I made lifelong friends and participated in numerous clubs that shaped my personality.\"",
+                "testimonial-2-name": "Gunjan Kumar Sah",
+                "testimonial-2-course": "B.Tech, Batch 2024",
+                "testimonial-3-quote": "\"The research opportunities at Maharishi University of Information Technology Noida/Lucknow are exceptional. I was able to work on a project that truly made a difference, guided by brilliant professors.\"",
+                "testimonial-3-name": "Saurabh Sharma",
+                "testimonial-3-course": "BBA, Batch 2023",
+                "faculty-heading": "Meet Our Esteemed Faculty",
+                "faculty-1-name": "Dr. Rakesh Kumar Yadav",
+                "faculty-1-dept": "HOD, Computer Science",
+                "faculty-1-specialty": "AI & Machine Learning",
+                "faculty-2-name": "Dr. Kalyan Acharjya",
+                "faculty-2-dept": "Professor, Computer Vision",
+                "faculty-2-specialty": "Dean Of B.tech Department",
+                "faculty-3-name": "Mr. SAMIR KUMAR",
+                "faculty-3-dept": "Associate Professor, SOC",
+                "faculty-3-specialty": "Science of Consciousness",
+                "faculty-4-name": "Dr. Rupam Singh",
+                "faculty-4-dept": "Professor, Maharishi School of Humanities",
+                "faculty-4-specialty": "Psychology",
+                "view-profile": "View Profile",
+                "events-news-heading": "Events & News",
+                "upcoming-events-title": "Upcoming Events",
+                "calendar-placeholder": "Loading Event Calendar... (Integration with FullCalendar.js or similar)",
+                "event-1": "Annual Sports Day:",
+                "event-2": "Inter-College Debate Competition:",
+                "event-3": "Alumni Meet 2025:",
+                "latest-news-title": "Latest News",
+                "news-1-title": "College Ranks Top in State Survey",
+                "news-1-date": "July 5, 2025",
+                "news-1-desc": "Our college has been recognized as the top institution in the recent state-wide academic survey.",
+                "news-2-title": "Student Wins National Coding Championship",
+                "news-2-date": "June 28, 2025",
+                "news-2-desc": "Congratulations to our final year B.Tech student, [Student Name], for winning the prestigious national coding championship.",
+                "read-more": "Read More",
+                "newsletter-title": "College Newsletters",
+                "download-newsletter-1": "Download 2024 Newsletter",
+                "download-newsletter-2": "Download 2023 Newsletter",
+                "alumni-heading": "Alumni Network",
+                "alumni-registration-title": "Alumni Registration",
+                "alumni-registration-desc": "Join our vibrant alumni network! Register to connect with old friends, mentor current students, and stay updated on college events and initiatives.",
+                "register-btn": "Register Now",
+                "success-stories-title": "Success Stories",
+                "alumni-story-1-name": "Ms. Priya Singh",
+                "alumni-story-1-title": "CEO, Tech Innovators Inc.",
+                "alumni-story-1-desc": "\"Maharishi University of Information Technology provided me with the foundation and confidence to pursue my entrepreneurial dreams. The faculty support was immense.\"",
+                "alumni-story-2-name": "Mr. Rahul Kumar",
+                "alumni-story-2-title": "Lead Scientist, Global Pharma",
+                "alumni-story-2-desc": "\"The research facilities and academic environment here were crucial for my scientific career.\"",
+                "alumni-story-3-name": "Dr. Sameer Khan",
+                "alumni-story-3-title": "Renowned Author & Educator",
+                "alumni-story-3-desc": "\"My time at Maharishi University of Information Technology shaped my perspective and ignited my passion for literature and teaching.\"",
+                "alumni-meet-title": "Alumni Meet 2025",
+                "alumni-meet-desc": "Join us for the annual Alumni Meet to reconnect, network, and celebrate our shared legacy.",
+                "alumni-meet-date-time": "Date: October 26, 2025 | Time: 10:00 AM onwards",
+                "alumni-meet-venue": "Venue: College Auditorium",
+                "register-alumni-meet": "Register for Alumni Meet",
+                "gallery-heading": "Our Gallery",
+                "campus-life-photos": "Campus Life & Events Photos",
+                "virtual-tour-title": "Virtual Campus Tour",
+                "faq-heading": "Frequently Asked Questions",
+                "faq-q1": "What are the admission requirements?",
+                "faq-a1": "Admission requirements vary by program. Generally, a minimum of 50% marks in 10+2 for undergraduate courses and a relevant bachelor's degree for postgraduate courses are required. Please refer to the Admissions section for detailed criteria.",
+                "faq-q2": "Do you offer scholarships?",
+                "faq-a2": "Yes, Maharishi University of Information Technology offers various scholarships based on merit, financial need, and specific categories. Details can be found in the Student Corner section under 'Scholarships'.",
+                "faq-q3": "What are the career opportunities after graduation?",
+                "faq-a3": "Our dedicated placement cell works tirelessly to connect students with top companies. Graduates from Maharishi University of Information Technology are highly sought after in various industries, including IT, finance, education, and research.",
+                "faq-q4": "Is hostel accommodation available?",
+                "faq-a4": "Yes, we provide comfortable and secure on-campus hostel accommodation for both male and female students. Please visit the Facilities section or contact the administration for more details.",
+                "contact-heading": "Contact Us",
+                "get-in-touch-title": "Get In Touch",
+                "contact-intro": "We'd love to hear from you! Reach out to us through the contact form, or find our details below.",
+                "address": "Lucknow IIM Sitapur, Uttar Pradesh, India",
+                "phone": "Phone: +91 7079503713",
+                "email": "Email: gunjankrsah802128@gmail.com",
+                "find-us-title": "Find Us on Map",
+                "send-message-form-title": "Send Us a Message",
+                "online-lms-heading": "Online Classes & LMS",
+                "online-lms-desc": "Access your online courses, learning materials, and assignments through our integrated Learning Management System. Engage in virtual classrooms and collaborative learning environments.",
+                "access-lms": "Access LMS Portal",
+                "live-chat-title": "Live Chat Support",
+                "live-chat-desc": "Our support team is here to help you. Please type your message below.",
+                "chat-placeholder": "Chat messages will appear here...",
+                "send-message-btn": "Send",
+                "login-modal-title": "Student / Faculty Login",
+                "username-label": "Username:",
+                "password-label": "Password:",
+                "login-btn-submit": "Login",
+                "forgot-password": "Forgat Password?",
+                "privacy-policy": "गोपनीयता नीति",
+                "terms-of-service": "सेवा की शर्तें",
+                "copyright-info": "शिक्षा के लिए ❤️ के साथ डिज़ाइन किया गया",
+                // Form specific
+                "alumniName": "पूरा नाम:",
+                "alumniEmail": "ईमेल:",
+                "alumniBatch": "स्नातक वर्ष:",
+                "name": "आपका नाम",
+                "email": "आपका ईमेल",
+                "subject": "विषय",
+                "message": "संदेश",
+                "sendMessage": "संदेश भेजें"
+            },
+            hi: {
+                "nav-home": "होम",
+                "nav-about": "हमारे बारे में",
+                "nav-courses": "पाठ्यक्रम",
+                "nav-admissions": "प्रवेश",
+                "nav-student-corner": "छात्र कॉर्नर",
+                "nav-facilities": "सुविधाएं",
+                "nav-contact": "हमसे संपर्क करें",
+                "login-btn": "छात्र/संकाय लॉगिन",
+                "home-heading": "MUIT COLLEGE में आपका स्वागत है!",
+                "home-tagline": "दिमाग का पोषण, भविष्य का निर्माण।",
+                "apply-now": "अभी आवेदन करें",
+                "campus-tour": "कैंपस टूर",
+                "contact-us": "हमसे संपर्क करें",
+                "slider-announcement-1-title": "2026 के लिए प्रवेश खुले!",
+                "slider-announcement-1-desc": "विभिन्न स्नातक और स्नातकोत्तर कार्यक्रमों के लिए अभी आवेदन करें।",
+                "slider-announcement-2-title": "वार्षिक टेक फेस्ट जल्द आ रहा है!",
+                "slider-announcement-2-desc": "नवाचार और प्रौद्योगिकी के उत्सव के लिए हमसे जुड़ें।",
+                "slider-announcement-3-title": "नई छात्रवृत्ति के अवसर",
+                "slider-announcement-3-desc": "योग्य छात्रों के लिए वित्तीय सहायता विकल्पों का अन्वेषण करें।",
+                "about-heading": "हमारे बारे में",
+                "history-title": "महर्षि विश्वविद्यालय के बारे में",
+                "history-content": "महर्षि सूचना प्रौद्योगिकी विश्वविद्यालय (एमयूआईटी) की स्थापना एमयूआईटी उत्तर प्रदेश अधिनियम संख्या 31, 2001 अधिसूचना संख्या 573, दिनांक 6 अक्टूबर, 2001 के अंतर्गत हुई थी। महर्षि विश्वविद्यालय ने अपनी स्थापना के बाद से अभूतपूर्व प्रगति की है और आज इसे देश के एक प्रमुख विश्वविद्यालय के रूप में मान्यता प्राप्त है। यह विज्ञान, वाणिज्य, प्रबंधन, मानविकी, फार्मेसी, इंजीनियरिंग, एनीमेशन, पत्रकारिता एवं जनसंचार, विधि और संवर्धन पाठ्यक्रमों सहित विविध विषयों में स्नातक, परास्नातक और डॉक्टरेट कार्यक्रम प्रदान करता है। प्रत्येक छात्र के लिए हमारा लक्ष्य आत्मज्ञान है - अपनी आंतरिक क्षमता का व्यवस्थित विकास। यही दैनिक जीवन और किसी भी करियर में सच्ची पूर्णता की कुंजी है।",
+                "mission-vision-title": "मिशन और विजन",
+                "mission-content": "**मिशन:** छात्रों को जिम्मेदार वैश्विक नागरिक और नेता बनने के लिए ज्ञान, कौशल और मूल्यों के साथ सशक्त बनाना।",
+                "vision-content": "**विजन:** शिक्षा, अनुसंधान और नवाचार में विश्व स्तर पर मान्यता प्राप्त उत्कृष्टता का केंद्र बनना, समाज में महत्वपूर्ण योगदान देना।",
+                "principal-message-title": "कुलपति का संदेश",
+                "principal-message-content": "\"मुझे आप सभी का महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी, लखनऊ में हार्दिक स्वागत करते हुए अत्यधिक प्रसन्नता हो रही है। हमारी संस्था एक ऐसे वातावरण को बढ़ावा देने के लिए समर्पित है जो शैक्षिक उत्कृष्टता, बौद्धिक जिज्ञासा और व्यक्तिगत विकास को प्रोत्साहित करता है। हमारा मानना है कि ऐसे व्यक्तियों का निर्माण करना जो न केवल शैक्षिक रूप से सक्षम हों, बल्कि सामाजिक रूप से भी जिम्मेदार और नैतिक रूप से सुदृढ़ हों। आइए हम इस रोमांचक खोज और सीखने की यात्रा में शामिल हों।\"",
+                "principal-name": "डॉ. भानु प्रताप सिंह",
+                "principal-designation": "कुलपति, महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी, लखनऊ",
+                "accreditation-title": "मान्यता और संबद्धता",
+                "affiliated-university": "राज्य विश्वविद्यालय से संबद्ध",
+                "courses-heading": "हमारे कार्यक्रम",
+                "ug-courses-title": "स्नातक पाठ्यक्रम",
+                "ug-courses-desc": "मजबूतB.Tech (कंप्यूटर विज्ञान, इलेक्ट्रॉनिक्स, मैकेनिकल) - 4 वर्ष",
+                "pg-courses-title": "स्नातकोत्तर पाठ्यक्रम",
+                "pg-courses-desc": "हमारे विशिष्ट मास्टर और डॉक्टरेट कार्यक्रमों के साथ अपनी विशेषज्ञता को आगे बढ़ाएं।",
+                "diploma-courses-title": "डिप्लोमा और सर्टिफिकेट पाठ्यक्रम",
+                "diploma-courses-desc": "कैरियर वृद्धि के लिए व्यावहारिक कौशल और प्रमाणपत्र प्राप्त करें।",
+                "view-details": "विवरण देखें",
+                "ug-modal-title": "स्नातक पाठ्यक्रम",
+                "pg-modal-title": "स्नातकोत्तर पाठ्यक्रम",
+                "diploma-modal-title": "डिप्लोमा और सर्टिफिकेट पाठ्यक्रम",
+                "modal-fees-syllabus": "विस्तृत शुल्क और पाठ्यक्रम के लिए, कृपया प्रॉस्पेक्टस देखें।",
+                "departments-heading": "हमारे विभाग",
+                "dept-cs-title": "कंप्यूटर विज्ञान",
+                "dept-cs-desc": "अत्याधुनिक प्रौद्योगिकी और अनुसंधान के साथ भविष्य का नवाचार करना।",
+                "dept-commerce-title": "वाणिज्य",
+                "dept-commerce-desc": "भविष्य के व्यापारिक नेताओं और वित्तीय विशेषज्ञों को आकार देना।",
+                "dept-arts-title": "कला और मानविकी",
+                "dept-arts-desc": "रचनात्मकता, महत्वपूर्ण सोच और सांस्कृतिक समझ को बढ़ावा देना।",
+                "dept-science-title": "विज्ञान",
+                "dept-science-desc": "कठोर जांच और खोज के माध्यम से प्राकृतिक दुनिया की खोज करना।",
+                "dept-management-title": "प्रबंधन",
+                "dept-management-desc": "कल की चुनौतियों के लिए रणनीतिक विचारकों और प्रभावी नेताओं का विकास करना।",
+                "dept-education-title": "शिक्षा",
+                "dept-education-desc": "प्रेरणादायक शिक्षकों और शोधकर्ताओं की अगली पीढ़ी को प्रशिक्षित करना।",
+                "learn-more": "और जानें",
+                "admissions-heading": "प्रवेश",
+                "admission-process-title": "प्रवेश प्रक्रिया",
+                "process-step-1": "ऑनलाइन आवेदन पत्र भरें।",
+                "process-step-2": "आवश्यक दस्तावेज (मार्कशीट, प्रमाण पत्र, आईडी प्रूफ) अपलोड करें।",
+                "process-step-3": "आवेदन शुल्क ऑनलाइन भुगतान करें।",
+                "process-step-4": "प्रवेश परीक्षा/साक्षात्कार के लिए उपस्थित हों (यदि लागू हो)।",
+                "process-step-5": "प्रवेश प्रस्ताव प्राप्त करें और नामांकन औपचारिकताएं पूरी करें।",
+                "eligibility-title": "पात्रता मानदंड",
+                "eligibility-desc": "पात्रता कार्यक्रम के अनुसार भिन्न होती है। आम तौर पर, स्नातक पाठ्यक्रमों के लिए 10+2 में न्यूनतम 50% अंक और स्नातकोत्तर पाठ्यक्रमों के लिए एक प्रासंगिक स्नातक डिग्री की आवश्यकता होती है। विशिष्ट आवश्यकताओं का विवरण प्रॉस्पेक्टस में दिया गया है।",
+                "eligibility-point-1": "स्नातक: 10+2 न्यूनतम 50% अंकों के साथ।",
+                "eligibility-point-2": "स्नातकोत्तर: न्यूनतम 55% अंकों के साथ प्रासंगिक स्नातक डिग्री।",
+                "eligibility-point-3": "कुछ कार्यक्रमों के लिए विशिष्ट प्रवेश परीक्षा स्कोर की आवश्यकता हो सकती है।",
+                "important-dates-title": "महत्वपूर्ण तिथियाँ",
+                "date-1": "आवेदन प्रारंभ तिथि:",
+                "date-2": "आवेदन अंतिम तिथि:",
+                "date-3": "प्रवेश परीक्षा (यदि लागू हो):",
+                "date-4": "मेरिट सूची प्रकाशन:",
+                "date-5": "प्रवेश और नामांकन:",
+                "download-prospectus": "प्रॉस्पेक्टस (पीडीएफ) डाउनलोड करें",
+                "student-corner-heading": "छात्र कॉर्नर",
+                "timetable-title": "समय सारणी",
+                "timetable-desc": "अपनी कक्षा का शेड्यूल देखें।",
+                "attendance-title": "उपस्थिति पोर्टल",
+                "attendance-desc": "अपना उपस्थिति रिकॉर्ड जांचें।",
+                "exam-results-title": "परीक्षा परिणाम",
+                "exam-results-desc": "अपनी परीक्षा के अंकों तक पहुंचें।",
+                "scholarships-title": "छात्रवृत्तियां",
+                "scholarships-desc": "उपलब्ध वित्तीय सहायता का अन्वेषण करें।",
+                "clubs-activities-title": "छात्र क्लब और गतिविधियाँ",
+                "club-1-title": "कोडिंग क्लब",
+                "club-1-desc": "अपने प्रोग्रामिंग कौशल को बढ़ावा दें और हैकाथॉन में भाग लें।",
+                "club-2-title": "वाद-विवाद सोसायटी",
+                "club-2-desc": "अपने सार्वजनिक बोलने और महत्वपूर्ण सोच क्षमताओं को तेज करें।",
+                "club-3-title": "सांस्कृतिक समिति",
+                "club-3-desc": "कला, संगीत और पारंपरिक आयोजनों के माध्यम से विविधता का जश्न मनाएं।",
+                "facilities-heading": "कैंपस सुविधाएं",
+                "facility-library-title": "केंद्रीय पुस्तकालय",
+                "facility-library-desc": "सभी विषयों के लिए पुस्तकों, पत्रिकाओं और डिजिटल संसाधनों का विशाल संग्रह।",
+                "facility-labs-title": "आधुनिक प्रयोगशालाएँ",
+                "facility-labs-desc": "विज्ञान, इंजीनियरिंग और कंप्यूटर अध्ययन के लिए अत्याधुनिक प्रयोगशालाएं।",
+                "facility-sports-title": "खेल परिसर",
+                "facility-sports-desc": "शारीरिक कल्याण को बढ़ावा देने वाले इनडोर और आउटडोर खेलों के लिए सुविधाएं।",
+                "facility-hostel-title": "छात्रावास आवास",
+                "facility-hostel-desc": "छात्रों के लिए आरामदायक और सुरक्षित ऑन-कैंपस आवास।",
+                "facility-auditorium-title": "आधुनिक सभागार",
+                "facility-auditorium-desc": "बड़े आयोजनों, सेमिनारों और सांस्कृतिक प्रदर्शनों के लिए सुसज्जित।",
+                "facility-cafeteria-title": "कैफेटेरिया और मेस",
+                "facility-cafeteria-desc": "छात्रों और कर्मचारियों के लिए स्वच्छ और विविध खाद्य विकल्प।",
+                "achievements-heading": "हमारी उपलब्धियां",
+                "achievement-years": "उत्कृष्टता के वर्ष",
+                "achievement-students": "स्नातक छात्र",
+                "achievement-placement": "प्लेसमेंट दर (%)",
+                "achievement-faculty": "विशेषज्ञ संकाय",
+                "testimonials-heading": "हमारे छात्र क्या कहते हैं",
+                "testimonial-1-quote": "\"महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी ने एक अविश्वसनीय सीखने का माहौल प्रदान किया। संकाय सहायक थे, और मुझे जो व्यावहारिक अनुभव मिला वह मेरे करियर के लिए अमूल्य था।\"",
+                "testimonial-1-name": "आरती कुमारी",
+                "testimonial-1-course": "बी.टेक, बैच 2024",
+                "testimonial-2-quote": "\"महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी, लखनऊ कैंपस जीवन जीवंत और समावेशी है। मैंने आजीवन दोस्त बनाए और कई क्लबों में भाग लिया जिन्होंने मेरे व्यक्तित्व को आकार दिया।\"",
+                "testimonial-2-name": "Gunjan kumar",
+                "testimonial-2-course": "बी.कॉम, बैच 2024",
+                "testimonial-3-quote": "\"महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी, लखनऊ अनुसंधान के अवसर असाधारण हैं। मैं एक ऐसी परियोजना पर काम करने में सक्षम था जिसने वास्तव में फर्क किया, प्रतिभाशाली प्रोफेसरों द्वारा निर्देशित।\"",
+                "testimonial-3-name": "Draupadi",
+                "testimonial-3-course": "एम.एससी भौतिकी, बैच 2022",
+                "faculty-heading": "हमारे प्रतिष्ठित संकाय से मिलें",
+                "faculty-1-name": "Dr. Rakesh Kumar Yadav",
+                "faculty-1-dept": "प्रमुख, कंप्यूटर विज्ञान",
+                "faculty-1-specialty": "एआई और मशीन लर्निंग",
+                "faculty-2-name": "Dr. Kalyan Acharjya",
+                "faculty-2-dept": "प्रोफेसर, वाणिज्य",
+                "faculty-2-specialty": "वित्तीय प्रबंधन",
+                "faculty-3-name": "Mr. SAMIR KUMAR",
+                "faculty-3-dept": "एसोसिएट प्रोफेसर, कला",
+                "faculty-3-specialty": "भारतीय इतिहास",
+                "faculty-4-name": "Dr. Rupam Singh",
+                "faculty-4-dept": "प्रोफेसर, भौतिकी",
+                "faculty-4-specialty": "क्वांटम यांत्रिकी",
+                "view-profile": "प्रोफ़ाइल देखें",
+                "events-news-heading": "घटनाएँ और समाचार",
+                "upcoming-events-title": "आगामी कार्यक्रम",
+                "calendar-placeholder": "इवेंट कैलेंडर लोड हो रहा है... (फुलकैलेंडर.जेएस या इसी तरह का एकीकरण)",
+                "event-1": "वार्षिक खेल दिवस:",
+                "event-2": "अंतर-कॉलेज वाद-विवाद प्रतियोगिता:",
+                "event-3": "पूर्व छात्र मिलन 2025:",
+                "latest-news-title": "नवीनतम समाचार",
+                "news-1-title": "कॉलेज राज्य सर्वेक्षण में शीर्ष पर रहा",
+                "news-1-date": "5 जुलाई, 2025",
+                "news-1-desc": "हमारे कॉलेज को हाल ही में राज्यव्यापी अकादमिक सर्वेक्षण में शीर्ष संस्थान के रूप में मान्यता मिली है।",
+                "news-2-title": "छात्र ने राष्ट्रीय कोडिंग चैम्पियनशिप जीती",
+                "news-2-date": "28 जून, 2025",
+                "news-2-desc": "हमारे अंतिम वर्ष के बी.टेक छात्र, [छात्र का नाम], को प्रतिष्ठित राष्ट्रीय कोडिंग चैम्पियनशिप जीतने के लिए बधाई।",
+                "read-more": "और पढ़ें",
+                "newsletter-title": "कॉलेज न्यूज़लेटर्स",
+                "download-newsletter-1": "2024 न्यूज़लेटर डाउनलोड करें",
+                "download-newsletter-2": "2023 न्यूज़लेटर डाउनलोड करें",
+                "alumni-heading": "पूर्व छात्र नेटवर्क",
+                "alumni-registration-title": "पूर्व छात्र पंजीकरण",
+                "alumni-registration-desc": "हमारे जीवंत पूर्व छात्र नेटवर्क में शामिल हों! पुराने दोस्तों से जुड़ने, वर्तमान छात्रों को सलाह देने और कॉलेज की घटनाओं और पहलों पर अपडेट रहने के लिए पंजीकरण करें।",
+                "register-btn": "अभी पंजीकरण करें",
+                "success-stories-title": "सफलता की कहानियां",
+                "alumni-story-1-name": "सुश्री प्रिया सिंह",
+                "alumni-story-1-title": "सीईओ, टेक इनोवेटर्स इंक।",
+                "alumni-story-1-desc": "\"महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी, लखनऊ ने मुझे अपने उद्यमशीलता के सपनों को पूरा करने के लिए नींव और आत्मविश्वास प्रदान किया। संकाय का समर्थन बहुत बड़ा था।\"",
+                "alumni-story-2-name": "श्री राहुल कुमार",
+                "alumni-story-2-title": "लीड साइंटिस्ट, ग्लोबल फार्मा",
+                "alumni-story-2-desc": "\"यहां की अनुसंधान सुविधाएं और अकादमिक माहौल मेरे वैज्ञानिक करियर के लिए महत्वपूर्ण थे।\"",
+                "alumni-story-3-name": "डॉ. समीर खान",
+                "alumni-story-3-title": "प्रसिद्ध लेखक और शिक्षक",
+                "alumni-story-3-desc": "\"महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी, लखनऊ मेरे समय ने मेरे दृष्टिकोण को आकार दिया और साहित्य और शिक्षण के प्रति मेरे जुनून को प्रज्वलित किया।\"",
+                "alumni-meet-title": "पूर्व छात्र मिलन 2025",
+                "alumni-meet-desc": "फिर से जुड़ने, नेटवर्क बनाने और हमारी साझा विरासत का जश्न मनाने के लिए वार्षिक पूर्व छात्र मिलन में हमसे जुड़ें।",
+                "alumni-meet-date-time": "दिनांक: 26 अक्टूबर, 2025 | समय: सुबह 10:00 बजे से",
+                "alumni-meet-venue": "स्थान: कॉलेज सभागार",
+                "register-alumni-meet": "पूर्व छात्र मिलन के लिए पंजीकरण करें",
+                "gallery-heading": "हमारी गैलरी",
+                "campus-life-photos": "कैंपस जीवन और घटनाओं की तस्वीरें",
+                "virtual-tour-title": "वर्चुअल कैंपस टूर",
+                "faq-heading": "अक्सर पूछे जाने वाले प्रश्न",
+                "faq-q1": "प्रवेश आवश्यकताएँ क्या हैं?",
+                "faq-a1": "प्रवेश आवश्यकताएँ कार्यक्रम के अनुसार भिन्न होती हैं। आम तौर पर, स्नातक पाठ्यक्रमों के लिए 10+2 में न्यूनतम 50% अंक और स्नातकोत्तर पाठ्यक्रमों के लिए एक प्रासंगिक स्नातक डिग्री की आवश्यकता होती है। विस्तृत मानदंडों के लिए कृपया प्रवेश अनुभाग देखें।",
+                "faq-q2": "क्या आप छात्रवृत्ति प्रदान करते हैं?",
+                "faq-a2": "हां, महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी, लखनऊ योग्यता, वित्तीय आवश्यकता और विशिष्ट श्रेणियों के आधार पर विभिन्न छात्रवृत्तियां प्रदान करता है। विवरण 'छात्रवृत्तियां' के तहत छात्र कॉर्नर अनुभाग में पाए जा सकते हैं।",
+                "faq-q3": "स्नातक के बाद करियर के अवसर क्या हैं?",
+                "faq-a3": "हमारा समर्पित प्लेसमेंट सेल छात्रों को शीर्ष कंपनियों से जोड़ने के लिए अथक प्रयास करता है। महर्षि यूनिवर्सिटी ऑफ इंफॉर्मेशन टेक्नोलॉजी, लखनऊ से स्नातक विभिन्न उद्योगों, जिनमें आईटी, वित्त, शिक्षा और अनुसंधान शामिल हैं, में अत्यधिक मांग में हैं।",
+                "faq-q4": "क्या छात्रावास आवास उपलब्ध है?",
+                "faq-a4": "हां, हम पुरुष और महिला दोनों छात्रों के लिए आरामदायक और सुरक्षित ऑन-कैंपस छात्रावास आवास प्रदान करते हैं। अधिक जानकारी के लिए कृपया सुविधाएं अनुभाग देखें या प्रशासन से संपर्क करें।",
+                "contact-heading": "हमसे संपर्क करें",
+                "get-in-touch-title": "संपर्क में रहें",
+                "contact-intro": "हम आपसे सुनना पसंद करेंगे! संपर्क फ़ॉर्म के माध्यम से हमसे संपर्क करें, या नीचे हमारे विवरण प्राप्त करें।",
+                "address": "Sitapur,IIM road,Lucknow, Utter Ptadesh, भारत",
+                "phone": "फोन: +91 7079503713",
+                "email": "ईमेल: gunjankrsah802128@gmail.com",
+                "find-us-title": "नक्शे पर हमें खोजें",
+                "send-message-form-title": "हमें एक संदेश भेजें",
+                "online-lms-heading": "ऑनलाइन कक्षाएं और एलएमएस",
+                "online-lms-desc": "हमारे एकीकृत लर्निंग मैनेजमेंट सिस्टम के माध्यम से अपने ऑनलाइन पाठ्यक्रमों, सीखने की सामग्री और असाइनमेंट तक पहुंचें। वर्चुअल कक्षाओं और सहयोगात्मक सीखने के माहौल में संलग्न हों।",
+                "access-lms": "एलएमएस पोर्टल तक पहुंचें",
+                "live-chat-title": "लाइव चैट समर्थन",
+                "live-chat-desc": "हमारी सहायता टीम आपकी मदद के लिए यहां है। कृपया अपना संदेश नीचे टाइप करें।",
+                "chat-placeholder": "चैट संदेश यहां दिखाई देंगे...",
+                "send-message-btn": "भेजें",
+                "login-modal-title": "छात्र / संकाय लॉगिन",
+                "username-label": "उपयोगकर्ता नाम:",
+                "password-label": "पासवर्ड:",
+                "login-btn-submit": "लॉग इन करें",
+                "forgot-password": "पासवर्ड भूल गए?",
+                "privacy-policy": "गोपनीयता नीति",
+                "terms-of-service": "सेवा की शर्तें",
+                "copyright-info": "शिक्षा के लिए ❤️ के साथ डिज़ाइन किया गया",
+                // Form specific
+                "alumniName": "पूरा नाम:",
+                "alumniEmail": "ईमेल:",
+                "alumniBatch": "स्नातक वर्ष:",
+                "name": "आपका नाम",
+                "email": "आपका ईमेल",
+                "subject": "विषय",
+                "message": "संदेश",
+                "sendMessage": "संदेश भेजें"
+            }
+        };
+
+        let currentLang = 'en'; // Default language
+
+        function updateContent() {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[currentLang][key]) {
+                    // Handle specific elements like input placeholders or button text
+                    if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                        element.setAttribute('placeholder', translations[currentLang][key]);
+                    } else if (element.tagName === 'BUTTON' && element.classList.contains('form-submit-btn')) {
+                        element.textContent = translations[currentLang][key];
+                    } else if (element.tagName === 'LABEL') {
+                        element.textContent = translations[currentLang][key];
+                    }
+                    else {
+                        element.innerHTML = translations[currentLang][key];
+                    }
+                }
+            });
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(button => {
+                if (button.dataset.lang === currentLang) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+        }
+
+        // --- Event Listeners for Language Switcher ---
+        document.querySelectorAll('.lang-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                currentLang = button.dataset.lang;
+                updateContent();
+            });
+        });
+
+        // Initial content update on load
+        document.addEventListener('DOMContentLoaded', updateContent);
+
+
+        // --- Header Scroll Effect ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-fixed');
+            } else {
+                header.classList.remove('header-fixed');
+            }
+            // Show/hide back to top button
+            const backToTopButton = document.getElementById('back-to-top');
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const mobileNavMenu = document.getElementById('mobile-nav-menu');
+
+        hamburgerMenu.addEventListener('click', () => {
+            mobileNavMenu.classList.toggle('active');
+            hamburgerMenu.classList.toggle('open'); // For hamburger animation
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNavMenu.classList.remove('active');
+                hamburgerMenu.classList.remove('open');
+            });
+        });
+
+        // --- Hero Slider JavaScript ---
+        const sliderWrapper = document.querySelector('.slider-wrapper');
+        const sliderItems = document.querySelectorAll('.slider-item');
+        const sliderDotsContainer = document.querySelector('.slider-dots');
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Create dots
+        sliderItems.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('slider-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                showSlide(index);
+                startSlider();
+            });
+            sliderDotsContainer.appendChild(dot);
+        });
+
+        const sliderDots = document.querySelectorAll('.slider-dot');
+
+        function showSlide(index) {
+            sliderWrapper.style.transform = `translateX(-${index * 100}%)`;
+            sliderDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            // Reset and re-trigger content animation for the active slide
+            sliderItems.forEach(item => {
+                const content = item.querySelector('.slider-content');
+                if (content) {
+                    content.style.animation = 'none';
+                    void content.offsetWidth; // Trigger reflow
+                }
+            });
+            const activeContent = sliderItems[index].querySelector('.slider-content');
+            if (activeContent) {
+                activeContent.style.animation = 'fadeInUp 1.2s forwards ease-out 0.8s';
+            }
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % sliderItems.length;
+            showSlide(currentSlide);
+        }
+
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 7000); // Change slide every 7 seconds
+        }
+
+        // Start the slider on page load
+        startSlider();
+
+        // --- Section Reveal on Scroll ---
+        const sections = document.querySelectorAll('main section');
+        const observerOptions = {
+            root: null, // viewport
+            threshold: 0.1, // 10% of the section must be visible
+            rootMargin: "0px"
+        };
+
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('section-hidden');
+                    entry.target.classList.add('section-visible');
+                    // Special handling for counters to animate when visible
+                    if (entry.target.id === 'achievements') {
+                        animateCounters();
+                    }
+                    observer.unobserve(entry.target); // Stop observing once visible
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            section.classList.add('section-hidden'); // Add hidden class initially
+            sectionObserver.observe(section);
+        });
+
+        // --- Animated Counters ---
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let current = 0;
+                const increment = target / 200; // Adjust speed
+
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // --- Course Modals ---
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.getElementById(modalId).classList.remove('closing');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('closing');
+            // Wait for animation to complete before hiding
+            modal.addEventListener('animationend', function handler() {
+                modal.style.display = 'none';
+                modal.classList.remove('closing');
+                modal.removeEventListener('animationend', handler);
+            });
+        }
+
+        // Close modal if clicked outside content
+        window.addEventListener('click', (event) => {
+            document.querySelectorAll('.modal').forEach(modal => {
+                if (event.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        // --- Gallery Lightbox ---
+        function openLightbox(imageUrl) {
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const lightboxImage = document.getElementById('lightbox-image');
+            lightboxImage.src = imageUrl;
+            openModal('lightbox-modal');
+        }
+
+
+        // --- Search Bar Toggle ---
+        const searchToggle = document.getElementById('search-toggle');
+        const searchInput = document.getElementById('search-input');
+        const mobileSearchInput = document.getElementById('mobile-search-input'); // Mobile search input
+
+        searchToggle.addEventListener('click', () => {
+            searchInput.classList.toggle('active');
+            if (searchInput.classList.contains('active')) {
+                searchInput.focus();
+            }
+        });
+
+        // Basic frontend search (for demonstration)
+        searchInput.addEventListener('input', (event) => {
+            const searchTerm = event.target.value.toLowerCase();
+            // In a real app, you'd send this to the backend for a comprehensive search
+            console.log("Searching for:", searchTerm);
+            // Example: Filter visible elements on page (conceptual)
+            // document.querySelectorAll('.searchable-content').forEach(el => {
+            //     if (el.textContent.toLowerCase().includes(searchTerm)) {
+            //         el.style.display = '';
+            //     } else {
+            //         el.style.display = 'none';
+            //     }
+            // });
+        });
+
+        mobileSearchInput.addEventListener('input', (event) => {
+            const searchTerm = event.target.value.toLowerCase();
+            console.log("Mobile searching for:", searchTerm);
+        });
+
+
+        // --- Contact Form Submission (Frontend) ---
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault(); // Prevent default form submission
+
+            formMessage.style.display = 'none'; // Hide previous messages
+            formMessage.classList.remove('success', 'error');
+
+            const formData = new FormData(contactForm);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            try {
+                // This fetches to your Node.js backend endpoint
+                // For demonstration, we'll simulate a successful response
+                const response = await new Promise(resolve => setTimeout(() => {
+                    resolve({ ok: true, json: () => Promise.resolve({ success: true, message: 'Message sent successfully!' }) });
+                }, 1000));
+
+                const result = await response.json();
+
+                formMessage.style.display = 'block';
+                if (result.success) {
+                    formMessage.classList.add('success');
+                    formMessage.textContent = result.message;
+                    contactForm.reset(); // Clear the form on success
+                } else {
+                    formMessage.classList.add('error');
+                    formMessage.textContent = result.message;
+                }
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                formMessage.style.display = 'block';
+                formMessage.classList.add('error');
+                formMessage.textContent = 'An error occurred. Please try again later.';
+            }
+        });
+
+        // --- Alumni Registration Form Submission (Frontend) ---
+        const alumniRegistrationForm = document.getElementById('alumniRegistrationForm');
+        const alumniFormMessage = document.getElementById('alumni-form-message');
+
+        alumniRegistrationForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            alumniFormMessage.style.display = 'none';
+            alumniFormMessage.classList.remove('success', 'error');
+
+            const formData = new FormData(alumniRegistrationForm);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // In a real application, you would send this data to a backend endpoint
+            // for alumni registration (e.g., /register-alumni)
+            console.log('Alumni Registration Data:', data);
+
+            // Simulate backend response
+            try {
+                // Replace with actual fetch to your backend for alumni registration
+                const response = await new Promise(resolve => setTimeout(() => {
+                    if (data.alumniName && data.alumniEmail && data.alumniBatch) {
+                        resolve({ ok: true, json: () => Promise.resolve({ success: true, message: 'Alumni registration successful!' }) });
+                    } else {
+                        resolve({ ok: false, json: () => Promise.resolve({ success: false, message: 'Please fill all required fields.' }) });
+                    }
+                }, 1000));
+
+                const result = await response.json();
+
+                alumniFormMessage.style.display = 'block';
+                if (result.success) {
+                    alumniFormMessage.classList.add('success');
+                    alumniFormMessage.textContent = result.message;
+                    alumniRegistrationForm.reset();
+                } else {
+                    alumniFormMessage.classList.add('error');
+                    alumniFormMessage.textContent = result.message;
+                }
+            } catch (error) {
+                console.error('Error submitting alumni registration:', error);
+                alumniFormMessage.style.display = 'block';
+                alumniFormMessage.classList.add('error');
+                alumniFormMessage.textContent = 'An error occurred during registration. Please try again.';
+            }
+        });
+
+        // --- Login Form Submission (Frontend) ---
+        const loginForm = document.getElementById('loginForm');
+        const loginFormMessage = document.getElementById('login-form-message');
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            loginFormMessage.style.display = 'none';
+            loginFormMessage.classList.remove('success', 'error');
+
+            const formData = new FormData(loginForm);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // In a real application, this would send credentials to a backend
+            // authentication endpoint (e.g., /api/login)
+            console.log('Login attempt with:', data);
+
+            // Simulate backend response
+            try {
+                // Replace with actual fetch to your backend for login authentication
+                const response = await new Promise(resolve => setTimeout(() => {
+                    if (data.username === 'student' && data.password === 'password123') {
+                        resolve({ ok: true, json: () => Promise.resolve({ success: true, message: 'Login successful!' }) });
+                    } else if (data.username === 'faculty' && data.password === 'password123') {
+                        resolve({ ok: true, json: () => Promise.resolve({ success: true, message: 'Login successful!' }) });
+                    } else {
+                        resolve({ ok: false, json: () => Promise.resolve({ success: false, message: 'Invalid username or password.' }) });
+                    }
+                }, 1000));
+
+                const result = await response.json();
+
+                loginFormMessage.style.display = 'block';
+                if (result.success) {
+                    loginFormMessage.classList.add('success');
+                    loginFormMessage.textContent = result.message;
+                    // Redirect or update UI on successful login
+                    setTimeout(() => closeModal('login-modal'), 1500); // Close modal after a short delay
+                } else {
+                    loginFormMessage.classList.add('error');
+                    loginFormMessage.textContent = result.message;
+                }
+            } catch (error) {
+                console.error('Error during login:', error);
+                loginFormMessage.style.display = 'block';
+                loginFormMessage.classList.add('error');
+                loginFormMessage.textContent = 'An error occurred during login. Please try again.';
+            }
+        });
+
+        // --- Back to Top Button Logic ---
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // --- Testimonial Carousel Logic ---
+        const testimonialWrapper = document.querySelector('.testimonial-wrapper');
+        const testimonialItems = document.querySelectorAll('.testimonial-item');
+        const testimonialLeftBtn = document.querySelector('.testimonial-nav-btn.left');
+        const testimonialRightBtn = document.querySelector('.testimonial-nav-btn.right');
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            testimonialWrapper.style.transform = `translateX(-${index * 100}%)`;
+            testimonialItems.forEach((item, i) => {
+                if (i === index) {
+                    item.style.animation = 'fadeIn 0.8s ease-out forwards';
+                } else {
+                    item.style.animation = 'none'; // Reset animation for non-active items
+                }
+            });
+        }
+
+        testimonialLeftBtn.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + testimonialItems.length) % testimonialItems.length;
+            showTestimonial(currentTestimonial);
+        });
+
+        testimonialRightBtn.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialItems.length;
+            showTestimonial(currentTestimonial);
+        });
+
+        // Auto-advance testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialItems.length;
+            showTestimonial(currentTestimonial);
+        }, 5000); // Change testimonial every 5 seconds
+
+        // --- FAQ Accordion Logic ---
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = document.getElementById(button.getAttribute('aria-controls'));
+                const isActive = button.classList.contains('active');
+
+                // Close all other open answers
+                document.querySelectorAll('.faq-question').forEach(otherButton => {
+                    if (otherButton !== button && otherButton.classList.contains('active')) {
+                        otherButton.classList.remove('active');
+                        document.getElementById(otherButton.getAttribute('aria-controls')).classList.remove('active');
+                    }
+                });
+
+                // Toggle current answer
+                button.classList.toggle('active');
+                answer.classList.toggle('active');
+                button.setAttribute('aria-expanded', !isActive);
+            });
+        });
+
+        // --- Preloader Hide on Load ---
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 700); // Match transition duration
+            }
+        });
+
+    </script>
+</body>
+</html>

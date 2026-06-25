@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Name - Your Future Starts Here</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom CSS for animations and overrides */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Tailwind slate-50 */
+            color: #334155; /* Tailwind slate-700 */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem; /* Increased padding for better spacing */
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Preloader styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.7s ease-out; /* Smoother fade out */
+        }
+        .spinner {
+            border: 8px solid #e2e8f0; /* Light grey */
+            border-top: 8px solid #3b82f6; /* Blue */
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header fixed on scroll */
+        .header-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98); /* Slightly more opaque */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Deeper shadow */
+            z-index: 1000;
+            transition: all 0.4s ease-in-out;
+        }
+
+        /* Navigation link hover effect */
+        .nav-link {
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: #3b82f6; /* Blue underline */
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #1d4ed8; /* Tailwind blue-700 */
+            transform: translateY(-2px);
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Button hover effect */
+        .btn-primary {
+            background-color: #3b82f6; /* Tailwind blue-500 */
+            color: white;
+            padding: 0.85rem 1.75rem; /* Slightly larger */
+            border-radius: 0.65rem; /* More rounded */
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Deeper shadow */
+            font-weight: 600;
+            letter-spacing: 0.025em;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb; /* Tailwind blue-600 */
+            transform: translateY(-3px) scale(1.02); /* More pronounced hover */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card hover effect */
+        .card {
+            background-color: white;
+            border-radius: 0.85rem; /* More rounded */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08); /* Deeper shadow */
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
+            overflow: hidden;
+            border: 1px solid #f1f5f9; /* Subtle border */
+        }
+        .card:hover {
+            transform: translateY(-8px); /* More pronounced lift */
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); /* Even deeper shadow */
+        }
+
+        /* Image hover effect */
+        .image-hover-zoom img {
+            transition: transform 0.4s ease-in-out;
+        }
+        .image-hover-zoom:hover img {
+            transform: scale(1.08); /* More zoom */
+        }
+
+        /* Section reveal animation */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(40px); /* Start further down */
+        }
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 1s ease-out, transform 1s ease-out; /* Slower, smoother reveal */
+        }
+
+        /* Hero Slider specific styles */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem; /* Even more rounded */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Prominent shadow */
+            height: 450px; /* Slightly taller */
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 1s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother slide transition */
+        }
+        .slider-item {
+            min-width: 100%;
+            flex-shrink: 0;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8); /* Stronger text shadow */
+        }
+        .slider-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.55); /* Darker overlay */
+        }
+        .slider-content {
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            animation: fadeInUp 1s forwards ease-out; /* Initial animation */
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 1.5rem; /* Lower dots */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.75rem; /* Wider gap */
+            z-index: 20;
+        }
+        .slider-dot {
+            width: 12px; /* Larger dots */
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .slider-dot.active {
+            background-color: white;
+            border-color: #3b82f6; /* Blue border for active */
+            transform: scale(1.2); /* Slightly larger active dot */
+        }
+
+        /* Hamburger menu for mobile */
+        .hamburger {
+            display: none; /* Hidden by default */
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            position: relative;
+            z-index: 1100;
+        }
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #334155;
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(11px) rotate(45deg);
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-11px) rotate(-45deg);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; /* Adjust based on header height */
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                padding: 1rem 0;
+                z-index: 999;
+                animation: slideDownFadeIn 0.4s ease-out forwards;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .nav-menu a {
+                padding: 0.75rem 1.5rem;
+                border-bottom: 1px solid #e2e8f0; /* Tailwind slate-200 */
+            }
+            .nav-menu a:last-child {
+                border-bottom: none;
+            }
+            .nav-menu .btn-primary {
+                margin: 1rem 1.5rem;
+                text-align: center;
+            }
+            @keyframes slideDownFadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        /* Floating Live Chat Button */
+        .live-chat-btn {
+            position: fixed;
+            bottom: 2rem; /* Slightly higher */
+            right: 2rem; /* Slightly further from edge */
+            background-color: #10b981; /* Tailwind emerald-500 */
+            color: white;
+            width: 65px; /* Slightly larger */
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem; /* Larger icon */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25); /* Deeper shadow */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        .live-chat-btn:hover {
+            background-color: #059669; /* Tailwind emerald-600 */
+            transform: translateY(-5px) scale(1.05); /* More pronounced hover */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Back to Top button */
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem; /* Align with chat button */
+            right: 6.5rem; /* Adjust to be next to chat button */
+            background-color: #6366f1; /* Tailwind indigo-500 */
+            color: white;
+            width: 55px; /* Slightly larger */
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.7rem; /* Larger icon */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25); /* Deeper shadow */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 998; /* Below chat button */
+            opacity: 0;
+            visibility: hidden;
+        }
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+        #back-to-top:hover {
+            background-color: #4f46e5; /* Tailwind indigo-600 */
+            transform: translateY(-5px) scale(1.05); /* More pronounced hover */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Search bar */
+        .search-bar-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            width: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease-in-out;
+            padding-left: 2.5rem; /* Space for icon */
+            border-radius: 0.5rem;
+        }
+        .search-input.active {
+            width: 220px; /* Slightly wider */
+            opacity: 1;
+            visibility: visible;
+            padding-left: 0.75rem;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        .search-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #334155;
+            transition: color 0.2s ease;
+        }
+        .search-icon-btn:hover {
+            color: #3b82f6;
+        }
+        .search-icon-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Language switcher */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .lang-btn {
+            background: none;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.35rem;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            color: #64748b; /* Tailwind slate-500 */
+        }
+        .lang-btn.active, .lang-btn:hover {
+            background-color: #e2e8f0; /* Tailwind slate-200 */
+            color: #334155;
+            border-color: #94a3b8;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 2000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.6); /* Darker overlay */
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 2.5rem; /* More padding */
+            border-radius: 1rem; /* More rounded */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Deeper shadow */
+            max-width: 550px; /* Slightly wider */
+            width: 90%;
+            position: relative;
+            animation: zoomIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        .modal.closing .modal-content {
+            animation: zoomOut 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        .modal.closing {
+            animation: fadeOut 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes zoomOut {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(0.9); opacity: 0; }
+        }
+
+        .close-button {
+            color: #64748b; /* Tailwind slate-500 */
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px; /* Larger close button */
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #334155; /* Tailwind slate-700 */
+            text-decoration: none;
+        }
+
+        /* Form group styling */
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem; /* Slightly more space */
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="number"],
+        .form-group input[type="password"],
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1.1rem; /* More padding */
+            border: 1px solid #cbd5e1; /* Tailwind slate-300 */
+            border-radius: 0.65rem; /* More rounded */
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #3b82f6; /* Tailwind blue-500 */
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3); /* Stronger focus ring */
+            outline: none;
+        }
+        .form-group textarea {
+            min-height: 140px; /* Taller textarea */
+            resize: vertical;
+        }
+        .form-submit-btn {
+            display: block;
+            width: 100%;
+            padding: 0.9rem 1.5rem; /* Larger button */
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 0.65rem; /* More rounded */
+            font-size: 1.15rem; /* Slightly larger font */
+            font-weight: 700; /* Bolder text */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-submit-btn:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        #form-message, #alumni-form-message, #login-form-message {
+            margin-top: 1.2rem;
+            padding: 0.85rem;
+            border-radius: 0.65rem;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        #form-message.success, #alumni-form-message.success, #login-form-message.success {
+            background-color: #d1fae5; /* Tailwind green-100 */
+            color: #065f46; /* Tailwind green-800 */
+        }
+        #form-message.error, #alumni-form-message.error, #login-form-message.error {
+            background-color: #fee2e2; /* Tailwind red-100 */
+            color: #991b1b; /* Tailwind red-800 */
+        }
+
+        /* Testimonial Carousel specific styles */
+        .testimonial-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .testimonial-wrapper {
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
+        }
+        .testimonial-item {
+            min-width: 100%;
+            flex-shrink: 0;
+            padding: 2.5rem; /* More padding */
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out forwards; /* Fade in each testimonial */
+        }
+        .testimonial-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.6); /* Darker */
+            color: white;
+            border: none;
+            padding: 1rem; /* Larger buttons */
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-size: 1.2rem;
+        }
+        .testimonial-nav-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .testimonial-nav-btn.left {
+            left: 1.5rem;
+        }
+        .testimonial-nav-btn.right {
+            right: 1.5rem;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 1.2rem; /* More padding */
+            font-size: 1.15rem; /* Slightly larger font */
+            font-weight: 600;
+            color: #334155;
+            background-color: #f8fafc;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .faq-question:hover {
+            background-color: #f1f5f9;
+        }
+        .faq-question.active {
+            background-color: #e0f2fe; /* Light blue when active */
+            color: #1e40af; /* Darker blue text */
+        }
+        .faq-question svg {
+            transition: transform 0.3s ease;
+        }
+        .faq-question.active svg {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 1.2rem 1.2rem 1.2rem;
+            background-color: white;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.6s ease-out, padding 0.6s ease-out; /* Smoother transition */
+            color: #475569;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+        }
+        .faq-answer.active {
+            max-height: 250px; /* Increased max height */
+            padding-top: 1rem;
+        }
+
+        /* Section backgrounds/gradients */
+        #home {
+            background: linear-gradient(135deg, #e0f2fe 0%, #c3dafe 100%); /* Lighter, more vibrant gradient */
+        }
+        #about, #alumni, #faq {
+            background-color: #ffffff;
+        }
+        #courses, #departments, #admissions, #student-corner, #facilities, #events, #gallery, #online-lms {
+            background-color: #f8fafc; /* Consistent light background */
+        }
+        #achievements {
+            background: linear-gradient(45deg, #3b82f6 0%, #6366f1 100%); /* Stronger, more appealing gradient */
+        }
+
+        /* Footer social icons */
+        footer a {
+            font-size: 1.25rem; /* Larger icons */
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header id="header" class="bg-white py-4 shadow-md transition-all duration-300 ease-in-out">
+        <div class="container flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://placehold.co/60x60/3b82f6/ffffff?text=LOGO" alt="College Logo" class="h-12 w-12 rounded-full">
+                <div class="text-xl font-bold text-blue-700">College Name</div>
+                <div class="text-sm text-gray-500 hidden md:block">Your Future Starts Here</div>
+            </div>
+            
+            <!-- Navigation Menu (Desktop) -->
+            <nav class="nav-menu hidden md:flex items-center space-x-6">
+                <a href="#home" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-home">Home</a>
+                <a href="#about" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-about">About Us</a>
+                <a href="#courses" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-courses">Courses</a>
+                <a href="#admissions" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-admissions">Admissions</a>
+                <a href="#student-corner" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-student-corner">Student Corner</a>
+                <a href="#facilities" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-facilities">Facilities</a>
+                <a href="#contact" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-contact">Contact Us</a>
+                
+                <!-- Search Bar -->
+                <div class="search-bar-container">
+                    <input type="text" id="search-input" class="search-input p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Search...">
+                    <button id="search-toggle" class="search-icon-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="hi">HI</button>
+                </div>
+
+                <a href="#" class="btn-primary" onclick="openModal('login-modal')" data-lang-key="login-btn">Student/Faculty Login</a>
+            </nav>
+
+            <!-- Hamburger Menu (Mobile) -->
+            <div class="hamburger md:hidden" id="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <nav id="mobile-nav-menu" class="nav-menu hidden flex-col md:hidden">
+            <a href="#home" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-home">Home</a>
+            <a href="#about" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-about">About Us</a>
+            <a href="#courses" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-courses">Courses</a>
+            <a href="#admissions" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-admissions">Admissions</a>
+            <a href="#student-corner" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-student-corner">Student Corner</a>
+            <a href="#facilities" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-facilities">Facilities</a>
+            <a href="#contact" class="nav-link text-gray-700 font-medium hover:text-blue-600" data-lang-key="nav-contact">Contact Us</a>
+            <div class="search-bar-container px-4 py-2">
+                <input type="text" id="mobile-search-input" class="search-input p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 active w-full" placeholder="Search...">
+            </div>
+            <div class="lang-switcher px-4 py-2">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="hi">HI</button>
+            </div>
+            <a href="#" class="btn-primary mx-4 mt-2 text-center" onclick="openModal('login-modal')" data-lang-key="login-btn">Student/Faculty Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Homepage Section -->
+        <section id="home" class="relative pt-20 pb-16 md:pt-24 md:pb-20 bg-gradient-to-r from-blue-50 to-indigo-50 section-hidden">
+            <div class="container flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-800 leading-tight mb-4" data-lang-key="home-heading">
+                        Welcome to Our Esteemed College!
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8" data-lang-key="home-tagline">
+                        Nurturing Minds, Building Futures.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#admissions" class="btn-primary" data-lang-key="apply-now">Apply Now</a>
+                        <a href="#gallery" class="btn-primary bg-green-500 hover:bg-green-600" data-lang-key="campus-tour">Campus Tour</a>
+                        <a href="#contact" class="btn-primary bg-yellow-500 hover:bg-yellow-600" data-lang-key="contact-us">Contact Us</a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full mt-8 lg:mt-0">
+                    <div class="slider-container h-96">
+                        <div class="slider-wrapper h-full">
+                            <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/818cf8/ffffff?text=Campus+View+1');">
+                                <div class="slider-content">
+                                    <h2 class="text-3xl font-bold" data-lang-key="slider-announcement-1-title">Admissions Open for 2025!</h2>
+                                    <p class="text-lg mt-2" data-lang-key="slider-announcement-1-desc">Apply now for various undergraduate and postgraduate programs.</p>
+                                </div>
+                            </div>
+                            <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/a78bfa/ffffff?text=Event+Highlight');">
+                                <div class="slider-content">
+                                    <h2 class="text-3xl font-bold" data-lang-key="slider-announcement-2-title">Annual Tech Fest Coming Soon!</h2>
+                                    <p class="text-lg mt-2" data-lang-key="slider-announcement-2-desc">Join us for a celebration of innovation and technology.</p>
+                                </div>
+                            </div>
+                            <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/c4b5fd/ffffff?text=Student+Life');">
+                                <div class="slider-content">
+                                    <h2 class="text-3xl font-bold" data-lang-key="slider-announcement-3-title">New Scholarship Opportunities</h2>
+                                    <p class="text-lg mt-2" data-lang-key="slider-announcement-3-desc">Explore financial aid options for deserving students.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slider-dots"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Us Section -->
+        <section id="about" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="about-heading">About Us</h2>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="history-title">Our Rich History</h3>
+                        <p class="text-gray-600 leading-relaxed" data-lang-key="history-content">
+                            Established in 19XX, College Name has been a beacon of knowledge and excellence for decades. From humble beginnings, we have grown into a leading institution, consistently striving to provide quality education and foster holistic development among our students. Our journey is marked by academic achievements, groundbreaking research, and a commitment to societal progress.
+                        </p>
+                    </div>
+                    <div class="image-hover-zoom rounded-xl overflow-hidden">
+                        <img src="https://placehold.co/600x400/60a5fa/ffffff?text=College+History" alt="College History" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div class="image-hover-zoom rounded-xl overflow-hidden order-2 md:order-1">
+                        <img src="https://placehold.co/600x400/34d399/ffffff?text=Mission+Vision" alt="Mission and Vision" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="mission-vision-title">Mission & Vision</h3>
+                        <p class="text-gray-600 leading-relaxed mb-4" data-lang-key="mission-content">
+                            **Mission:** To empower students with knowledge, skills, and values to become responsible global citizens and leaders.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed" data-lang-key="vision-content">
+                            **Vision:** To be a globally recognized center of excellence in education, research, and innovation, contributing significantly to society.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center mb-16">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="principal-message-title">Principal's Message</h3>
+                    <div class="flex flex-col items-center">
+                        <img src="https://placehold.co/150x150/fcd34d/ffffff?text=Principal" alt="Principal's Photo" class="w-36 h-36 rounded-full object-cover mb-4 shadow-lg">
+                        <p class="text-gray-600 leading-relaxed max-w-2xl mx-auto" data-lang-key="principal-message-content">
+                            "It is with immense pleasure that I welcome you to College Name. Our institution is dedicated to fostering an environment of academic rigor, intellectual curiosity, and personal growth. We believe in nurturing well-rounded individuals who are not only academically proficient but also socially responsible and ethically sound. Join us on this exciting journey of discovery and learning."
+                        </p>
+                        <p class="font-semibold text-lg mt-4 text-blue-600" data-lang-key="principal-name">Dr. Anjali Sharma</p>
+                        <p class="text-gray-500 text-sm" data-lang-key="principal-designation">Principal, College Name</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 text-center mb-6" data-lang-key="accreditation-title">Accreditation & Affiliations</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 justify-items-center">
+                        <div class="card p-4 flex flex-col items-center justify-center text-center">
+                            <img src="https://placehold.co/100x50/cbd5e1/000000?text=NAAC" alt="NAAC Logo" class="h-12 mb-2 grayscale hover:grayscale-0 transition-all duration-300">
+                            <p class="text-sm font-medium text-gray-600">NAAC Accredited 'A' Grade</p>
+                        </div>
+                        <div class="card p-4 flex flex-col items-center justify-center text-center">
+                            <img src="https://placehold.co/100x50/cbd5e1/000000?text=UGC" alt="UGC Logo" class="h-12 mb-2 grayscale hover:grayscale-0 transition-all duration-300">
+                            <p class="text-sm font-medium text-gray-600">UGC Approved</p>
+                        </div>
+                        <div class="card p-4 flex flex-col items-center justify-center text-center">
+                            <img src="https://placehold.co/100x50/cbd5e1/000000?text=AICTE" alt="AICTE Logo" class="h-12 mb-2 grayscale hover:grayscale-0 transition-all duration-300">
+                            <p class="text-sm font-medium text-gray-600">AICTE Approved</p>
+                        </div>
+                        <div class="card p-4 flex flex-col items-center justify-center text-center">
+                            <img src="https://placehold.co/100x50/cbd5e1/000000?text=University" alt="Affiliated University Logo" class="h-12 mb-2 grayscale hover:grayscale-0 transition-all duration-300">
+                            <p class="text-sm font-medium text-gray-600" data-lang-key="affiliated-university">Affiliated to State University</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Courses / Academics Section -->
+        <section id="courses" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="courses-heading">Our Programs</h2>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Undergraduate Courses -->
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-6xl text-blue-500 mb-4">🎓</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3" data-lang-key="ug-courses-title">Undergraduate Courses</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="ug-courses-desc">
+                            Explore a wide range of bachelor's degrees designed to build strong foundational knowledge.
+                        </p>
+                        <button class="btn-primary text-sm" onclick="openModal('ug-courses-modal')" data-lang-key="view-details">View Details</button>
+                    </div>
+
+                    <!-- Postgraduate Courses -->
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-6xl text-green-500 mb-4">📚</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3" data-lang-key="pg-courses-title">Postgraduate Courses</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="pg-courses-desc">
+                            Advance your expertise with our specialized master's and doctoral programs.
+                        </p>
+                        <button class="btn-primary text-sm bg-green-500 hover:bg-green-600" onclick="openModal('pg-courses-modal')" data-lang-key="view-details">View Details</button>
+                    </div>
+
+                    <!-- Diploma/Certificate Courses -->
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-6xl text-yellow-500 mb-4">📜</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3" data-lang-key="diploma-courses-title">Diploma & Certificate Courses</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="diploma-courses-desc">
+                            Gain practical skills and certifications for career enhancement.
+                        </p>
+                        <button class="btn-primary text-sm bg-yellow-500 hover:bg-yellow-600" onclick="openModal('diploma-courses-modal')" data-lang-key="view-details">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Course Details Modals (Hidden by default) -->
+                <div id="ug-courses-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeModal('ug-courses-modal')">&times;</span>
+                        <h3 class="text-2xl font-bold mb-4" data-lang-key="ug-modal-title">Undergraduate Courses</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li class="mb-2">B.Tech (Computer Science, Electronics, Mechanical) - 4 Years</li>
+                            <li class="mb-2">B.Sc (Physics, Chemistry, Mathematics, Biology) - 3 Years</li>
+                            <li class="mb-2">B.Com (Honours, General) - 3 Years</li>
+                            <li class="mb-2">B.A (English, History, Political Science, Economics) - 3 Years</li>
+                            <li>BBA (Bachelor of Business Administration) - 3 Years</li>
+                        </ul>
+                        <p class="mt-4 text-sm text-gray-500" data-lang-key="modal-fees-syllabus">
+                            For detailed fees and syllabus, please refer to the prospectus.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="pg-courses-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeModal('pg-courses-modal')">&times;</span>
+                        <h3 class="text-2xl font-bold mb-4" data-lang-key="pg-modal-title">Postgraduate Courses</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li class="mb-2">M.Tech (Software Engineering, Data Science) - 2 Years</li>
+                            <li class="mb-2">M.Sc (Physics, Chemistry, Mathematics) - 2 Years</li>
+                            <li class="mb-2">M.Com (Master of Commerce) - 2 Years</li>
+                            <li>M.A (English Literature, History) - 2 Years</li>
+                        </ul>
+                        <p class="mt-4 text-sm text-gray-500" data-lang-key="modal-fees-syllabus">
+                            For detailed fees and syllabus, please refer to the prospectus.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="diploma-courses-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeModal('diploma-courses-modal')">&times;</span>
+                        <h3 class="text-2xl font-bold mb-4" data-lang-key="diploma-modal-title">Diploma & Certificate Courses</h3>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li class="mb-2">Diploma in Web Development - 6 Months</li>
+                            <li class="mb-2">Certificate in Digital Marketing - 3 Months</li>
+                            <li class="mb-2">Diploma in Financial Management - 1 Year</li>
+                            <li>Certificate in Data Analytics - 4 Months</li>
+                        </ul>
+                        <p class="mt-4 text-sm text-gray-500" data-lang-key="modal-fees-syllabus">
+                            For detailed fees and syllabus, please refer to the prospectus.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Departments Section -->
+        <section id="departments" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="departments-heading">Our Departments</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Department Card Example -->
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/300x200/ef4444/ffffff?text=Computer+Science" alt="Computer Science Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-cs-title">Computer Science</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-cs-desc">
+                            Innovating the future with cutting-edge technology and research.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/300x200/22c55e/ffffff?text=Commerce" alt="Commerce Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-commerce-title">Commerce</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-commerce-desc">
+                            Shaping future business leaders and financial experts.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/300x200/3b82f6/ffffff?text=Arts" alt="Arts Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-arts-title">Arts & Humanities</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-arts-desc">
+                            Fostering creativity, critical thinking, and cultural understanding.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/300x200/f97316/ffffff?text=Science" alt="Science Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-science-title">Science</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-science-desc">
+                            Exploring the natural world through rigorous inquiry and discovery.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/300x200/6b7280/ffffff?text=Management" alt="Management Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-management-title">Management</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-management-desc">
+                            Developing strategic thinkers and effective leaders for tomorrow's challenges.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/300x200/ec4899/ffffff?text=Education" alt="Education Department" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="dept-education-title">Education</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-lang-key="dept-education-desc">
+                            Training the next generation of inspiring educators and researchers.
+                        </p>
+                        <a href="#" class="text-blue-600 hover:underline text-sm" data-lang-key="learn-more">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Admissions Section -->
+        <section id="admissions" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="admissions-heading">Admissions</h2>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="admission-process-title">Admission Process</h3>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-3">
+                            <li data-lang-key="process-step-1">Fill out the Online Application Form.</li>
+                            <li data-lang-key="process-step-2">Upload required documents (mark sheets, certificates, ID proof).</li>
+                            <li data-lang-key="process-step-3">Pay the application fee online.</li>
+                            <li data-lang-key="process-step-4">Appear for the entrance exam/interview (if applicable).</li>
+                            <li data-lang-key="process-step-5">Receive admission offer and complete enrollment formalities.</li>
+                        </ol>
+                    </div>
+                    <div class="image-hover-zoom rounded-xl overflow-hidden">
+                        <img src="https://placehold.co/600x400/6366f1/ffffff?text=Admission+Process" alt="Admission Process" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div class="image-hover-zoom rounded-xl overflow-hidden order-2 md:order-1">
+                        <img src="https://placehold.co/600x400/ef4444/ffffff?text=Eligibility+Criteria" alt="Eligibility Criteria" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="eligibility-title">Eligibility Criteria</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="eligibility-desc">
+                            Eligibility varies by program. Generally, a minimum of 50% marks in 10+2 for undergraduate courses and a relevant bachelor's degree for postgraduate courses are required. Specific requirements are detailed in the prospectus.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-600">
+                            <li data-lang-key="eligibility-point-1">Undergraduate: 10+2 with minimum 50% marks.</li>
+                            <li data-lang-key="eligibility-point-2">Postgraduate: Relevant Bachelor's Degree with minimum 55% marks.</li>
+                            <li data-lang-key="eligibility-point-3">Specific entrance exam scores may be required for certain programs.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center mb-16">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="important-dates-title">Important Dates</h3>
+                    <div class="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto">
+                        <ul class="text-gray-700 text-lg space-y-3">
+                            <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="date-1">
+                                <span>Application Start Date:</span> <span class="font-semibold text-blue-600">March 1, 2025</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="date-2">
+                                <span>Application End Date:</span> <span class="font-semibold text-red-600">May 31, 2025</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="date-3">
+                                <span>Entrance Exam (if applicable):</span> <span class="font-semibold text-purple-600">June 15, 2025</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="date-4">
+                                <span>Merit List Publication:</span> <span class="font-semibold text-green-600">July 5, 2025</span>
+                            </li>
+                            <li class="flex justify-between items-center" data-lang-key="date-5">
+                                <span>Admission & Enrollment:</span> <span class="font-semibold text-blue-600">July 10-20, 2025</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="#" class="btn-primary bg-purple-600 hover:bg-purple-700" data-lang-key="download-prospectus">Download Prospectus (PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Student Corner Section -->
+        <section id="student-corner" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="student-corner-heading">Student Corner</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                    <a href="#" class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-5xl text-indigo-500 mb-3">🗓️</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="timetable-title">Timetable</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="timetable-desc">View your class schedule.</p>
+                    </a>
+                    <a href="#" class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-5xl text-red-500 mb-3">📋</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="attendance-title">Attendance Portal</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="attendance-desc">Check your attendance record.</p>
+                    </a>
+                    <a href="#" class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-5xl text-yellow-500 mb-3">🏆</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="exam-results-title">Exam Results</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="exam-results-desc">Access your examination scores.</p>
+                    </a>
+                    <a href="#" class="card p-6 flex flex-col items-center text-center">
+                        <div class="text-5xl text-green-500 mb-3">💰</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="scholarships-title">Scholarships</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="scholarships-desc">Explore available financial aid.</p>
+                    </a>
+                </div>
+
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-blue-700 mb-8" data-lang-key="clubs-activities-title">Student Clubs & Activities</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="card p-6">
+                            <img src="https://placehold.co/400x250/fca5a5/ffffff?text=Coding+Club" alt="Coding Club" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="club-1-title">Coding Club</h4>
+                            <p class="text-gray-600 text-sm" data-lang-key="club-1-desc">
+                                Foster your programming skills and participate in hackathons.
+                            </p>
+                        </div>
+                        <div class="card p-6">
+                            <img src="https://placehold.co/400x250/a78bfa/ffffff?text=Debate+Club" alt="Debate Club" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="club-2-title">Debate Society</h4>
+                            <p class="text-gray-600 text-sm" data-lang-key="club-2-desc">
+                                Sharpen your public speaking and critical thinking abilities.
+                            </p>
+                        </div>
+                        <div class="card p-6">
+                            <img src="https://placehold.co/400x250/86efac/ffffff?text=Cultural+Club" alt="Cultural Club" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="club-3-title">Cultural Committee</h4>
+                            <p class="text-gray-600 text-sm" data-lang-key="club-3-desc">
+                                Celebrate diversity through arts, music, and traditional events.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Campus Facilities -->
+        <section id="facilities" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="facilities-heading">Campus Facilities</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/400x250/60a5fa/ffffff?text=Library" alt="Central Library" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-library-title">Central Library</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-library-desc">
+                            A vast collection of books, journals, and digital resources for all disciplines.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/400x250/34d399/ffffff?text=Labs" alt="Modern Laboratories" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-labs-title">Modern Laboratories</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-labs-desc">
+                            State-of-the-art labs for science, engineering, and computer studies.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/400x250/fcd34d/ffffff?text=Sports" alt="Sports Complex" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-sports-title">Sports Complex</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-sports-desc">
+                            Facilities for indoor and outdoor sports, promoting physical well-being.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/400x250/ef4444/ffffff?text=Hostel" alt="Hostel Accommodation" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-hostel-title">Hostel Accommodation</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-hostel-desc">
+                            Comfortable and secure on-campus housing for students.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/400x250/a78bfa/ffffff?text=Auditorium" alt="Auditorium" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-auditorium-title">Modern Auditorium</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-auditorium-desc">
+                            Equipped for large events, seminars, and cultural performances.
+                        </p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/400x250/38b2ac/ffffff?text=Cafeteria" alt="Cafeteria" class="w-full h-40 object-cover rounded-md mb-4 image-hover-zoom">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="facility-cafeteria-title">Cafeteria & Mess</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="facility-cafeteria-desc">
+                            Hygienic and diverse food options for students and staff.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Achievements / Statistics -->
+        <section id="achievements" class="py-16 md:py-24 bg-gradient-to-r from-blue-700 to-indigo-700 text-white section-hidden">
+            <div class="container text-center">
+                <h2 class="text-4xl font-bold mb-12" data-lang-key="achievements-heading">Our Achievements</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="flex flex-col items-center p-6 bg-white bg-opacity-10 rounded-lg shadow-lg">
+                        <div class="text-5xl font-bold text-yellow-300 mb-2 counter" data-target="25">0</div>
+                        <p class="text-lg font-semibold" data-lang-key="achievement-years">Years of Excellence</p>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-white bg-opacity-10 rounded-lg shadow-lg">
+                        <div class="text-5xl font-bold text-green-300 mb-2 counter" data-target="10000">0</div>
+                        <p class="text-lg font-semibold" data-lang-key="achievement-students">Students Graduated</p>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-white bg-opacity-10 rounded-lg shadow-lg">
+                        <div class="text-5xl font-bold text-red-300 mb-2 counter" data-target="90">0</div>
+                        <p class="text-lg font-semibold" data-lang-key="achievement-placement">Placement Rate (%)</p>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-white bg-opacity-10 rounded-lg shadow-lg">
+                        <div class="text-5xl font-bold text-blue-300 mb-2 counter" data-target="500">0</div>
+                        <p class="text-lg font-semibold" data-lang-key="achievement-faculty">Expert Faculty</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Testimonials -->
+        <section id="testimonials" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="testimonials-heading">What Our Students Say</h2>
+
+                <div class="testimonial-carousel relative max-w-4xl mx-auto">
+                    <div class="testimonial-wrapper">
+                        <!-- Testimonial Item 1 -->
+                        <div class="testimonial-item">
+                            <p class="text-lg italic text-gray-700 mb-6" data-lang-key="testimonial-1-quote">
+                                "College Name provided an incredible learning environment. The faculty were supportive, and the practical exposure I gained was invaluable for my career."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <img src="https://placehold.co/80x80/60a5fa/ffffff?text=S1" alt="Student 1" class="w-20 h-20 rounded-full object-cover mb-3 shadow-md">
+                                <p class="font-semibold text-lg text-blue-600" data-lang-key="testimonial-1-name">Ananya Sharma</p>
+                                <p class="text-gray-500 text-sm" data-lang-key="testimonial-1-course">B.Tech, Batch 2023</p>
+                            </div>
+                        </div>
+                        <!-- Testimonial Item 2 -->
+                        <div class="testimonial-item">
+                            <p class="text-lg italic text-gray-700 mb-6" data-lang-key="testimonial-2-quote">
+                                "The campus life at College Name is vibrant and inclusive. I made lifelong friends and participated in numerous clubs that shaped my personality."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <img src="https://placehold.co/80x80/34d399/ffffff?text=S2" alt="Student 2" class="w-20 h-20 rounded-full object-cover mb-3 shadow-md">
+                                <p class="font-semibold text-lg text-blue-600" data-lang-key="testimonial-2-name">Rohan Verma</p>
+                                <p class="text-gray-500 text-sm" data-lang-key="testimonial-2-course">B.Com, Batch 2024</p>
+                            </div>
+                        </div>
+                        <!-- Testimonial Item 3 -->
+                        <div class="testimonial-item">
+                            <p class="text-lg italic text-gray-700 mb-6" data-lang-key="testimonial-3-quote">
+                                "The research opportunities at College Name are exceptional. I was able to work on a project that truly made a difference, guided by brilliant professors."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <img src="https://placehold.co/80x80/fcd34d/ffffff?text=S3" alt="Student 3" class="w-20 h-20 rounded-full object-cover mb-3 shadow-md">
+                                <p class="font-semibold text-lg text-blue-600" data-lang-key="testimonial-3-name">Dr. Kavya Rao</p>
+                                <p class="text-gray-500 text-sm" data-lang-key="testimonial-3-course">M.Sc Physics, Batch 2022</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="testimonial-nav-btn left" aria-label="Previous testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="testimonial-nav-btn right" aria-label="Next testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Faculty Directory -->
+        <section id="faculty-directory" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="faculty-heading">Meet Our Esteemed Faculty</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Faculty Card 1 -->
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/150x150/3b82f6/ffffff?text=Prof+A" alt="Professor Anand Singh" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="faculty-1-name">Prof. Anand Singh</h3>
+                        <p class="text-blue-600 mb-2" data-lang-key="faculty-1-dept">Head, Computer Science</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="faculty-1-specialty">AI & Machine Learning</p>
+                        <a href="#" class="text-blue-500 hover:underline text-sm mt-2 block" data-lang-key="view-profile">View Profile</a>
+                    </div>
+                    <!-- Faculty Card 2 -->
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/150x150/22c55e/ffffff?text=Prof+B" alt="Dr. Meena Devi" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="faculty-2-name">Dr. Meena Devi</h3>
+                        <p class="text-blue-600 mb-2" data-lang-key="faculty-2-dept">Professor, Commerce</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="faculty-2-specialty">Financial Management</p>
+                        <a href="#" class="text-blue-500 hover:underline text-sm mt-2 block" data-lang-key="view-profile">View Profile</a>
+                    </div>
+                    <!-- Faculty Card 3 -->
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/150x150/ef4444/ffffff?text=Prof+C" alt="Dr. Rajesh Kumar" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="faculty-3-name">Dr. Rajesh Kumar</h3>
+                        <p class="text-blue-600 mb-2" data-lang-key="faculty-3-dept">Associate Professor, Arts</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="faculty-3-specialty">Indian History</p>
+                        <a href="#" class="text-blue-500 hover:underline text-sm mt-2 block" data-lang-key="view-profile">View Profile</a>
+                    </div>
+                    <!-- Faculty Card 4 -->
+                    <div class="card p-6 text-center">
+                        <img src="https://placehold.co/150x150/f97316/ffffff?text=Prof+D" alt="Prof. Sangeeta Rao" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="faculty-4-name">Prof. Sangeeta Rao</h3>
+                        <p class="text-blue-600 mb-2" data-lang-key="faculty-4-dept">Professor, Physics</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="faculty-4-specialty">Quantum Mechanics</p>
+                        <a href="#" class="text-blue-500 hover:underline text-sm mt-2 block" data-lang-key="view-profile">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Events & News Section -->
+        <section id="events" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="events-news-heading">Events & News</h2>
+
+                <div class="grid md:grid-cols-2 gap-10 mb-16">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="upcoming-events-title">Upcoming Events</h3>
+                        <div id="event-calendar" class="bg-white p-6 rounded-lg shadow-md">
+                            <!-- Placeholder for a full event calendar (e.g., FullCalendar.js integration) -->
+                            <p class="text-gray-600 text-center py-8" data-lang-key="calendar-placeholder">
+                                Loading Event Calendar... (Integration with FullCalendar.js or similar)
+                            </p>
+                            <ul class="list-disc list-inside text-gray-700 space-y-3">
+                                <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="event-1">
+                                    <span>Annual Sports Day:</span> <span class="font-semibold text-blue-600">August 15, 2025</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b pb-2 last:border-b-0" data-lang-key="event-2">
+                                    <span>Inter-College Debate Competition:</span> <span class="font-semibold text-green-600">September 10, 2025</span>
+                                </li>
+                                <li class="flex justify-between items-center" data-lang-key="event-3">
+                                    <span>Alumni Meet 2025:</span> <span class="font-semibold text-purple-600">October 26, 2025</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="latest-news-title">Latest News</h3>
+                        <div class="space-y-6">
+                            <div class="card p-4">
+                                <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="news-1-title">College Ranks Top in State Survey</h4>
+                                <p class="text-gray-600 text-sm mb-2" data-lang-key="news-1-date">July 5, 2025</p>
+                                <p class="text-gray-600 text-sm" data-lang-key="news-1-desc">
+                                    Our college has been recognized as the top institution in the recent state-wide academic survey.
+                                </p>
+                                <a href="#" class="text-blue-600 hover:underline text-sm mt-2 block" data-lang-key="read-more">Read More</a>
+                            </div>
+                            <div class="card p-4">
+                                <h4 class="text-xl font-semibold text-gray-800 mb-2" data-lang-key="news-2-title">Student Wins National Coding Championship</h4>
+                                <p class="text-gray-600 text-sm mb-2" data-lang-key="news-2-date">June 28, 2025</p>
+                                <p class="text-gray-600 text-sm" data-lang-key="news-2-desc">
+                                    Congratulations to our final year B.Tech student, [Student Name], for winning the prestigious national coding championship.
+                                </p>
+                                <a href="#" class="text-blue-600 hover:underline text-sm mt-2 block" data-lang-key="read-more">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="newsletter-title">College Newsletters</h3>
+                    <a href="https://placehold.co/600x400/3b82f6/ffffff?text=Newsletter+2024.pdf" target="_blank" class="btn-primary bg-indigo-600 hover:bg-indigo-700 text-lg mr-4" data-lang-key="download-newsletter-1">Download 2024 Newsletter</a>
+                    <a href="https://placehold.co/600x400/3b82f6/ffffff?text=Newsletter+2023.pdf" target="_blank" class="btn-primary bg-indigo-600 hover:bg-indigo-700 text-lg" data-lang-key="download-newsletter-2">Download 2023 Newsletter</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Alumni Section -->
+        <section id="alumni" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="alumni-heading">Alumni Network</h2>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="alumni-registration-title">Alumni Registration</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6" data-lang-key="alumni-registration-desc">
+                            Join our vibrant alumni network! Register to connect with old friends, mentor current students, and stay updated on college events and initiatives.
+                        </p>
+                        <form id="alumniRegistrationForm" class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                            <div class="mb-4">
+                                <label for="alumniName" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="alumniName">Full Name:</label>
+                                <input type="text" id="alumniName" name="alumniName" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="alumniEmail" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="alumniEmail">Email:</label>
+                                <input type="email" id="alumniEmail" name="alumniEmail" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="alumniBatch" class="block text-gray-700 text-sm font-bold mb-2" data-lang-key="alumniBatch">Graduation Year:</label>
+                                <input type="number" id="alumniBatch" name="alumniBatch" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" min="1950" max="2025" required>
+                            </div>
+                            <button type="submit" class="btn-primary w-full bg-blue-600 hover:bg-blue-700" data-lang-key="register-btn">Register Now</button>
+                            <div id="alumni-form-message" class="mt-4 text-center text-sm"></div>
+                        </form>
+                    </div>
+                    <div class="image-hover-zoom rounded-xl overflow-hidden">
+                        <img src="https://placehold.co/600x400/94a3b8/ffffff?text=Alumni+Network" alt="Alumni Network" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-semibold text-gray-800 text-center mb-8" data-lang-key="success-stories-title">Success Stories</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <img src="https://placehold.co/100x100/fcd34d/000000?text=Alumni+1" alt="Alumni 1" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h4 class="text-xl font-semibold text-gray-800" data-lang-key="alumni-story-1-name">Ms. Priya Singh</h4>
+                        <p class="text-gray-500 text-sm mb-3" data-lang-key="alumni-story-1-title">CEO, Tech Innovators Inc.</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="alumni-story-1-desc">
+                            "College Name provided me with the foundation and confidence to pursue my entrepreneurial dreams. The faculty support was immense."
+                        </p>
+                    </div>
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <img src="https://placehold.co/100x100/86efac/000000?text=Alumni+2" alt="Alumni 2" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h4 class="text-xl font-semibold text-gray-800" data-lang-key="alumni-story-2-name">Mr. Rahul Kumar</h4>
+                        <p class="text-gray-500 text-sm mb-3" data-lang-key="alumni-story-2-title">Lead Scientist, Global Pharma</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="alumni-story-2-desc">
+                            "The research facilities and academic environment here were crucial for my scientific career."
+                        </p>
+                    </div>
+                    <div class="card p-6 flex flex-col items-center text-center">
+                        <img src="https://placehold.co/100x100/a78bfa/000000?text=Alumni+3" alt="Alumni 3" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 shadow-md">
+                        <h4 class="text-xl font-semibold text-gray-800" data-lang-key="alumni-story-3-name">Dr. Sameer Khan</h4>
+                        <p class="text-gray-500 text-sm mb-3" data-lang-key="alumni-story-3-title">Renowned Author & Educator</p>
+                        <p class="text-gray-600 text-sm" data-lang-key="alumni-story-3-desc">
+                            "My time at College Name shaped my perspective and ignited my passion for literature and teaching."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="alumni-meet-title">Alumni Meet 2025</h3>
+                    <p class="text-gray-600 text-lg mb-4" data-lang-key="alumni-meet-desc">
+                        Join us for the annual Alumni Meet to reconnect, network, and celebrate our shared legacy.
+                    </p>
+                    <p class="text-blue-700 font-bold text-xl mb-4" data-lang-key="alumni-meet-date-time">Date: October 26, 2025 | Time: 10:00 AM onwards</p>
+                    <p class="text-gray-600 text-md mb-6" data-lang-key="alumni-meet-venue">Venue: College Auditorium</p>
+                    <a href="#" class="btn-primary bg-purple-600 hover:bg-purple-700" data-lang-key="register-alumni-meet">Register for Alumni Meet</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Gallery Section -->
+        <section id="gallery" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="gallery-heading">Our Gallery</h2>
+
+                <h3 class="text-2xl font-semibold text-gray-800 text-center mb-8" data-lang-key="campus-life-photos">Campus Life & Events Photos</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-16">
+                    <!-- Gallery Item 1 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/3b82f6/ffffff?text=Campus+Life+1')">
+                        <img src="https://placehold.co/400x300/3b82f6/ffffff?text=Campus+Life+1" alt="Campus Life" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 2 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/22c55e/ffffff?text=Lab+Activity')">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Lab+Activity" alt="Lab Activity" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 3 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/ef4444/ffffff?text=Sports+Day')">
+                        <img src="https://placehold.co/400x300/ef4444/ffffff?text=Sports+Day" alt="Sports Day" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 4 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/f97316/ffffff?text=Hostel+Life')">
+                        <img src="https://placehold.co/400x300/f97316/ffffff?text=Hostel+Life" alt="Hostel Life" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 5 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/6366f1/ffffff?text=Convocation')">
+                        <img src="https://placehold.co/400x300/6366f1/ffffff?text=Convocation" alt="Convocation" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Gallery Item 6 -->
+                    <div class="card image-hover-zoom cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/a855f7/ffffff?text=Classroom')">
+                        <img src="https://placehold.co/400x300/a855f7/ffffff?text=Classroom" alt="Classroom" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <!-- Add more gallery items as needed -->
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6" data-lang-key="virtual-tour-title">Virtual Campus Tour</h3>
+                    <div class="relative aspect-video max-w-3xl mx-auto rounded-xl overflow-hidden shadow-lg">
+                        <!-- Replace with your actual YouTube or Vimeo embed code -->
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal for Gallery -->
+        <div id="lightbox-modal" class="modal">
+            <span class="close-button" onclick="closeModal('lightbox-modal')">&times;</span>
+            <img class="modal-content" id="lightbox-image" src="" alt="Gallery Image">
+        </div>
+
+        <!-- New Section: FAQ -->
+        <section id="faq" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="faq-heading">Frequently Asked Questions</h2>
+
+                <div class="max-w-3xl mx-auto">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                            <span data-lang-key="faq-q1">What are the admission requirements?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div id="faq-answer-1" class="faq-answer">
+                            <p data-lang-key="faq-a1">Admission requirements vary by program. Generally, a minimum of 50% marks in 10+2 for undergraduate courses and a relevant bachelor's degree for postgraduate courses are required. Please refer to the Admissions section for detailed criteria.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                            <span data-lang-key="faq-q2">Do you offer scholarships?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div id="faq-answer-2" class="faq-answer">
+                            <p data-lang-key="faq-a2">Yes, College Name offers various scholarships based on merit, financial need, and specific categories. Details can be found in the Student Corner section under 'Scholarships'.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                            <span data-lang-key="faq-q3">What are the career opportunities after graduation?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div id="faq-answer-3" class="faq-answer">
+                            <p data-lang-key="faq-a3">Our dedicated placement cell works tirelessly to connect students with top companies. Graduates from College Name are highly sought after in various industries, including IT, finance, education, and research.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+                            <span data-lang-key="faq-q4">Is hostel accommodation available?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div id="faq-answer-4" class="faq-answer">
+                            <p data-lang-key="faq-a4">Yes, we provide comfortable and secure on-campus hostel accommodation for both male and female students. Please visit the Facilities section or contact the administration for more details.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Contact Us Section -->
+        <section id="contact" class="py-16 md:py-24 bg-white section-hidden">
+            <div class="container">
+                <h2 class="text-4xl font-bold text-center text-blue-700 mb-12" data-lang-key="contact-heading">Contact Us</h2>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="get-in-touch-title">Get In Touch</h3>
+                        <p class="text-gray-600 mb-4" data-lang-key="contact-intro">
+                            We'd love to hear from you! Reach out to us through the contact form, or find our details below.
+                        </p>
+                        <div class="space-y-4 mb-8">
+                            <p class="flex items-center text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
+                                <span data-lang-key="address">123 College Road, Muzaffarpur, Bihar, India</span>
+                            </p>
+                            <p class="flex items-center text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.106l-1.742-.58a1.125 1.125 0 01-.62-.952V8.82c0-.409-.21-.76-.519-.97l-2.612-1.627a1.125 1.125 0 00-1.449-.27l-1.474.87a1.125 1.125 0 01-1.292.175l-1.474-.87a1.125 1.125 0 00-1.449.27L3.92 7.85c-.309.21-.519.561-.519.97v3.94c0 .394-.21.745-.519.954l-2.612 1.627a1.125 1.125 0 00-.27 1.449l.87 1.474a1.125 1.125 0 01.175 1.292l-.87 1.474a1.125 1.125 0 00.27 1.449l1.627 2.612c.21.309.561.519.97.519h3.94c.394 0 .745-.21.954-.519l1.627-2.612a1.125 1.125 0 001.449-.27l.87-1.474a1.125 1.125 0 01.175-1.292l-1.474-.87a1.125 1.125 0 00-.27-1.449z" />
+                                </svg>
+                                <span data-lang-key="phone">Phone: +91 12345 67890</span>
+                            </p>
+                            <p class="flex items-center text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-blue-500 mr-3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                                <span data-lang-key="email">Email: info@collegename.ac.in</span>
+                            </p>
+                        </div>
+
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-lang-key="find-us-title">Find Us on Map</h3>
+                        <div class="relative aspect-video rounded-xl overflow-hidden shadow-lg">
+                            <!-- Replace with your actual Google Maps embed iframe -->
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114988.48154562512!2d85.30006764999999!3d26.12030995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed102c91845187%3A0x1c3f9b2d8e6c7c0!2sMuzaffarpur%2C%20Bihar!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-container">
+                        <h3 class="text-2xl font-bold mb-4 text-center" data-lang-key="send-message-form-title">Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name" data-lang-key="name">Your Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" data-lang-key="email">Your Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject" data-lang-key="subject">Subject</label>
+                                <input type="text" id="subject" name="subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="message" data-lang-key="message">Message</label>
+                                <textarea id="message" name="message" required></textarea>
+                            </div>
+                            <button type="submit" class="form-submit-btn" data-lang-key="sendMessage">Send Message</button>
+                        </form>
+                        <div id="form-message"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extra Feature: Online Classes / LMS Integration Placeholder -->
+        <section id="online-lms" class="py-16 md:py-24 bg-gray-50 section-hidden">
+            <div class="container text-center">
+                <h2 class="text-4xl font-bold text-blue-700 mb-8" data-lang-key="online-lms-heading">Online Classes & LMS</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8" data-lang-key="online-lms-desc">
+                    Access your online courses, learning materials, and assignments through our integrated Learning Management System. Engage in virtual classrooms and collaborative learning environments.
+                </p>
+                <a href="#" class="btn-primary bg-blue-600 hover:bg-blue-700 text-lg" data-lang-key="access-lms">Access LMS Portal</a>
+                <div class="mt-8 image-hover-zoom rounded-xl overflow-hidden inline-block">
+                    <img src="https://placehold.co/800x450/4f46e5/ffffff?text=LMS+Platform" alt="LMS Platform" class="w-full h-auto object-cover">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Live Chat Button -->
+    <div class="live-chat-btn" onclick="openModal('live-chat-modal')" aria-label="Live Chat">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Live Chat Modal -->
+    <div id="live-chat-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('live-chat-modal')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4" data-lang-key="live-chat-title">Live Chat Support</h3>
+            <p class="text-gray-700 mb-4" data-lang-key="live-chat-desc">
+                Our support team is here to help you. Please type your message below.
+            </p>
+            <!-- In a real scenario, this would be a third-party chat widget integration -->
+            <div class="bg-gray-100 p-4 rounded-md h-48 overflow-y-auto mb-4">
+                <p class="text-gray-500" data-lang-key="chat-placeholder">Chat messages will appear here...</p>
+            </div>
+            <input type="text" placeholder="Type your message..." class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button class="btn-primary w-full mt-4" data-lang-key="send-message-btn">Send</button>
+        </div>
+    </div>
+
+    <!-- Student/Faculty Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('login-modal')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4 text-center" data-lang-key="login-modal-title">Student / Faculty Login</h3>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username" data-lang-key="username-label">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" data-lang-key="password-label">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="form-submit-btn bg-blue-600 hover:bg-blue-700" data-lang-key="login-btn-submit">Login</button>
+            </form>
+            <div id="login-form-message" class="mt-4 text-center text-sm"></div>
+            <p class="text-center text-sm text-gray-600 mt-4" data-lang-key="forgot-password">
+                <a href="#" class="text-blue-600 hover:underline">Forgot Password?</a> | <a href="#" class="text-blue-600 hover:underline">Register</a>
+            </p>
+        </div>
+    </div>
+
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div class="mb-4 md:mb-0">
+                <p>&copy; 2025 College Name. All rights reserved.</p>
+                <p class="text-sm text-gray-400" data-lang-key="copyright-info">Designed with ❤️ for Education</p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" data-lang-key="privacy-policy">Privacy Policy</a>
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" data-lang-key="terms-of-service">Terms of Service</a>
+            </div>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Language Translation Data ---
+        const translations = {
+            en: {
+                "nav-home": "Home",
+                "nav-about": "About Us",
+                "nav-courses": "Courses",
+                "nav-admissions": "Admissions",
+                "nav-student-corner": "Student Corner",
+                "nav-facilities": "Facilities",
+                "nav-contact": "Contact Us",
+                "login-btn": "Student/Faculty Login",
+                "home-heading": "Welcome to Our Esteemed College!",
+                "home-tagline": "Nurturing Minds, Building Futures.",
+                "apply-now": "Apply Now",
+                "campus-tour": "Campus Tour",
+                "contact-us": "Contact Us",
+                "slider-announcement-1-title": "Admissions Open for 2025!",
+                "slider-announcement-1-desc": "Apply now for various undergraduate and postgraduate programs.",
+                "slider-announcement-2-title": "Annual Tech Fest Coming Soon!",
+                "slider-announcement-2-desc": "Join us for a celebration of innovation and technology.",
+                "slider-announcement-3-title": "New Scholarship Opportunities",
+                "slider-announcement-3-desc": "Explore financial aid options for deserving students.",
+                "about-heading": "About Us",
+                "history-title": "Our Rich History",
+                "history-content": "Established in 19XX, College Name has been a beacon of knowledge and excellence for decades. From humble beginnings, we have grown into a leading institution, consistently striving to provide quality education and foster holistic development among our students. Our journey is marked by academic achievements, groundbreaking research, and a commitment to societal progress.",
+                "mission-vision-title": "Mission & Vision",
+                "mission-content": "**Mission:** To empower students with knowledge, skills, and values to become responsible global citizens and leaders.",
+                "vision-content": "**Vision:** To be a globally recognized center of excellence in education, research, and innovation, contributing significantly to society.",
+                "principal-message-title": "Principal's Message",
+                "principal-message-content": "\"It is with immense pleasure that I welcome you to College Name. Our institution is dedicated to fostering an environment of academic rigor, intellectual curiosity, and personal growth. We believe in nurturing well-rounded individuals who are not only academically proficient but also socially responsible and ethically sound. Join us on this exciting journey of discovery and learning.\"",
+                "principal-name": "Dr. Anjali Sharma",
+                "principal-designation": "Principal, College Name",
+                "accreditation-title": "Accreditation & Affiliations",
+                "affiliated-university": "Affiliated to State University",
+                "courses-heading": "Our Programs",
+                "ug-courses-title": "Undergraduate Courses",
+                "ug-courses-desc": "Explore a wide range of bachelor's degrees designed to build strong foundational knowledge.",
+                "pg-courses-title": "Postgraduate Courses",
+                "pg-courses-desc": "Advance your expertise with our specialized master's and doctoral programs.",
+                "diploma-courses-title": "Diploma & Certificate Courses",
+                "diploma-courses-desc": "Gain practical skills and certifications for career enhancement.",
+                "view-details": "View Details",
+                "ug-modal-title": "Undergraduate Courses",
+                "pg-modal-title": "Postgraduate Courses",
+                "diploma-modal-title": "Diploma & Certificate Courses",
+                "modal-fees-syllabus": "For detailed fees and syllabus, please refer to the prospectus.",
+                "departments-heading": "Our Departments",
+                "dept-cs-title": "Computer Science",
+                "dept-cs-desc": "Innovating the future with cutting-edge technology and research.",
+                "dept-commerce-title": "Commerce",
+                "dept-commerce-desc": "Shaping future business leaders and financial experts.",
+                "dept-arts-title": "Arts & Humanities",
+                "dept-arts-desc": "Fostering creativity, critical thinking, and cultural understanding.",
+                "dept-science-title": "Science",
+                "dept-science-desc": "Exploring the natural world through rigorous inquiry and discovery.",
+                "dept-management-title": "Management",
+                "dept-management-desc": "Developing strategic thinkers and effective leaders for tomorrow's challenges.",
+                "dept-education-title": "Education",
+                "dept-education-desc": "Training the next generation of inspiring educators and researchers.",
+                "learn-more": "Learn More",
+                "admissions-heading": "Admissions",
+                "admission-process-title": "Admission Process",
+                "process-step-1": "Fill out the Online Application Form.",
+                "process-step-2": "Upload required documents (mark sheets, certificates, ID proof).",
+                "process-step-3": "Pay the application fee online.",
+                "process-step-4": "Appear for the entrance exam/interview (if applicable).",
+                "process-step-5": "Receive admission offer and complete enrollment formalities.",
+                "eligibility-title": "Eligibility Criteria",
+                "eligibility-desc": "Eligibility varies by program. Generally, a minimum of 50% marks in 10+2 for undergraduate courses and a relevant bachelor's degree for postgraduate courses are required. Specific requirements are detailed in the prospectus.",
+                "eligibility-point-1": "Undergraduate: 10+2 with minimum 50% marks.",
+                "eligibility-point-2": "Postgraduate: Relevant Bachelor's Degree with minimum 55% marks.",
+                "eligibility-point-3": "Specific entrance exam scores may be required for certain programs.",
+                "important-dates-title": "Important Dates",
+                "date-1": "Application Start Date:",
+                "date-2": "Application End Date:",
+                "date-3": "Entrance Exam (if applicable):",
+                "date-4": "Merit List Publication:",
+                "date-5": "Admission & Enrollment:",
+                "download-prospectus": "Download Prospectus (PDF)",
+                "student-corner-heading": "Student Corner",
+                "timetable-title": "Timetable",
+                "timetable-desc": "View your class schedule.",
+                "attendance-title": "Attendance Portal",
+                "attendance-desc": "Check your attendance record.",
+                "exam-results-title": "Exam Results",
+                "exam-results-desc": "Access your examination scores.",
+                "scholarships-title": "Scholarships",
+                "scholarships-desc": "Explore available financial aid.",
+                "clubs-activities-title": "Student Clubs & Activities",
+                "club-1-title": "Coding Club",
+                "club-1-desc": "Foster your programming skills and participate in hackathons.",
+                "club-2-title": "Debate Society",
+                "club-2-desc": "Sharpen your public speaking and critical thinking abilities.",
+                "club-3-title": "Cultural Committee",
+                "club-3-desc": "Celebrate diversity through arts, music, and traditional events.",
+                "facilities-heading": "Campus Facilities",
+                "facility-library-title": "Central Library",
+                "facility-library-desc": "A vast collection of books, journals, and digital resources for all disciplines.",
+                "facility-labs-title": "Modern Laboratories",
+                "facility-labs-desc": "State-of-the-art labs for science, engineering, and computer studies.",
+                "facility-sports-title": "Sports Complex",
+                "facility-sports-desc": "Facilities for indoor and outdoor sports, promoting physical well-being.",
+                "facility-hostel-title": "Hostel Accommodation",
+                "facility-hostel-desc": "Comfortable and secure on-campus housing for students.",
+                "facility-auditorium-title": "Modern Auditorium",
+                "facility-auditorium-desc": "Equipped for large events, seminars, and cultural performances.",
+                "facility-cafeteria-title": "Cafeteria & Mess",
+                "facility-cafeteria-desc": "Hygienic and diverse food options for students and staff.",
+                "achievements-heading": "Our Achievements",
+                "achievement-years": "Years of Excellence",
+                "achievement-students": "Students Graduated",
+                "achievement-placement": "Placement Rate (%)",
+                "achievement-faculty": "Expert Faculty",
+                "testimonials-heading": "What Our Students Say",
+                "testimonial-1-quote": "\"College Name provided an incredible learning environment. The faculty were supportive, and the practical exposure I gained was invaluable for my career.\"",
+                "testimonial-1-name": "Ananya Sharma",
+                "testimonial-1-course": "B.Tech, Batch 2023",
+                "testimonial-2-quote": "\"The campus life at College Name is vibrant and inclusive. I made lifelong friends and participated in numerous clubs that shaped my personality.\"",
+                "testimonial-2-name": "Rohan Verma",
+                "testimonial-2-course": "B.Com, Batch 2024",
+                "testimonial-3-quote": "\"The research opportunities at College Name are exceptional. I was able to work on a project that truly made a difference, guided by brilliant professors.\"",
+                "testimonial-3-name": "Dr. Kavya Rao",
+                "testimonial-3-course": "M.Sc Physics, Batch 2022",
+                "faculty-heading": "Meet Our Esteemed Faculty",
+                "faculty-1-name": "Prof. Anand Singh",
+                "faculty-1-dept": "Head, Computer Science",
+                "faculty-1-specialty": "AI & Machine Learning",
+                "faculty-2-name": "Dr. Meena Devi",
+                "faculty-2-dept": "Professor, Commerce",
+                "faculty-2-specialty": "Financial Management",
+                "faculty-3-name": "Dr. Rajesh Kumar",
+                "faculty-3-dept": "Associate Professor, Arts",
+                "faculty-3-specialty": "Indian History",
+                "faculty-4-name": "Prof. Sangeeta Rao",
+                "faculty-4-dept": "Professor, Physics",
+                "faculty-4-specialty": "Quantum Mechanics",
+                "view-profile": "View Profile",
+                "events-news-heading": "Events & News",
+                "upcoming-events-title": "Upcoming Events",
+                "calendar-placeholder": "Loading Event Calendar... (Integration with FullCalendar.js or similar)",
+                "event-1": "Annual Sports Day:",
+                "event-2": "Inter-College Debate Competition:",
+                "event-3": "Alumni Meet 2025:",
+                "latest-news-title": "Latest News",
+                "news-1-title": "College Ranks Top in State Survey",
+                "news-1-date": "July 5, 2025",
+                "news-1-desc": "Our college has been recognized as the top institution in the recent state-wide academic survey.",
+                "news-2-title": "Student Wins National Coding Championship",
+                "news-2-date": "June 28, 2025",
+                "news-2-desc": "Congratulations to our final year B.Tech student, [Student Name], for winning the prestigious national coding championship.",
+                "read-more": "Read More",
+                "newsletter-title": "College Newsletters",
+                "download-newsletter-1": "Download 2024 Newsletter",
+                "download-newsletter-2": "Download 2023 Newsletter",
+                "alumni-heading": "Alumni Network",
+                "alumni-registration-title": "Alumni Registration",
+                "alumni-registration-desc": "Join our vibrant alumni network! Register to connect with old friends, mentor current students, and stay updated on college events and initiatives.",
+                "register-btn": "Register Now",
+                "success-stories-title": "Success Stories",
+                "alumni-story-1-name": "Ms. Priya Singh",
+                "alumni-story-1-title": "CEO, Tech Innovators Inc.",
+                "alumni-story-1-desc": "\"College Name provided me with the foundation and confidence to pursue my entrepreneurial dreams. The faculty support was immense.\"",
+                "alumni-story-2-name": "Mr. Rahul Kumar",
+                "alumni-story-2-title": "Lead Scientist, Global Pharma",
+                "alumni-story-2-desc": "\"The research facilities and academic environment here were crucial for my scientific career.\"",
+                "alumni-story-3-name": "Dr. Sameer Khan",
+                "alumni-story-3-title": "Renowned Author & Educator",
+                "alumni-story-3-desc": "\"My time at College Name shaped my perspective and ignited my passion for literature and teaching.\"",
+                "alumni-meet-title": "Alumni Meet 2025",
+                "alumni-meet-desc": "Join us for the annual Alumni Meet to reconnect, network, and celebrate our shared legacy.",
+                "alumni-meet-date-time": "Date: October 26, 2025 | Time: 10:00 AM onwards",
+                "alumni-meet-venue": "Venue: College Auditorium",
+                "register-alumni-meet": "Register for Alumni Meet",
+                "gallery-heading": "Our Gallery",
+                "campus-life-photos": "Campus Life & Events Photos",
+                "virtual-tour-title": "Virtual Campus Tour",
+                "faq-heading": "Frequently Asked Questions",
+                "faq-q1": "What are the admission requirements?",
+                "faq-a1": "Admission requirements vary by program. Generally, a minimum of 50% marks in 10+2 for undergraduate courses and a relevant bachelor's degree for postgraduate courses are required. Please refer to the Admissions section for detailed criteria.",
+                "faq-q2": "Do you offer scholarships?",
+                "faq-a2": "Yes, College Name offers various scholarships based on merit, financial need, and specific categories. Details can be found in the Student Corner section under 'Scholarships'.",
+                "faq-q3": "What are the career opportunities after graduation?",
+                "faq-a3": "Our dedicated placement cell works tirelessly to connect students with top companies. Graduates from College Name are highly sought after in various industries, including IT, finance, education, and research.",
+                "faq-q4": "Is hostel accommodation available?",
+                "faq-a4": "Yes, we provide comfortable and secure on-campus hostel accommodation for both male and female students. Please visit the Facilities section or contact the administration for more details.",
+                "contact-heading": "Contact Us",
+                "get-in-touch-title": "Get In Touch",
+                "contact-intro": "We'd love to hear from you! Reach out to us through the contact form, or find our details below.",
+                "address": "123 College Road, Muzaffarpur, Bihar, India",
+                "phone": "Phone: +91 12345 67890",
+                "email": "Email: info@collegename.ac.in",
+                "find-us-title": "Find Us on Map",
+                "send-message-form-title": "Send Us a Message",
+                "online-lms-heading": "Online Classes & LMS",
+                "online-lms-desc": "Access your online courses, learning materials, and assignments through our integrated Learning Management System. Engage in virtual classrooms and collaborative learning environments.",
+                "access-lms": "Access LMS Portal",
+                "live-chat-title": "Live Chat Support",
+                "live-chat-desc": "Our support team is here to help you. Please type your message below.",
+                "chat-placeholder": "Chat messages will appear here...",
+                "send-message-btn": "Send",
+                "login-modal-title": "Student / Faculty Login",
+                "username-label": "Username:",
+                "password-label": "Password:",
+                "login-btn-submit": "Login",
+                "forgot-password": "Forgot Password?",
+                "privacy-policy": "Privacy Policy",
+                "terms-of-service": "Terms of Service",
+                "copyright-info": "Designed with ❤️ for Education",
+                // Form specific
+                "alumniName": "Full Name:",
+                "alumniEmail": "Email:",
+                "alumniBatch": "Graduation Year:",
+                "name": "Your Name",
+                "email": "Your Email",
+                "subject": "Subject",
+                "message": "Message",
+                "sendMessage": "Send Message"
+            },
+            hi: {
+                "nav-home": "होम",
+                "nav-about": "हमारे बारे में",
+                "nav-courses": "पाठ्यक्रम",
+                "nav-admissions": "प्रवेश",
+                "nav-student-corner": "छात्र कॉर्नर",
+                "nav-facilities": "सुविधाएं",
+                "nav-contact": "हमसे संपर्क करें",
+                "login-btn": "छात्र/संकाय लॉगिन",
+                "home-heading": "हमारे प्रतिष्ठित कॉलेज में आपका स्वागत है!",
+                "home-tagline": "ज्ञान का पोषण, भविष्य का निर्माण।",
+                "apply-now": "अभी आवेदन करें",
+                "campus-tour": "कैंपस टूर",
+                "contact-us": "हमसे संपर्क करें",
+                "slider-announcement-1-title": "2025 के लिए प्रवेश खुले!",
+                "slider-announcement-1-desc": "विभिन्न स्नातक और स्नातकोत्तर कार्यक्रमों के लिए अभी आवेदन करें।",
+                "slider-announcement-2-title": "वार्षिक टेक फेस्ट जल्द ही आ रहा है!",
+                "slider-announcement-2-desc": "नवाचार और प्रौद्योगिकी के उत्सव में हमारे साथ जुड़ें।",
+                "slider-announcement-3-title": "नई छात्रवृत्ति के अवसर",
+                "slider-announcement-3-desc": "योग्य छात्रों के लिए वित्तीय सहायता विकल्पों का अन्वेषण करें।",
+                "about-heading": "हमारे बारे में",
+                "history-title": "हमारा समृद्ध इतिहास",
+                "history-content": "19XX में स्थापित, कॉलेज का नाम दशकों से ज्ञान और उत्कृष्टता का प्रतीक रहा है। विनम्र शुरुआत से, हम एक अग्रणी संस्थान के रूप में विकसित हुए हैं, जो लगातार गुणवत्तापूर्ण शिक्षा प्रदान करने और अपने छात्रों के बीच समग्र विकास को बढ़ावा देने का प्रयास कर रहे हैं। हमारी यात्रा अकादमिक उपलब्धियों, अभूतपूर्व अनुसंधान और सामाजिक प्रगति के प्रति प्रतिबद्धता से चिह्नित है।",
+                "mission-vision-title": "मिशन और विजन",
+                "mission-content": "**मिशन:** छात्रों को जिम्मेदार वैश्विक नागरिक और नेता बनने के लिए ज्ञान, कौशल और मूल्यों के साथ सशक्त बनाना।",
+                "vision-content": "**विजन:** शिक्षा, अनुसंधान और नवाचार में विश्व स्तर पर मान्यता प्राप्त उत्कृष्टता का केंद्र बनना, समाज में महत्वपूर्ण योगदान देना।",
+                "principal-message-title": "प्रिंसिपल का संदेश",
+                "principal-message-content": "\"मुझे आपको कॉलेज का नाम में स्वागत करते हुए बहुत खुशी हो रही है। हमारा संस्थान अकादमिक कठोरता, बौद्धिक जिज्ञासा और व्यक्तिगत विकास के माहौल को बढ़ावा देने के लिए समर्पित है। हम ऐसे सुशिक्षित व्यक्तियों का पोषण करने में विश्वास करते हैं जो न केवल अकादमिक रूप से कुशल हैं बल्कि सामाजिक रूप से जिम्मेदार और नैतिक रूप से भी सही हैं। खोज और सीखने की इस रोमांचक यात्रा में हमारे साथ जुड़ें।\"",
+                "principal-name": "डॉ. अंजलि शर्मा",
+                "principal-designation": "प्रिंसिपल, कॉलेज का नाम",
+                "accreditation-title": "मान्यता और संबद्धता",
+                "affiliated-university": "राज्य विश्वविद्यालय से संबद्ध",
+                "courses-heading": "हमारे कार्यक्रम",
+                "ug-courses-title": "स्नातक पाठ्यक्रम",
+                "ug-courses-desc": "मजबूत मूलभूत ज्ञान बनाने के लिए डिज़ाइन किए गए स्नातक डिग्री की एक विस्तृत श्रृंखला का अन्वेषण करें।",
+                "pg-courses-title": "स्नातकोत्तर पाठ्यक्रम",
+                "pg-courses-desc": "हमारे विशिष्ट मास्टर और डॉक्टरेट कार्यक्रमों के साथ अपनी विशेषज्ञता को आगे बढ़ाएं।",
+                "diploma-courses-title": "डिप्लोमा और प्रमाण पत्र पाठ्यक्रम",
+                "diploma-courses-desc": "करियर बढ़ाने के लिए व्यावहारिक कौशल और प्रमाणपत्र प्राप्त करें।",
+                "view-details": "विवरण देखें",
+                "ug-modal-title": "स्नातक पाठ्यक्रम",
+                "pg-modal-title": "स्नातकोत्तर पाठ्यक्रम",
+                "diploma-modal-title": "डिप्लोमा और प्रमाण पत्र पाठ्यक्रम",
+                "modal-fees-syllabus": "विस्तृत शुल्क और पाठ्यक्रम के लिए, कृपया प्रॉस्पेक्टस देखें।",
+                "departments-heading": "हमारे विभाग",
+                "dept-cs-title": "कंप्यूटर विज्ञान",
+                "dept-cs-desc": "अत्याधुनिक प्रौद्योगिकी और अनुसंधान के साथ भविष्य का नवाचार।",
+                "dept-commerce-title": "वाणिज्य",
+                "dept-commerce-desc": "भविष्य के व्यापारिक नेताओं और वित्तीय विशेषज्ञों को आकार देना।",
+                "dept-arts-title": "कला और मानविकी",
+                "dept-arts-desc": "रचनात्मकता, महत्वपूर्ण सोच और सांस्कृतिक समझ को बढ़ावा देना।",
+                "dept-science-title": "विज्ञान",
+                "dept-science-desc": "कठोर जांच और खोज के माध्यम से प्राकृतिक दुनिया की खोज।",
+                "dept-management-title": "प्रबंधन",
+                "dept-management-desc": "कल की चुनौतियों के लिए रणनीतिक विचारकों और प्रभावी नेताओं का विकास।",
+                "dept-education-title": "शिक्षा",
+                "dept-education-desc": "प्रेरणादायक शिक्षकों और शोधकर्ताओं की अगली पीढ़ी को प्रशिक्षित करना।",
+                "learn-more": "और जानें",
+                "admissions-heading": "प्रवेश",
+                "admission-process-title": "प्रवेश प्रक्रिया",
+                "process-step-1": "ऑनलाइन आवेदन पत्र भरें।",
+                "process-step-2": "आवश्यक दस्तावेज अपलोड करें (मार्कशीट, प्रमाण पत्र, आईडी प्रूफ)।",
+                "process-step-3": "ऑनलाइन आवेदन शुल्क का भुगतान करें।",
+                "process-step-4": "प्रवेश परीक्षा/साक्षात्कार के लिए उपस्थित हों (यदि लागू हो)।",
+                "process-step-5": "प्रवेश प्रस्ताव प्राप्त करें और नामांकन औपचारिकताएं पूरी करें।",
+                "eligibility-title": "पात्रता मापदंड",
+                "eligibility-desc": "पात्रता कार्यक्रम के अनुसार भिन्न होती है। आम तौर पर, स्नातक पाठ्यक्रमों के लिए 10+2 में न्यूनतम 50% अंक और स्नातकोत्तर पाठ्यक्रमों के लिए एक प्रासंगिक स्नातक डिग्री की आवश्यकता होती है। विशिष्ट आवश्यकताएं प्रॉस्पेक्टस में विस्तृत हैं।",
+                "eligibility-point-1": "स्नातक: 10+2 न्यूनतम 50% अंकों के साथ।",
+                "eligibility-point-2": "स्नातकोत्तर: प्रासंगिक स्नातक डिग्री न्यूनतम 55% अंकों के साथ।",
+                "eligibility-point-3": "कुछ कार्यक्रमों के लिए विशिष्ट प्रवेश परीक्षा स्कोर की आवश्यकता हो सकती है।",
+                "important-dates-title": "महत्वपूर्ण तिथियाँ",
+                "date-1": "आवेदन प्रारंभ तिथि:",
+                "date-2": "आवेदन अंतिम तिथि:",
+                "date-3": "प्रवेश परीक्षा (यदि लागू हो):",
+                "date-4": "मेरिट सूची प्रकाशन:",
+                "date-5": "प्रवेश और नामांकन:",
+                "download-prospectus": "प्रॉस्पेक्टस डाउनलोड करें (पीडीएफ)",
+                "student-corner-heading": "छात्र कॉर्नर",
+                "timetable-title": "समय सारिणी",
+                "timetable-desc": "अपनी कक्षा का कार्यक्रम देखें।",
+                "attendance-title": "उपस्थिति पोर्टल",
+                "attendance-desc": "अपनी उपस्थिति रिकॉर्ड जांचें।",
+                "exam-results-title": "परीक्षा परिणाम",
+                "exam-results-desc": "अपने परीक्षा स्कोर तक पहुंचें।",
+                "scholarships-title": "छात्रवृत्ति",
+                "scholarships-desc": "उपलब्ध वित्तीय सहायता का अन्वेषण करें।",
+                "clubs-activities-title": "छात्र क्लब और गतिविधियाँ",
+                "club-1-title": "कोडिंग क्लब",
+                "club-1-desc": "अपने प्रोग्रामिंग कौशल को बढ़ावा दें और हैकथॉन में भाग लें।",
+                "club-2-title": "बहस सोसाइटी",
+                "club-2-desc": "अपने सार्वजनिक बोलने और महत्वपूर्ण सोच क्षमताओं को तेज करें।",
+                "club-3-title": "सांस्कृतिक समिति",
+                "club-3-desc": "कला, संगीत और पारंपरिक आयोजनों के माध्यम से विविधता का जश्न मनाएं।",
+                "facilities-heading": "कैंपस सुविधाएं",
+                "facility-library-title": "केंद्रीय पुस्तकालय",
+                "facility-library-desc": "सभी विषयों के लिए पुस्तकों, पत्रिकाओं और डिजिटल संसाधनों का एक विशाल संग्रह।",
+                "facility-labs-title": "आधुनिक प्रयोगशालाएं",
+                "facility-labs-desc": "विज्ञान, इंजीनियरिंग और कंप्यूटर अध्ययन के लिए अत्याधुनिक प्रयोगशालाएं।",
+                "facility-sports-title": "खेल परिसर",
+                "facility-sports-desc": "इनडोर और आउटडोर खेलों के लिए सुविधाएं, शारीरिक कल्याण को बढ़ावा देना।",
+                "facility-hostel-title": "छात्रावास आवास",
+                "facility-hostel-desc": "छात्रों के लिए आरामदायक और सुरक्षित ऑन-कैंपस आवास।",
+                "facility-auditorium-title": "आधुनिक सभागार",
+                "facility-auditorium-desc": "बड़े आयोजनों, सेमिनारों और सांस्कृतिक प्रदर्शनों के लिए सुसज्जित।",
+                "facility-cafeteria-title": "कैंटीन और मेस",
+                "facility-cafeteria-desc": "छात्रों और कर्मचारियों के लिए स्वच्छ और विविध भोजन विकल्प।",
+                "achievements-heading": "हमारी उपलब्धियां",
+                "achievement-years": "उत्कृष्टता के वर्ष",
+                "achievement-students": "छात्र स्नातक",
+                "achievement-placement": "प्लेसमेंट दर (%)",
+                "achievement-faculty": "विशेषज्ञ संकाय",
+                "testimonials-heading": "हमारे छात्र क्या कहते हैं",
+                "testimonial-1-quote": "\"कॉलेज का नाम ने एक अविश्वसनीय सीखने का माहौल प्रदान किया। संकाय सहायक थे, और मुझे जो व्यावहारिक अनुभव मिला वह मेरे करियर के लिए अमूल्य था।\"",
+                "testimonial-1-name": "अनन्या शर्मा",
+                "testimonial-1-course": "बी.टेक, बैच 2023",
+                "testimonial-2-quote": "\"कॉलेज का नाम में कैंपस जीवन जीवंत और समावेशी है। मैंने आजीवन दोस्त बनाए और कई क्लबों में भाग लिया जिन्होंने मेरे व्यक्तित्व को आकार दिया।\"",
+                "testimonial-2-name": "रोहन वर्मा",
+                "testimonial-2-course": "बी.कॉम, बैच 2024",
+                "testimonial-3-quote": "\"कॉलेज का नाम में अनुसंधान के अवसर असाधारण हैं। मैं एक ऐसी परियोजना पर काम करने में सक्षम था जिसने वास्तव में एक अंतर बनाया, प्रतिभाशाली प्रोफेसरों द्वारा निर्देशित।\"",
+                "testimonial-3-name": "डॉ. काव्या राव",
+                "testimonial-3-course": "एम.एससी भौतिकी, बैच 2022",
+                "faculty-heading": "हमारे सम्मानित संकाय से मिलें",
+                "faculty-1-name": "प्रो. आनंद सिंह",
+                "faculty-1-dept": "प्रमुख, कंप्यूटर विज्ञान",
+                "faculty-1-specialty": "एआई और मशीन लर्निंग",
+                "faculty-2-name": "डॉ. मीना देवी",
+                "faculty-2-dept": "प्रोफेसर, वाणिज्य",
+                "faculty-2-specialty": "वित्तीय प्रबंधन",
+                "faculty-3-name": "डॉ. राजेश कुमार",
+                "faculty-3-dept": "एसोसिएट प्रोफेसर, कला",
+                "faculty-3-specialty": "भारतीय इतिहास",
+                "faculty-4-name": "प्रो. संगीता राव",
+                "faculty-4-dept": "प्रोफेसर, भौतिकी",
+                "faculty-4-specialty": "क्वांटम यांत्रिकी",
+                "view-profile": "प्रोफ़ाइल देखें",
+                "events-news-heading": "आयोजन और समाचार",
+                "upcoming-events-title": "आगामी आयोजन",
+                "calendar-placeholder": "इवेंट कैलेंडर लोड हो रहा है... (फुलकैलेंडर.जेएस या इसी तरह के साथ एकीकरण)",
+                "event-1": "वार्षिक खेल दिवस:",
+                "event-2": "अंतर-कॉलेज बहस प्रतियोगिता:",
+                "event-3": "पूर्व छात्र मिलन 2025:",
+                "latest-news-title": "नवीनतम समाचार",
+                "news-1-title": "कॉलेज राज्य सर्वेक्षण में शीर्ष पर रहा",
+                "news-1-date": "5 जुलाई, 2025",
+                "news-1-desc": "हमारे कॉलेज को हाल ही में हुए राज्यव्यापी अकादमिक सर्वेक्षण में शीर्ष संस्थान के रूप में मान्यता दी गई है।",
+                "news-2-title": "छात्र ने राष्ट्रीय कोडिंग चैम्पियनशिप जीती",
+                "news-2-date": "28 जून, 2025",
+                "news-2-desc": "प्रतिष्ठित राष्ट्रीय कोडिंग चैम्पियनशिप जीतने के लिए हमारे अंतिम वर्ष के बी.टेक छात्र, [छात्र का नाम] को बधाई।",
+                "read-more": "और पढ़ें",
+                "newsletter-title": "कॉलेज न्यूज़लेटर्स",
+                "download-newsletter-1": "2024 न्यूज़लेटर डाउनलोड करें",
+                "download-newsletter-2": "2023 न्यूज़लेटर डाउनलोड करें",
+                "alumni-heading": "पूर्व छात्र नेटवर्क",
+                "alumni-registration-title": "पूर्व छात्र पंजीकरण",
+                "alumni-registration-desc": "हमारे जीवंत पूर्व छात्र नेटवर्क में शामिल हों! पुराने दोस्तों से जुड़ने, वर्तमान छात्रों का मार्गदर्शन करने और कॉलेज की घटनाओं और पहलों पर अपडेट रहने के लिए पंजीकरण करें।",
+                "register-btn": "अभी पंजीकरण करें",
+                "success-stories-title": "सफलता की कहानियाँ",
+                "alumni-story-1-name": "सुश्री प्रिया सिंह",
+                "alumni-story-1-title": "सीईओ, टेक इनोवेटर्स इंक।",
+                "alumni-story-1-desc": "\"कॉलेज का नाम ने मुझे अपने उद्यमशीलता के सपनों को पूरा करने के लिए आधार और आत्मविश्वास प्रदान किया। संकाय का समर्थन बहुत अधिक था।\"",
+                "alumni-story-2-name": "श्री राहुल कुमार",
+                "alumni-story-2-title": "लीड साइंटिस्ट, ग्लोबल फार्मा",
+                "alumni-story-2-desc": "\"यहां की अनुसंधान सुविधाएं और अकादमिक माहौल मेरे वैज्ञानिक करियर के लिए महत्वपूर्ण थे।\"",
+                "alumni-story-3-name": "डॉ. समीर खान",
+                "alumni-story-3-title": "प्रसिद्ध लेखक और शिक्षक",
+                "alumni-story-3-desc": "\"कॉलेज का नाम में मेरा समय मेरे दृष्टिकोण को आकार दिया और साहित्य और शिक्षण के प्रति मेरे जुनून को प्रज्वलित किया।\"",
+                "alumni-meet-title": "पूर्व छात्र मिलन 2025",
+                "alumni-meet-desc": "पुनः जुड़ने, नेटवर्क बनाने और हमारी साझा विरासत का जश्न मनाने के लिए वार्षिक पूर्व छात्र मिलन में हमारे साथ जुड़ें।",
+                "alumni-meet-date-time": "दिनांक: 26 अक्टूबर, 2025 | समय: सुबह 10:00 बजे से",
+                "alumni-meet-venue": "स्थान: कॉलेज सभागार",
+                "register-alumni-meet": "पूर्व छात्र मिलन के लिए पंजीकरण करें",
+                "gallery-heading": "हमारी गैलरी",
+                "campus-life-photos": "कैंपस जीवन और घटनाओं की तस्वीरें",
+                "virtual-tour-title": "वर्चुअल कैंपस टूर",
+                "faq-heading": "अक्सर पूछे जाने वाले प्रश्न",
+                "faq-q1": "प्रवेश आवश्यकताएँ क्या हैं?",
+                "faq-a1": "प्रवेश आवश्यकताएँ कार्यक्रम के अनुसार भिन्न होती हैं। आम तौर पर, स्नातक पाठ्यक्रमों के लिए 10+2 में न्यूनतम 50% अंक और स्नातकोत्तर पाठ्यक्रमों के लिए एक प्रासंगिक स्नातक डिग्री की आवश्यकता होती है। विस्तृत मानदंडों के लिए कृपया प्रवेश अनुभाग देखें।",
+                "faq-q2": "क्या आप छात्रवृत्ति प्रदान करते हैं?",
+                "faq-a2": "हाँ, कॉलेज का नाम योग्यता, वित्तीय आवश्यकता और विशिष्ट श्रेणियों के आधार पर विभिन्न छात्रवृत्तियां प्रदान करता है। विवरण 'छात्रवृत्ति' के तहत छात्र कॉर्नर अनुभाग में पाया जा सकता है।",
+                "faq-q3": "स्नातक के बाद करियर के अवसर क्या हैं?",
+                "faq-a3": "हमारा समर्पित प्लेसमेंट सेल छात्रों को शीर्ष कंपनियों से जोड़ने के लिए अथक प्रयास करता है। कॉलेज का नाम से स्नातक विभिन्न उद्योगों में अत्यधिक मांग में हैं, जिनमें आईटी, वित्त, शिक्षा और अनुसंधान शामिल हैं।",
+                "faq-q4": "क्या छात्रावास आवास उपलब्ध है?",
+                "faq-a4": "हाँ, हम पुरुष और महिला दोनों छात्रों के लिए आरामदायक और सुरक्षित ऑन-कैंपस छात्रावास आवास प्रदान करते हैं। अधिक जानकारी के लिए कृपया सुविधाएं अनुभाग देखें या प्रशासन से संपर्क करें।",
+                "contact-heading": "हमसे संपर्क करें",
+                "get-in-touch-title": "संपर्क करें",
+                "contact-intro": "हमें आपसे सुनकर खुशी होगी! संपर्क फ़ॉर्म के माध्यम से हमसे संपर्क करें, या नीचे हमारे विवरण प्राप्त करें।",
+                "address": "123 कॉलेज रोड, मुजफ्फरपुर, बिहार, भारत",
+                "phone": "फोन: +91 12345 67890",
+                "email": "ईमेल: info@collegename.ac.in",
+                "find-us-title": "मानचित्र पर हमें खोजें",
+                "send-message-form-title": "हमें एक संदेश भेजें",
+                "online-lms-heading": "ऑनलाइन कक्षाएं और एलएमएस",
+                "online-lms-desc": "हमारे एकीकृत लर्निंग मैनेजमेंट सिस्टम के माध्यम से अपने ऑनलाइन पाठ्यक्रमों, सीखने की सामग्री और असाइनमेंट तक पहुंचें। वर्चुअल कक्षाओं और सहयोगी सीखने के वातावरण में संलग्न हों।",
+                "access-lms": "एलएमएस पोर्टल तक पहुंचें",
+                "live-chat-title": "लाइव चैट समर्थन",
+                "live-chat-desc": "हमारी सहायता टीम आपकी मदद के लिए यहां है। कृपया नीचे अपना संदेश टाइप करें।",
+                "chat-placeholder": "चैट संदेश यहां दिखाई देंगे...",
+                "send-message-btn": "भेजें",
+                "login-modal-title": "छात्र/संकाय लॉगिन",
+                "username-label": "उपयोगकर्ता नाम:",
+                "password-label": "पासवर्ड:",
+                "login-btn-submit": "लॉगिन",
+                "forgot-password": "पासवर्ड भूल गए?",
+                "privacy-policy": "गोपनीयता नीति",
+                "terms-of-service": "सेवा की शर्तें",
+                "copyright-info": "शिक्षा के लिए ❤️ के साथ डिज़ाइन किया गया",
+                // Form specific
+                "alumniName": "पूरा नाम:",
+                "alumniEmail": "ईमेल:",
+                "alumniBatch": "स्नातक वर्ष:",
+                "name": "आपका नाम",
+                "email": "आपका ईमेल",
+                "subject": "विषय",
+                "message": "संदेश",
+                "sendMessage": "संदेश भेजें"
+            }
+        };
+
+        let currentLang = 'en'; // Default language
+
+        function updateContent() {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[currentLang][key]) {
+                    // Handle specific elements like input placeholders or button text
+                    if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                        element.setAttribute('placeholder', translations[currentLang][key]);
+                    } else if (element.tagName === 'BUTTON' && element.classList.contains('form-submit-btn')) {
+                        element.textContent = translations[currentLang][key];
+                    } else if (element.tagName === 'LABEL') {
+                        element.textContent = translations[currentLang][key];
+                    }
+                    else {
+                        element.innerHTML = translations[currentLang][key];
+                    }
+                }
+            });
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(button => {
+                if (button.dataset.lang === currentLang) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+        }
+
+        // --- Event Listeners for Language Switcher ---
+        document.querySelectorAll('.lang-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                currentLang = button.dataset.lang;
+                updateContent();
+            });
+        });
+
+        // Initial content update on load
+        document.addEventListener('DOMContentLoaded', updateContent);
+
+
+        // --- Header Scroll Effect ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-fixed');
+            } else {
+                header.classList.remove('header-fixed');
+            }
+            // Show/hide back to top button
+            const backToTopButton = document.getElementById('back-to-top');
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const mobileNavMenu = document.getElementById('mobile-nav-menu');
+
+        hamburgerMenu.addEventListener('click', () => {
+            mobileNavMenu.classList.toggle('active');
+            hamburgerMenu.classList.toggle('open'); // For hamburger animation
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNavMenu.classList.remove('active');
+                hamburgerMenu.classList.remove('open');
+            });
+        });
+
+        // --- Hero Slider JavaScript ---
+        const sliderWrapper = document.querySelector('.slider-wrapper');
+        const sliderItems = document.querySelectorAll('.slider-item');
+        const sliderDotsContainer = document.querySelector('.slider-dots');
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Create dots
+        sliderItems.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('slider-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                showSlide(index);
+                startSlider();
+            });
+            sliderDotsContainer.appendChild(dot);
+        });
+
+        const sliderDots = document.querySelectorAll('.slider-dot');
+
+        function showSlide(index) {
+            sliderWrapper.style.transform = `translateX(-${index * 100}%)`;
+            sliderDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            // Reset and re-trigger content animation for the active slide
+            sliderItems.forEach(item => {
+                const content = item.querySelector('.slider-content');
+                if (content) {
+                    content.style.animation = 'none';
+                    void content.offsetWidth; // Trigger reflow
+                }
+            });
+            const activeContent = sliderItems[index].querySelector('.slider-content');
+            if (activeContent) {
+                activeContent.style.animation = 'fadeInUp 1s forwards ease-out 0.8s';
+            }
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % sliderItems.length;
+            showSlide(currentSlide);
+        }
+
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 7000); // Change slide every 7 seconds
+        }
+
+        // Start the slider on page load
+        startSlider();
+
+        // --- Section Reveal on Scroll ---
+        const sections = document.querySelectorAll('main section');
+        const observerOptions = {
+            root: null, // viewport
+            threshold: 0.1, // 10% of the section must be visible
+            rootMargin: "0px"
+        };
+
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('section-hidden');
+                    entry.target.classList.add('section-visible');
+                    // Special handling for counters to animate when visible
+                    if (entry.target.id === 'achievements') {
+                        animateCounters();
+                    }
+                    observer.unobserve(entry.target); // Stop observing once visible
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            section.classList.add('section-hidden'); // Add hidden class initially
+            sectionObserver.observe(section);
+        });
+
+        // --- Animated Counters ---
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let current = 0;
+                const increment = target / 200; // Adjust speed
+
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // --- Course Modals ---
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.getElementById(modalId).classList.remove('closing');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('closing');
+            // Wait for animation to complete before hiding
+            modal.addEventListener('animationend', function handler() {
+                modal.style.display = 'none';
+                modal.classList.remove('closing');
+                modal.removeEventListener('animationend', handler);
+            });
+        }
+
+        // Close modal if clicked outside content
+        window.addEventListener('click', (event) => {
+            document.querySelectorAll('.modal').forEach(modal => {
+                if (event.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        // --- Gallery Lightbox ---
+        function openLightbox(imageUrl) {
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const lightboxImage = document.getElementById('lightbox-image');
+            lightboxImage.src = imageUrl;
+            openModal('lightbox-modal');
+        }
+
+
+        // --- Search Bar Toggle ---
+        const searchToggle = document.getElementById('search-toggle');
+        const searchInput = document.getElementById('search-input');
+        const mobileSearchInput = document.getElementById('mobile-search-input'); // Mobile search input
+
+        searchToggle.addEventListener('click', () => {
+            searchInput.classList.toggle('active');
+            if (searchInput.classList.contains('active')) {
+                searchInput.focus();
+            }
+        });
+
+        // Basic frontend search (for demonstration)
+        searchInput.addEventListener('input', (event) => {
+            const searchTerm = event.target.value.toLowerCase();
+            // In a real app, you'd send this to the backend for a comprehensive search
+            console.log("Searching for:", searchTerm);
+            // Example: Filter visible elements on page (conceptual)
+            // document.querySelectorAll('.searchable-content').forEach(el => {
+            //     if (el.textContent.toLowerCase().includes(searchTerm)) {
+            //         el.style.display = '';
+            //     } else {
+            //         el.style.display = 'none';
+            //     }
+            // });
+        });
+
+        mobileSearchInput.addEventListener('input', (event) => {
+            const searchTerm = event.target.value.toLowerCase();
+            console.log("Mobile searching for:", searchTerm);
+        });
+
+
+        // --- Contact Form Submission (Frontend) ---
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault(); // Prevent default form submission
+
+            formMessage.style.display = 'none'; // Hide previous messages
+            formMessage.classList.remove('success', 'error');
+
+            const formData = new FormData(contactForm);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            try {
+                // This fetches to your Node.js backend endpoint
+                // For demonstration, we'll simulate a successful response
+                const response = await new Promise(resolve => setTimeout(() => {
+                    resolve({ ok: true, json: () => Promise.resolve({ success: true, message: 'Message sent successfully!' }) });
+                }, 1000));
+
+                const result = await response.json();
+
+                formMessage.style.display = 'block';
+                if (result.success) {
+                    formMessage.classList.add('success');
+                    formMessage.textContent = result.message;
+                    contactForm.reset(); // Clear the form on success
+                } else {
+                    formMessage.classList.add('error');
+                    formMessage.textContent = result.message;
+                }
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                formMessage.style.display = 'block';
+                formMessage.classList.add('error');
+                formMessage.textContent = 'An error occurred. Please try again later.';
+            }
+        });
+
+        // --- Alumni Registration Form Submission (Frontend) ---
+        const alumniRegistrationForm = document.getElementById('alumniRegistrationForm');
+        const alumniFormMessage = document.getElementById('alumni-form-message');
+
+        alumniRegistrationForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            alumniFormMessage.style.display = 'none';
+            alumniFormMessage.classList.remove('success', 'error');
+
+            const formData = new FormData(alumniRegistrationForm);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // In a real application, you would send this data to a backend endpoint
+            // for alumni registration (e.g., /register-alumni)
+            console.log('Alumni Registration Data:', data);
+
+            // Simulate backend response
+            try {
+                // Replace with actual fetch to your backend for alumni registration
+                const response = await new Promise(resolve => setTimeout(() => {
+                    if (data.alumniName && data.alumniEmail && data.alumniBatch) {
+                        resolve({ ok: true, json: () => Promise.resolve({ success: true, message: 'Alumni registration successful!' }) });
+                    } else {
+                        resolve({ ok: false, json: () => Promise.resolve({ success: false, message: 'Please fill all required fields.' }) });
+                    }
+                }, 1000));
+
+                const result = await response.json();
+
+                alumniFormMessage.style.display = 'block';
+                if (result.success) {
+                    alumniFormMessage.classList.add('success');
+                    alumniFormMessage.textContent = result.message;
+                    alumniRegistrationForm.reset();
+                } else {
+                    alumniFormMessage.classList.add('error');
+                    alumniFormMessage.textContent = result.message;
+                }
+            } catch (error) {
+                console.error('Error submitting alumni registration:', error);
+                alumniFormMessage.style.display = 'block';
+                alumniFormMessage.classList.add('error');
+                alumniFormMessage.textContent = 'An error occurred during registration. Please try again.';
+            }
+        });
+
+        // --- Login Form Submission (Frontend) ---
+        const loginForm = document.getElementById('loginForm');
+        const loginFormMessage = document.getElementById('login-form-message');
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            loginFormMessage.style.display = 'none';
+            loginFormMessage.classList.remove('success', 'error');
+
+            const formData = new FormData(loginForm);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // In a real application, this would send credentials to a backend
+            // authentication endpoint (e.g., /api/login)
+            console.log('Login attempt with:', data);
+
+            // Simulate backend response
+            try {
+                // Replace with actual fetch to your backend for login authentication
+                const response = await new Promise(resolve => setTimeout(() => {
+                    if (data.username === 'student' && data.password === 'password123') {
+                        resolve({ ok: true, json: () => Promise.resolve({ success: true, message: 'Login successful!' }) });
+                    } else if (data.username === 'faculty' && data.password === 'password123') {
+                        resolve({ ok: true, json: () => Promise.resolve({ success: true, message: 'Login successful!' }) });
+                    } else {
+                        resolve({ ok: false, json: () => Promise.resolve({ success: false, message: 'Invalid username or password.' }) });
+                    }
+                }, 1000));
+
+                const result = await response.json();
+
+                loginFormMessage.style.display = 'block';
+                if (result.success) {
+                    loginFormMessage.classList.add('success');
+                    loginFormMessage.textContent = result.message;
+                    // Redirect or update UI on successful login
+                    setTimeout(() => closeModal('login-modal'), 1500); // Close modal after a short delay
+                } else {
+                    loginFormMessage.classList.add('error');
+                    loginFormMessage.textContent = result.message;
+                }
+            } catch (error) {
+                console.error('Error during login:', error);
+                loginFormMessage.style.display = 'block';
+                loginFormMessage.classList.add('error');
+                loginFormMessage.textContent = 'An error occurred during login. Please try again.';
+            }
+        });
+
+        // --- Back to Top Button Logic ---
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // --- Testimonial Carousel Logic ---
+        const testimonialWrapper = document.querySelector('.testimonial-wrapper');
+        const testimonialItems = document.querySelectorAll('.testimonial-item');
+        const testimonialLeftBtn = document.querySelector('.testimonial-nav-btn.left');
+        const testimonialRightBtn = document.querySelector('.testimonial-nav-btn.right');
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            testimonialWrapper.style.transform = `translateX(-${index * 100}%)`;
+            testimonialItems.forEach((item, i) => {
+                if (i === index) {
+                    item.style.animation = 'fadeIn 0.8s ease-out forwards';
+                } else {
+                    item.style.animation = 'none'; // Reset animation for non-active items
+                }
+            });
+        }
+
+        testimonialLeftBtn.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + testimonialItems.length) % testimonialItems.length;
+            showTestimonial(currentTestimonial);
+        });
+
+        testimonialRightBtn.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialItems.length;
+            showTestimonial(currentTestimonial);
+        });
+
+        // Auto-advance testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialItems.length;
+            showTestimonial(currentTestimonial);
+        }, 5000); // Change testimonial every 5 seconds
+
+        // --- FAQ Accordion Logic ---
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = document.getElementById(button.getAttribute('aria-controls'));
+                const isActive = button.classList.contains('active');
+
+                // Close all other open answers
+                document.querySelectorAll('.faq-question').forEach(otherButton => {
+                    if (otherButton !== button && otherButton.classList.contains('active')) {
+                        otherButton.classList.remove('active');
+                        document.getElementById(otherButton.getAttribute('aria-controls')).classList.remove('active');
+                    }
+                });
+
+                // Toggle current answer
+                button.classList.toggle('active');
+                answer.classList.toggle('active');
+                button.setAttribute('aria-expanded', !isActive);
+            });
+        });
+
+        // --- Preloader Hide on Load ---
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 700); // Match transition duration
+            }
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Skincare Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for animations and font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light gray background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            max-width: 900px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* More rounded corners */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Softer shadow */
+            padding: 2.5rem; /* Increased padding */
+            text-align: center;
+            opacity: 0; /* Hidden initially for fade-in */
+            transform: translateY(20px); /* Slightly below for slide-up */
+            animation: fadeInSlideUp 0.7s ease-out forwards;
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quiz-section, .products-section, .product-detail-modal {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            min-height: 200px; /* Ensure consistent height for sections */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-fade-out {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .section-fade-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .option-button, .product-card, .modal-button {
+            transition: all 0.3s ease;
+        }
+
+        .option-button:hover, .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-button.selected {
+            background-color: #6366f1; /* Indigo 500 */
+            color: white;
+            border-color: #6366f1;
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background-color: #e0e7ff; /* Indigo 100 */
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #4f46e5; /* Indigo 600 */
+            border-radius: 9999px;
+            transition: width 0.4s ease-in-out;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .product-detail-modal {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem;
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+
+        .modal-overlay.show .product-detail-modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .close-button:hover {
+            color: #1f2937;
+        }
+
+        .star-rating .star {
+            cursor: pointer;
+            color: #cbd5e1; /* Gray for unselected stars */
+            font-size: 1.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .star-rating .star.filled {
+            color: #fbbf24; /* Amber for filled stars */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-5">
+
+    <div id="mainContainer" class="main-container">
+        <h1 class="text-4xl font-bold text-gray-800 mb-6">Personalized Skincare Store</h1>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" class="quiz-section">
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="questionContent" class="w-full">
+                <!-- Questions will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Products Section (initially hidden) -->
+        <div id="productsSection" class="products-section hidden section-fade-out">
+            <h2 id="skinTypeResult" class="text-3xl font-bold text-indigo-600 mb-4"></h2>
+            <p class="text-gray-600 mb-6">Based on your quiz, here are our recommended products for your skin type:</p>
+            <div id="productList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+                <!-- Product cards will be loaded here by JavaScript -->
+            </div>
+            <button id="retakeQuizBtn" class="mt-8 px-8 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                Retake Quiz
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productDetailModal" class="modal-overlay">
+        <div class="product-detail-modal">
+            <button class="close-button" id="closeModalBtn">&times;</button>
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6 mb-6">
+                <img id="modalProductImage" src="" alt="Product Image" class="w-48 h-48 object-contain rounded-lg shadow-md">
+                <div class="text-left">
+                    <h3 id="modalProductName" class="text-3xl font-bold text-gray-800 mb-2"></h3>
+                    <p id="modalProductPrice" class="text-xl text-indigo-600 font-semibold mb-3"></p>
+                    <p id="modalProductDescription" class="text-gray-700 text-base leading-relaxed"></p>
+                </div>
+            </div>
+
+            <h4 class="text-2xl font-semibold text-gray-800 mb-4 text-left">Customer Reviews</h4>
+            <div id="reviewsList" class="space-y-4 mb-6 text-left max-h-60 overflow-y-auto pr-2">
+                <!-- Reviews will be loaded here -->
+                <p id="noReviewsMessage" class="text-gray-500 italic hidden">No reviews yet. Be the first to leave one!</p>
+            </div>
+
+            <h4 class="text-2xl font-semibold text-gray-800 mb-4 text-left">Leave a Review</h4>
+            <div class="flex flex-col space-y-4 text-left">
+                <div class="star-rating flex items-center gap-1">
+                    <span class="text-gray-700 mr-2">Your Rating:</span>
+                    <span class="star" data-value="1">&#9733;</span>
+                    <span class="star" data-value="2">&#9733;</span>
+                    <span class="star" data-value="3">&#9733;</span>
+                    <span class="star" data-value="4">&#9733;</span>
+                    <span class="star" data-value="5">&#9733;</span>
+                </div>
+                <textarea id="reviewComment" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="Write your review here..."></textarea>
+                <button id="submitReviewBtn" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 self-end">
+                    Submit Review
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data for Skin Type
+        const quizQuestions = [
+            {
+                question: "How does your skin feel an hour after cleansing?",
+                options: [
+                    { text: "Tight and dry", scores: { dry: 2, oily: -1, combo: -1 } },
+                    { text: "Normal, comfortable", scores: { normal: 2 } },
+                    { text: "Shiny, especially in the T-zone", scores: { oily: 1, combo: 1 } },
+                    { text: "Tight in some areas, oily in others", scores: { combo: 2, dry: 1 } }
+                ]
+            },
+            {
+                question: "How often do you experience breakouts?",
+                options: [
+                    { text: "Rarely or never", scores: { dry: 1, normal: 1 } },
+                    { text: "Occasionally, usually around my period", scores: { combo: 1 } },
+                    { text: "Frequently, all over my face", scores: { oily: 2 } },
+                    { text: "My skin reacts easily to products", scores: { sensitive: 2 } }
+                ]
+            },
+            {
+                question: "How visible are your pores?",
+                options: [
+                    { text: "Barely visible", scores: { dry: 1, normal: 1 } },
+                    { text: "Visible, especially in the T-zone", scores: { combo: 1, oily: 1 } },
+                    { text: "Large and noticeable all over", scores: { oily: 2 } }
+                ]
+            },
+            {
+                question: "How does your skin react to new products?",
+                options: [
+                    { text: "Usually fine, rarely any issues", scores: { normal: 1, oily: 1, dry: 1, combo: 1 } },
+                    { text: "Often gets red, itchy, or irritated", scores: { sensitive: 2 } },
+                    { text: "Breaks out easily", scores: { oily: 1, sensitive: 1 } }
+                ]
+            },
+            {
+                question: "How often do you feel the need to moisturize?",
+                options: [
+                    { text: "Multiple times a day", scores: { dry: 2 } },
+                    { text: "Once a day, or less", scores: { normal: 1, oily: 1 } },
+                    { text: "Only in specific areas (e.g., cheeks)", scores: { combo: 1 } }
+                ]
+            }
+        ];
+
+        // Product Data
+        // Placeholder images are used. In a real app, these would be actual product images.
+        const products = [
+            {
+                id: 'prod001',
+                name: 'Hydrating Cleanser',
+                description: 'A gentle, hydrating cleanser that removes impurities without stripping moisture. Perfect for dry and sensitive skin.',
+                image: 'https://placehold.co/200x200/a78bfa/ffffff?text=Cleanser', // Indigo 300
+                price: 22.00,
+                skinTypes: ['dry', 'sensitive', 'normal'],
+                reviews: []
+            },
+            {
+                id: 'prod002',
+                name: 'Balancing Toner',
+                description: 'An alcohol-free toner that balances pH levels and refines pores. Ideal for oily and combination skin.',
+                image: 'https://placehold.co/200x200/818cf8/ffffff?text=Toner', // Indigo 400
+                price: 18.50,
+                skinTypes: ['oily', 'combo', 'normal'],
+                reviews: []
+            },
+            {
+                id: 'prod003',
+                name: 'Lightweight Moisturizer',
+                description: 'A non-comedogenic moisturizer that provides essential hydration without feeling heavy. Great for all skin types, especially oily and normal.',
+                image: 'https://placehold.co/200x200/6366f1/ffffff?text=Moisturizer', // Indigo 500
+                price: 28.00,
+                skinTypes: ['oily', 'normal', 'combo'],
+                reviews: []
+            },
+            {
+                id: 'prod004',
+                name: 'Rich Nourishing Cream',
+                description: 'Deeply moisturizing cream for very dry or mature skin, providing long-lasting hydration and comfort.',
+                image: 'https://placehold.co/200x200/4f46e5/ffffff?text=Cream', // Indigo 600
+                price: 35.00,
+                skinTypes: ['dry', 'sensitive'],
+                reviews: []
+            },
+            {
+                id: 'prod005',
+                name: 'Calming Serum',
+                description: 'A soothing serum formulated to reduce redness and irritation, perfect for sensitive skin.',
+                image: 'https://placehold.co/200x200/4338ca/ffffff?text=Serum', // Indigo 700
+                price: 45.00,
+                skinTypes: ['sensitive', 'normal', 'dry'],
+                reviews: []
+            },
+            {
+                id: 'prod006',
+                name: 'Acne Treatment Gel',
+                description: 'Targets breakouts and clears pores with salicylic acid. Best for oily and acne-prone skin.',
+                image: 'https://placehold.co/200x200/3730a3/ffffff?text=Acne+Gel', // Indigo 800
+                price: 25.00,
+                skinTypes: ['oily', 'combo'],
+                reviews: []
+            }
+        ];
+
+        // DOM Elements
+        const mainContainer = document.getElementById('mainContainer');
+        const quizSection = document.getElementById('quizSection');
+        const progressBar = document.getElementById('progressBar');
+        const questionContent = document.getElementById('questionContent');
+        const productsSection = document.getElementById('productsSection');
+        const skinTypeResult = document.getElementById('skinTypeResult');
+        const productList = document.getElementById('productList');
+        const retakeQuizBtn = document.getElementById('retakeQuizBtn');
+        const productDetailModal = document.getElementById('productDetailModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalProductImage = document.getElementById('modalProductImage');
+        const modalProductName = document.getElementById('modalProductName');
+        const modalProductPrice = document.getElementById('modalProductPrice');
+        const modalProductDescription = document.getElementById('modalProductDescription');
+        const reviewsList = document.getElementById('reviewsList');
+        const noReviewsMessage = document.getElementById('noReviewsMessage');
+        const reviewCommentInput = document.getElementById('reviewComment');
+        const submitReviewBtn = document.getElementById('submitReviewBtn');
+        const starRatingContainer = document.querySelector('.star-rating');
+
+        // Quiz State Variables
+        let currentQuestionIndex = 0;
+        let skinTypeScores = { dry: 0, oily: 0, combo: 0, normal: 0, sensitive: 0 };
+        let selectedQuizOption = null; // To track the currently selected option for styling
+        let currentProductInModal = null; // To store the product being viewed in the modal
+        let currentRating = 0; // To store the rating selected in the review form
+
+        // --- Functions ---
+
+        /**
+         * Loads a quiz question and its options into the DOM.
+         * Applies fade-out/fade-in animation for smooth transitions.
+         */
+        function loadQuestion() {
+            if (currentQuestionIndex < quizQuestions.length) {
+                // Fade out current question before loading new one
+                questionContent.classList.add('section-fade-out');
+                questionContent.classList.remove('section-fade-in');
+
+                setTimeout(() => {
+                    const q = quizQuestions[currentQuestionIndex];
+                    questionContent.innerHTML = `
+                        <h2 class="text-2xl font-semibold text-gray-800 mb-6">${q.question}</h2>
+                        <div class="flex flex-col space-y-4 w-full">
+                            ${q.options.map((option, index) => `
+                                <button
+                                    class="option-button w-full py-3 px-6 bg-gray-50 text-gray-700 rounded-xl border border-gray-200 text-lg font-medium shadow-sm hover:bg-indigo-50 hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50"
+                                    data-option-index="${index}"
+                                >
+                                    ${option.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <button id="nextQuizQuestionBtn" class="mt-8 px-8 py-3 bg-indigo-500 text-white font-semibold rounded-full shadow-md hover:bg-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 opacity-50 cursor-not-allowed" disabled>
+                            Next
+                        </button>
+                    `;
+
+                    // Reset selected option
+                    selectedQuizOption = null;
+
+                    // Add event listeners to new option buttons
+                    document.querySelectorAll('.option-button').forEach(button => {
+                        button.addEventListener('click', handleQuizOptionClick);
+                    });
+
+                    // Add event listener to Next button
+                    document.getElementById('nextQuizQuestionBtn').addEventListener('click', handleNextQuizQuestion);
+
+                    // Update progress bar
+                    updateProgressBar();
+
+                    // Fade in the new question
+                    questionContent.classList.remove('section-fade-out');
+                    questionContent.classList.add('section-fade-in');
+                }, 500); // Wait for fade-out to complete
+            } else {
+                // All questions answered, show product recommendations
+                showProductRecommendations();
+            }
+        }
+
+        /**
+         * Handles the click event on a quiz option button.
+         * Updates styling and enables the "Next" button.
+         * @param {Event} event - The click event.
+         */
+        function handleQuizOptionClick(event) {
+            // Remove 'selected' class from previously selected button
+            if (selectedQuizOption) {
+                selectedQuizOption.classList.remove('selected');
+            }
+
+            // Add 'selected' class to the clicked button
+            const clickedButton = event.target;
+            clickedButton.classList.add('selected');
+            selectedQuizOption = clickedButton;
+
+            // Enable the Next button
+            const nextButton = document.getElementById('nextQuizQuestionBtn');
+            nextButton.disabled = false;
+            nextButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextButton.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+        }
+
+        /**
+         * Handles the click event on the "Next" button in the quiz.
+         * Records the selected answer's scores and moves to the next question.
+         */
+        function handleNextQuizQuestion() {
+            if (!selectedQuizOption) {
+                console.warn("No option selected!");
+                return;
+            }
+
+            const optionIndex = parseInt(selectedQuizOption.dataset.optionIndex);
+            const selectedScores = quizQuestions[currentQuestionIndex].options[optionIndex].scores;
+
+            // Accumulate scores
+            for (const type in selectedScores) {
+                skinTypeScores[type] += selectedScores[type];
+            }
+
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        /**
+         * Updates the width of the progress bar based on the current question index.
+         */
+        function updateProgressBar() {
+            const progress = (currentQuestionIndex / quizQuestions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        /**
+         * Calculates the final skin type based on accumulated scores.
+         * @returns {string} The determined skin type (e.g., "Oily", "Dry").
+         */
+        function calculateSkinType() {
+            let maxScore = -1;
+            let determinedSkinType = "Normal"; // Default to Normal if no clear winner
+
+            // Find the skin type with the highest score
+            for (const type in skinTypeScores) {
+                if (skinTypeScores[type] > maxScore) {
+                    maxScore = skinTypeScores[type];
+                    determinedSkinType = type;
+                }
+            }
+
+            // Simple tie-breaking or refinement (can be more complex)
+            if (skinTypeScores.oily > 0 && skinTypeScores.dry > 0 && skinTypeScores.oily === skinTypeScores.dry) {
+                determinedSkinType = "Combination";
+            } else if (skinTypeScores.sensitive > 0 && determinedSkinType !== "sensitive") {
+                // If sensitive has a score, and it's not the primary type, add it as a secondary descriptor
+                // This is a simplified approach; a real system might use a multi-label classification
+                if (skinTypeScores.sensitive >= 1) { // Threshold for sensitivity
+                    determinedSkinType += " & Sensitive";
+                }
+            }
+
+            return determinedSkinType.charAt(0).toUpperCase() + determinedSkinType.slice(1); // Capitalize first letter
+        }
+
+        /**
+         * Displays the product recommendations based on the determined skin type.
+         * Hides the quiz section and shows the product section with animations.
+         * Saves the skin type result to LocalStorage.
+         */
+        function showProductRecommendations() {
+            quizSection.classList.add('section-fade-out');
+            setTimeout(() => {
+                quizSection.classList.add('hidden');
+                productsSection.classList.remove('hidden', 'section-fade-out');
+                productsSection.classList.add('section-fade-in');
+
+                const finalSkinType = calculateSkinType();
+                skinTypeResult.textContent = `Your Skin Type: ${finalSkinType}`;
+
+                renderProducts(finalSkinType.toLowerCase().split(' ')[0]); // Pass primary skin type for filtering
+
+                // Save skin type to LocalStorage
+                try {
+                    localStorage.setItem('lastSkinType', finalSkinType);
+                } catch (e) {
+                    console.error("Failed to save skin type to LocalStorage:", e);
+                }
+            }, 500);
+        }
+
+        /**
+         * Renders product cards based on the determined skin type.
+         * @param {string} skinType - The primary skin type to filter products by.
+         */
+        function renderProducts(skinType) {
+            productList.innerHTML = ''; // Clear previous products
+            const filteredProducts = products.filter(product =>
+                product.skinTypes.includes(skinType) || product.skinTypes.includes('normal') // 'normal' products are generally compatible
+            );
+
+            if (filteredProducts.length === 0) {
+                productList.innerHTML = '<p class="text-gray-500 col-span-full">No specific recommendations for your skin type at the moment. Check out our general products!</p>';
+                // Optionally, show all products or a default set here
+                products.forEach(product => createProductCard(product));
+            } else {
+                filteredProducts.forEach(product => createProductCard(product));
+            }
+        }
+
+        /**
+         * Creates and appends a product card to the product list.
+         * @param {Object} product - The product object.
+         */
+        function createProductCard(product) {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card flex flex-col items-center p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 ease-in-out cursor-pointer';
+            productCard.dataset.productId = product.id;
+            productCard.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" class="w-32 h-32 mb-4 rounded-lg object-contain">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">${product.name}</h3>
+                <p class="text-indigo-600 font-bold text-lg mb-4">$${product.price.toFixed(2)}</p>
+                <p class="text-gray-600 text-sm flex-grow">${product.description.substring(0, 80)}...</p>
+                <button class="mt-4 px-4 py-2 bg-indigo-500 text-white text-sm rounded-full hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50">View Details</button>
+            `;
+            productCard.addEventListener('click', () => showProductDetail(product.id));
+            productList.appendChild(productCard);
+        }
+
+        /**
+         * Displays the product detail modal with information and reviews for a specific product.
+         * @param {string} productId - The ID of the product to display.
+         */
+        function showProductDetail(productId) {
+            currentProductInModal = products.find(p => p.id === productId);
+            if (!currentProductInModal) return;
+
+            modalProductImage.src = currentProductInModal.image;
+            modalProductName.textContent = currentProductInModal.name;
+            modalProductPrice.textContent = `$${currentProductInModal.price.toFixed(2)}`;
+            modalProductDescription.textContent = currentProductInModal.description;
+
+            renderReviews(productId);
+            resetReviewForm();
+
+            productDetailModal.classList.add('show');
+        }
+
+        /**
+         * Hides the product detail modal.
+         */
+        function hideProductDetail() {
+            productDetailModal.classList.remove('show');
+            currentProductInModal = null;
+        }
+
+        /**
+         * Renders the reviews for the current product in the modal.
+         * @param {string} productId - The ID of the product whose reviews are to be rendered.
+         */
+        function renderReviews(productId) {
+            reviewsList.innerHTML = ''; // Clear existing reviews
+            const product = products.find(p => p.id === productId);
+            if (!product || product.reviews.length === 0) {
+                noReviewsMessage.classList.remove('hidden');
+                return;
+            }
+            noReviewsMessage.classList.add('hidden');
+
+            product.reviews.forEach(review => {
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = 'bg-gray-50 p-3 rounded-lg shadow-sm';
+                reviewDiv.innerHTML = `
+                    <div class="flex items-center mb-1">
+                        ${'<span class="star filled">&#9733;</span>'.repeat(review.rating)}
+                        ${'<span class="star">&#9733;</span>'.repeat(5 - review.rating)}
+                        <span class="text-gray-500 text-sm ml-2">${new Date(review.date).toLocaleDateString()}</span>
+                    </div>
+                    <p class="text-gray-800">${review.comment}</p>
+                `;
+                reviewsList.appendChild(reviewDiv);
+            });
+        }
+
+        /**
+         * Handles star rating selection in the review form.
+         * @param {Event} event - The click event on a star.
+         */
+        function handleStarClick(event) {
+            const clickedStar = event.target;
+            if (clickedStar.classList.contains('star')) {
+                const value = parseInt(clickedStar.dataset.value);
+                currentRating = value;
+                updateStarDisplay(value);
+            }
+        }
+
+        /**
+         * Updates the visual display of stars based on the selected rating.
+         * @param {number} rating - The current rating.
+         */
+        function updateStarDisplay(rating) {
+            starRatingContainer.querySelectorAll('.star').forEach(star => {
+                const starValue = parseInt(star.dataset.value);
+                if (starValue <= rating) {
+                    star.classList.add('filled');
+                } else {
+                    star.classList.remove('filled');
+                }
+            });
+        }
+
+        /**
+         * Resets the review form (comment and stars).
+         */
+        function resetReviewForm() {
+            reviewCommentInput.value = '';
+            currentRating = 0;
+            updateStarDisplay(0);
+        }
+
+        /**
+         * Submits a new review for the current product in the modal.
+         */
+        function submitReview() {
+            const comment = reviewCommentInput.value.trim();
+            if (currentRating === 0 || comment === "") {
+                alert("Please provide a rating and a comment for your review.");
+                return;
+            }
+
+            if (currentProductInModal) {
+                const newReview = {
+                    rating: currentRating,
+                    comment: comment,
+                    date: new Date().toISOString() // Store as ISO string for easy parsing
+                };
+                currentProductInModal.reviews.push(newReview);
+                saveReviewsToLocalStorage(); // Save updated reviews
+                renderReviews(currentProductInModal.id); // Re-render reviews
+                resetReviewForm(); // Clear the form
+            }
+        }
+
+        /**
+         * Saves all product reviews to LocalStorage.
+         */
+        function saveReviewsToLocalStorage() {
+            try {
+                localStorage.setItem('skincareProductReviews', JSON.stringify(products.map(p => ({ id: p.id, reviews: p.reviews }))));
+            } catch (e) {
+                console.error("Failed to save reviews to LocalStorage:", e);
+            }
+        }
+
+        /**
+         * Loads product reviews from LocalStorage on app initialization.
+         */
+        function loadReviewsFromLocalStorage() {
+            try {
+                const savedReviewsData = localStorage.getItem('skincareProductReviews');
+                if (savedReviewsData) {
+                    const parsedData = JSON.parse(savedReviewsData);
+                    parsedData.forEach(savedProduct => {
+                        const product = products.find(p => p.id === savedProduct.id);
+                        if (product) {
+                            product.reviews = savedProduct.reviews;
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error("Failed to load reviews from LocalStorage:", e);
+            }
+        }
+
+        /**
+         * Resets the quiz to its initial state.
+         * Clears scores, resets index, and reloads the first question.
+         */
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            skinTypeScores = { dry: 0, oily: 0, combo: 0, normal: 0, sensitive: 0 };
+            selectedQuizOption = null;
+
+            productsSection.classList.add('hidden');
+            quizSection.classList.remove('hidden', 'section-fade-out');
+            quizSection.classList.add('section-fade-in');
+
+            // Clear saved skin type from LocalStorage when retaking quiz
+            localStorage.removeItem('lastSkinType');
+
+            loadQuestion();
+            updateProgressBar();
+        }
+
+        /**
+         * Checks LocalStorage for a previously saved skin type result and displays products if found.
+         * Otherwise, starts the quiz.
+         */
+        function loadSavedSkinType() {
+            loadReviewsFromLocalStorage(); // Always load reviews first
+            try {
+                const savedSkinType = localStorage.getItem('lastSkinType');
+                if (savedSkinType) {
+                    quizSection.classList.add('hidden');
+                    productsSection.classList.remove('hidden');
+                    productsSection.classList.add('section-fade-in');
+
+                    skinTypeResult.textContent = `Your Skin Type: ${savedSkinType}`;
+                    renderProducts(savedSkinType.toLowerCase().split(' ')[0]);
+                    progressBar.style.width = '100%'; // Show full progress if result loaded
+                } else {
+                    loadQuestion(); // Start quiz if no saved result
+                }
+            } catch (e) {
+                console.error("Failed to load skin type from LocalStorage:", e);
+                loadQuestion(); // Start quiz if loading fails
+            }
+        }
+
+        // --- Event Listeners ---
+        retakeQuizBtn.addEventListener('click', resetQuiz);
+        closeModalBtn.addEventListener('click', hideProductDetail);
+        productDetailModal.addEventListener('click', (e) => {
+            if (e.target === productDetailModal) { // Close only if clicking on overlay, not modal content
+                hideProductDetail();
+            }
+        });
+        starRatingContainer.addEventListener('click', handleStarClick);
+        submitReviewBtn.addEventListener('click', submitReview);
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', loadSavedSkinType);
+    </script>
+</body>
+</html>

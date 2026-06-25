@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Full-Stack Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <!-- Custom CSS for global styles, fonts, and overrides -->
+    <style>
+        /* Import Google Font - Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        /* Apply Inter font to the body */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom scrollbar styles for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Dark mode scrollbar */
+        .dark ::-webkit-scrollbar-track {
+            background: #333;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #555;
+        }
+
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #777;
+        }
+
+        /* General button styles for consistency */
+        .btn-primary {
+            @apply bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-all duration-200 ease-in-out transform hover:scale-105;
+        }
+
+        .btn-secondary {
+            @apply bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-all duration-200 ease-in-out transform hover:scale-105;
+        }
+
+        /* Navbar active link underline effect */
+        .nav-link {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-underline {
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: #6366f1; /* indigo-500 */
+            transition: width 0.3s ease-in-out;
+            border-radius: 9999px; /* rounded-full */
+        }
+
+        .nav-link.active .nav-underline,
+        .nav-link:hover .nav-underline {
+            width: 100%;
+        }
+
+        .dark .nav-underline {
+            background-color: #818cf8; /* indigo-400 */
+        }
+
+
+        /* Section titles */
+        .section-title {
+            @apply text-4xl md:text-5xl font-extrabold text-center mb-12 text-gray-800 dark:text-gray-200 relative;
+        }
+
+        .section-title::after {
+            content: '';
+            @apply block w-20 h-1 bg-indigo-500 dark:bg-indigo-400 mx-auto mt-4 rounded-full;
+        }
+
+        /* Skill category cards */
+        .skill-category-card {
+            @apply bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow duration-300;
+        }
+
+        /* Skill list items */
+        .skill-item {
+            @apply flex items-center text-lg text-gray-700 dark:text-gray-300;
+        }
+
+        .skill-item svg {
+            @apply text-indigo-500 dark:text-indigo-400 mr-3;
+        }
+
+        /* Project card styles */
+        .project-card {
+            @apply bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow duration-300 flex flex-col;
+        }
+
+        .project-card img {
+            @apply w-full h-48 object-cover;
+        }
+
+        .project-card-content {
+            @apply p-6 flex-grow;
+        }
+
+        .project-card h3 {
+            @apply text-xl font-bold text-gray-800 dark:text-gray-200 mb-2;
+        }
+
+        .project-card p {
+            @apply text-gray-600 dark:text-gray-400 text-sm mb-4;
+        }
+
+        .project-card-links {
+            @apply flex flex-wrap gap-3 mt-auto p-6 border-t border-gray-200 dark:border-gray-700;
+        }
+
+        .project-card-links a {
+            @apply text-indigo-600 dark:text-indigo-400 hover:underline text-sm font-medium flex items-center;
+        }
+
+        .project-card-links a svg {
+            @apply mr-1;
+        }
+
+        /* Blog post card styles */
+        .blog-post-card {
+            @apply bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow duration-300 flex flex-col;
+        }
+
+        .blog-post-card-content {
+            @apply p-6 flex-grow;
+        }
+
+        .blog-post-card h3 {
+            @apply text-xl font-bold text-gray-800 dark:text-gray-200 mb-2;
+        }
+
+        .blog-post-card p {
+            @apply text-gray-600 dark:text-gray-400 text-sm mb-4;
+        }
+
+        .blog-post-card .read-more {
+            @apply text-indigo-600 dark:text-indigo-400 hover:underline text-sm font-medium mt-auto block;
+        }
+
+        /* Contact Form Input Styles */
+        .form-input {
+            @apply mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-gray-200 transition-colors duration-200;
+        }
+
+        /* Custom Alert Modal Animations */
+        #custom-alert-modal.hidden #custom-alert-content {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+
+        #custom-alert-modal:not(.hidden) #custom-alert-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* --- Animations --- */
+
+        /* Fade In Up */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0; /* Ensures element is hidden before animation */
+        }
+
+        /* Fade In Left */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fade-in-left {
+            animation: fadeInLeft 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Fade In Right */
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fade-in-right {
+            animation: fadeInRight 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Zoom In */
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-zoom-in {
+            animation: zoomIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Slide In Up (for skill cards) */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-in-up {
+            animation: slideInUp 0.7s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Bounce Once (for hero buttons) */
+        @keyframes bounceOnce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .animate-bounce-once {
+            animation: bounceOnce 1.5s ease-in-out forwards;
+        }
+
+
+        /* Subtle background pattern for Home section */
+        @keyframes pattern-move {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .background-pattern {
+            width: 150%; /* Make it larger to allow movement */
+            height: 150%;
+            background-image: radial-gradient(circle, rgba(99,102,241,0.1) 1px, transparent 1px);
+            background-size: 30px 30px; /* Size of the dots */
+            animation: pattern-move 60s linear infinite;
+            position: absolute;
+            top: -25%;
+            left: -25%;
+        }
+
+        .dark .background-pattern {
+            background-image: radial-gradient(circle, rgba(129,140,248,0.05) 1px, transparent 1px);
+        }
+
+
+        /* Delay animations for staggered effect */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+        /* Add more delays as needed */
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300 font-inter">
+
+    <!-- Navbar -->
+    <header class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#home" class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 hover:scale-105 transition-transform duration-200">Your Name</a>
+            
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-lg font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 relative group">Home<span class="nav-underline"></span></a>
+                <a href="#about" class="nav-link text-lg font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 relative group">About Me<span class="nav-underline"></span></a>
+                <a href="#skills" class="nav-link text-lg font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 relative group">Skills<span class="nav-underline"></span></a>
+                <a href="#projects" class="nav-link text-lg font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 relative group">Projects<span class="nav-underline"></span></a>
+                <a href="#api-playground" class="nav-link text-lg font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 relative group">API Playground<span class="nav-underline"></span></a>
+                <a href="#blog" class="nav-link text-lg font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 relative group">Blog<span class="nav-underline"></span></a>
+                <a href="#contact" class="nav-link text-lg font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 relative group">Contact<span class="nav-underline"></span></a>
+            </div>
+
+            <!-- Dark Mode Toggle & Hamburger Menu -->
+            <div class="flex items-center space-x-4">
+                <button id="dark-mode-toggle" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none transition-colors duration-200">
+                    <svg class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M3 12H2m8.003-4.373l.707-.707M10.325 16.233l-.707.707M4.93 4.93l.707.707M16.233 10.325l.707-.707M16.233 13.675l.707.707M4.93 19.07l.707-.707"></path></svg>
+                </button>
+                <button id="hamburger-menu" class="md:hidden p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Nav Links (Initially hidden) -->
+        <div id="mobile-menu" class="md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 hidden">
+            <a href="#home" class="nav-link block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Home</a>
+            <a href="#about" class="nav-link block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">About Me</a>
+            <a href="#skills" class="nav-link block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Skills</a>
+            <a href="#projects" class="nav-link block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Major Projects</a>
+            <a href="#api-playground" class="nav-link block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">API Playground</a>
+            <a href="#blog" class="nav-link block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Blog</a>
+            <a href="#contact" class="nav-link block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content Area - Each section acts as a "page" -->
+    <main class="container mx-auto px-4 py-8 min-h-screen">
+        <!-- Home Section -->
+        <section id="home" class="page-section active py-20 flex flex-col items-center justify-center text-center relative overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-10 dark:opacity-5">
+                <!-- Subtle background pattern/animation -->
+                <div class="background-pattern"></div>
+            </div>
+            <div class="max-w-4xl relative z-10">
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-4 animate-fade-in-up">
+                    Hi, I'm <span class="text-indigo-600 dark:text-indigo-400 drop-shadow-lg">Your Name</span>
+                </h1>
+                <p class="text-2xl md:text-4xl font-semibold text-gray-700 dark:text-gray-300 mb-8 animate-fade-in-up delay-100">
+                    A Passionate Full-Stack Developer & DevOps Enthusiast
+                </p>
+                <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 animate-fade-in-up delay-200 max-w-2xl mx-auto">
+                    I build robust and scalable web applications from concept to deployment, leveraging modern frontend, backend, and cloud technologies. Explore my work to see how I bring ideas to life.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 animate-fade-in-up delay-300">
+                    <a href="#projects" class="btn-primary animate-bounce-once">View Projects</a>
+                    <a href="#api-playground" class="btn-secondary animate-bounce-once delay-100">Explore APIs</a>
+                    <a href="#contact" class="btn-secondary animate-bounce-once delay-200">Contact Me</a>
+                </div>
+                <div class="mt-16 text-gray-600 dark:text-gray-400 text-sm animate-fade-in-up delay-400">
+                    Visitors: <span id="visitor-count" class="font-bold text-indigo-600 dark:text-indigo-400 text-lg">Loading...</span> (Dummy Counter)
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="page-section hidden py-20">
+            <h2 class="section-title animate-fade-in-up">About Me</h2>
+            <div class="flex flex-col md:flex-row items-center md:space-x-12 mt-12">
+                <div class="md:w-1/3 mb-8 md:mb-0 animate-zoom-in delay-100">
+                    <!-- IMPORTANT: Replace 'https://placehold.co/400x400/BFDBFE/2563EB?text=Your+Photo' with the actual URL of your professional photo. -->
+                    <!-- For best results, use a square image (e.g., 400x400px) and ensure it's publicly accessible. -->
+                    <img src="https://placehold.co/400x400/BFDBFE/2563EB?text=Your+Photo" alt="A professional photo of Your Name" class="rounded-full w-64 h-64 mx-auto object-cover shadow-2xl border-4 border-indigo-200 dark:border-indigo-700 transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-center text-sm text-gray-500 dark:text-gray-400 mt-4">*(Replace this placeholder with your actual photo URL)*</p>
+                </div>
+                <div class="md:w-2/3 animate-fade-in-right delay-200">
+                    <p class="text-lg leading-relaxed mb-4 text-gray-700 dark:text-gray-300">
+                        Hello! I'm [Your Name], a dedicated full-stack developer with a passion for creating impactful and efficient web solutions. My journey into software development began in 2018, during my university days, fascinated by how code could bring ideas to life and solve real-world problems.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-4 text-gray-700 dark:text-gray-300">
+                        Over the years, I've gained hands-on experience across various technologies, from crafting intuitive user interfaces with modern JavaScript frameworks like React and Vue.js, to building robust, scalable APIs with Node.js and Python, and managing cloud infrastructure on AWS and GCP. I thrive on solving complex problems and am constantly learning new tools and best practices to deliver high-quality products.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+                        My philosophy is to build with purpose, focusing on clean code, maintainability, and exceptional user experience. I believe in continuous improvement, embracing new challenges, and the power of collaboration to achieve great things. When I'm not coding, you can find me [mention a hobby, e.g., "exploring new hiking trails" or "contributing to open-source projects"].
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="page-section hidden py-20">
+            <h2 class="section-title animate-fade-in-up">My Skills</h2>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Frontend Skills -->
+                <div class="skill-category-card animate-slide-in-up delay-100">
+                    <h3 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-4 flex items-center"><i class="fas fa-desktop mr-3"></i>Frontend</h3>
+                    <ul id="frontend-skills" class="space-y-3">
+                        <!-- Skills rendered by JS -->
+                    </ul>
+                </div>
+                <!-- Backend Skills -->
+                <div class="skill-category-card animate-slide-in-up delay-200">
+                    <h3 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-4 flex items-center"><i class="fas fa-server mr-3"></i>Backend & Database</h3>
+                    <ul id="backend-skills" class="space-y-3">
+                        <!-- Skills rendered by JS -->
+                    </ul>
+                </div>
+                <!-- DevOps & Tools Skills -->
+                <div class="skill-category-card animate-slide-in-up delay-300">
+                    <h3 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-4 flex items-center"><i class="fas fa-cloud mr-3"></i>DevOps & Tools</h3>
+                    <ul id="devops-skills" class="space-y-3">
+                        <!-- Skills rendered by JS -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Major Projects Section -->
+        <section id="projects" class="page-section hidden py-20">
+            <h2 class="section-title animate-fade-in-up">Major Projects</h2>
+            <div id="projects-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project cards will be injected by JS -->
+            </div>
+            <p class="text-center text-sm text-gray-500 dark:text-gray-400 mt-8">*(Remember to replace these placeholder project details, live demo links, GitHub links, and architecture diagrams with your actual work!)*</p>
+        </section>
+
+        <!-- API Playground Section -->
+        <section id="api-playground" class="page-section hidden py-20">
+            <h2 class="section-title animate-fade-in-up">API Playground</h2>
+            <div class="mt-12 bg-white dark:bg-gray-800 p-8 rounded-lg shadow-xl animate-fade-in-up delay-100">
+                <p class="text-lg leading-relaxed mb-6 text-gray-700 dark:text-gray-300">
+                    This section demonstrates my API design and implementation skills. Below is an interactive interface (or a placeholder for one) where you can explore some of my dummy API endpoints.
+                </p>
+                
+                <h3 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">Explore My Dummy API</h3>
+                
+                <!-- Placeholder for Swagger UI or custom API client -->
+                <div class="border border-gray-300 dark:border-gray-700 rounded-lg p-6 bg-gray-50 dark:bg-gray-900">
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        <strong class="font-semibold">Note:</strong> In a live environment, this space would host an embedded Swagger UI (OpenAPI documentation) or a custom API client. For this static demo, here's a conceptual interaction:
+                    </p>
+                    <div class="mb-4">
+                        <label for="api-endpoint" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Endpoint:</label>
+                        <select id="api-endpoint" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-gray-200">
+                            <option value="/api/users">GET /api/users (Dummy User List)</option>
+                            <option value="/api/products">GET /api/products (Dummy Product List)</option>
+                            <option value="/api/feedback">POST /api/feedback (Dummy Submission)</option>
+                        </select>
+                    </div>
+                    <button id="call-api-btn" class="btn-primary mb-6">Call Dummy API</button>
+                    
+                    <h4 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">API Response:</h4>
+                    <pre id="api-response" class="bg-gray-100 dark:bg-gray-900 p-4 rounded-md overflow-x-auto text-sm text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700">
+                        <code>
+                            {
+                                "message": "Click 'Call Dummy API' to see a simulated response."
+                            }
+                        </code>
+                    </pre>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">API Documentation Links</h3>
+                    <p class="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+                        For detailed API documentation, you would typically find links to:
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 mt-4 text-gray-600 dark:text-gray-400">
+                        <li><a href="#" class="text-indigo-600 dark:text-indigo-400 hover:underline">Swagger UI (OpenAPI) documentation</a></li>
+                        <li><a href="#" class="text-indigo-600 dark:text-indigo-400 hover:underline">Postman Collection (Public Link)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="page-section hidden py-20">
+            <h2 class="section-title animate-fade-in-up">My Blog</h2>
+            <div id="blog-posts-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog post cards will be injected by JS -->
+            </div>
+            <p class="text-center text-sm text-gray-500 dark:text-gray-400 mt-8">*(These are placeholder blog posts. Replace them with your actual articles!)*</p>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section hidden py-20">
+            <h2 class="section-title animate-fade-in-up">Get in Touch</h2>
+            <div class="mt-12 bg-white dark:bg-gray-800 p-8 rounded-lg shadow-xl max-w-2xl mx-auto animate-fade-in-up delay-100">
+                <p class="text-lg leading-relaxed mb-6 text-center text-gray-700 dark:text-gray-300">
+                    Have a project idea, a question, or just want to connect? Feel free to send me a message!
+                </p>
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Name</label>
+                        <input type="text" id="name" name="name" required class="form-input">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                        <input type="email" id="email" name="email" required class="form-input">
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subject</label>
+                        <input type="text" id="subject" name="subject" required class="form-input">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
+                        <textarea id="message" name="message" rows="5" required class="form-input"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">Send Message</button>
+                </form>
+                <div class="mt-8 text-center">
+                    <p class="text-lg text-gray-700 dark:text-gray-300 mb-4">Or find me on:</p>
+                    <div class="flex justify-center space-x-6">
+                        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 text-3xl" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/yourusername" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 text-3xl" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://twitter.com/yourusername" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 text-3xl" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:your.email@example.com" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 text-3xl" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400 text-sm">&copy; 2025 Your Name. All rights reserved.</p>
+            <p class="text-gray-500 text-xs mt-2">Built with ❤️ and Full-Stack Skills</p>
+        </div>
+    </footer>
+
+    <!-- Custom Alert Modal Structure (Hidden by default) -->
+    <div id="custom-alert-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[1000]">
+        <div id="custom-alert-content" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-2xl text-center max-w-sm w-11/12 transform scale-95 opacity-0 transition-all duration-300 ease-out">
+            <p id="custom-alert-message" class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-6"></p>
+            <button id="custom-alert-ok-btn" class="btn-primary px-8 py-3">OK</button>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script>
+        // --- Dummy Data ---
+        const skillsData = {
+            frontend: [
+                { name: "HTML5", icon: "fab fa-html5" },
+                { name: "CSS3 (Tailwind CSS, SASS)", icon: "fab fa-css3-alt" },
+                { name: "JavaScript (ES6+)", icon: "fab fa-js" },
+                { name: "TypeScript", icon: "fas fa-code" },
+                { name: "React.js (Hooks, Context API)", icon: "fab fa-react" },
+                { name: "Vue.js", icon: "fab fa-vuejs" },
+                { name: "Responsive Design", icon: "fas fa-mobile-alt" },
+                { name: "Web Performance", icon: "fas fa-tachometer-alt" }
+            ],
+            backend: [
+                { name: "Node.js (Express.js, NestJS)", icon: "fab fa-node-js" },
+                { name: "Python (Django, Flask)", icon: "fab fa-python" },
+                { name: "Go (Gin, Echo)", icon: "fas fa-gofore" }, // Placeholder icon if no specific Go icon
+                { name: "RESTful APIs", icon: "fas fa-exchange-alt" },
+                { name: "GraphQL", icon: "fas fa-database" },
+                { name: "PostgreSQL", icon: "fas fa-database" },
+                { name: "MongoDB", icon: "fas fa-leaf" },
+                { name: "SQL (ORM/ODM)", icon: "fas fa-table" }
+            ],
+            devops: [
+                { name: "Docker", icon: "fab fa-docker" },
+                { name: "AWS (EC2, S3, RDS, Lambda)", icon: "fab fa-aws" },
+                { name: "Google Cloud Platform (GCP)", icon: "fab fa-google" },
+                { name: "Git & GitHub", icon: "fab fa-github" },
+                { name: "CI/CD (GitHub Actions)", icon: "fas fa-cogs" },
+                { name: "Linux", icon: "fab fa-linux" },
+                { name: "Nginx", icon: "fas fa-server" },
+                { name: "Kubernetes (Basic)", icon: "fas fa-cubes" }
+            ]
+        };
+
+        const projectsData = [
+            {
+                id: 1,
+                title: "E-commerce Platform",
+                description: "A full-featured e-commerce site with product listings, cart management, and user authentication. Demonstrates robust backend logic and a dynamic frontend.",
+                techStack: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind CSS", "Docker"],
+                liveDemo: "https://example.com/ecommerce", // Placeholder
+                github: "https://github.com/yourusername/ecommerce-repo", // Placeholder
+                architectureDiagram: "https://placehold.co/600x300/F0F9FF/1D4ED8?text=Architecture+Diagram+1", // Placeholder
+                features: ["Product Search & Filter", "Shopping Cart", "User Authentication (JWT)", "Order History", "Payment Gateway Integration (Dummy)"]
+            },
+            {
+                id: 2,
+                title: "Real-time Chat Application",
+                description: "A real-time chat application with private messaging and group chat functionalities, showcasing WebSocket communication.",
+                techStack: ["Vue.js", "Node.js", "Socket.IO", "MongoDB", "Redis"],
+                liveDemo: "https://example.com/chat-app",
+                github: "https://github.com/yourusername/chat-app-repo",
+                architectureDiagram: "https://placehold.co/600x300/FFF7ED/C2410C?text=Architecture+Diagram+2",
+                features: ["Instant Messaging", "User Presence", "Private & Group Chats", "Scalable Backend", "Emoji Support"]
+            },
+            {
+                id: 3,
+                title: "Task Management API",
+                description: "A robust RESTful API for managing tasks, users, and projects with secure authentication and detailed documentation.",
+                techStack: ["Python", "Django REST Framework", "PostgreSQL", "AWS EC2", "Nginx", "Swagger UI"],
+                liveDemo: "https://example.com/task-api",
+                github: "https://github.com/yourusername/task-api-repo",
+                architectureDiagram: "https://placehold.co/600x300/ECFDF5/059669?text=Architecture+Diagram+3",
+                features: ["User Authentication", "CRUD Operations for Tasks/Projects", "Role-Based Access Control", "Comprehensive API Documentation", "Filtering & Sorting"]
+            },
+            {
+                id: 4,
+                title: "Serverless Image Processing",
+                description: "An application demonstrating serverless architecture for on-demand image resizing and optimization using cloud functions.",
+                techStack: ["AWS Lambda", "S3", "API Gateway", "Node.js", "React"],
+                liveDemo: "https://example.com/image-processor",
+                github: "https://github.com/yourusername/serverless-image-processor",
+                architectureDiagram: "https://placehold.co/600x300/F0F9FF/1D4ED8?text=Architecture+Diagram+4",
+                features: ["Image Upload", "On-the-fly Resizing", "Cloud Storage", "Cost-Efficient Scaling"]
+            }
+        ];
+
+        const blogPostsData = [
+            {
+                id: 1,
+                title: "Demystifying Docker: A Beginner's Guide to Containerization",
+                excerpt: "An introduction to Docker, explaining containers, images, and basic commands for developers looking to streamline their workflow.",
+                date: "July 10, 2025",
+                readMoreLink: "#" // Placeholder
+            },
+            {
+                id: 2,
+                title: "Building RESTful APIs with Node.js and Express: Best Practices",
+                excerpt: "A step-by-step guide to creating a simple REST API using Node.js and the Express framework, focusing on clean code and maintainability.",
+                date: "June 25, 2025",
+                readMoreLink: "#"
+            },
+            {
+                id: 3,
+                title: "Frontend Performance Optimization Techniques for Modern Web Apps",
+                excerpt: "Exploring various techniques to optimize frontend performance for faster loading times and better user experience, from lazy loading to image optimization.",
+                date: "June 1, 2025",
+                readMoreLink: "#"
+            },
+            {
+                id: 4,
+                title: "CI/CD with GitHub Actions: Automating Your Deployment Pipeline",
+                excerpt: "Learn how to set up continuous integration and continuous deployment pipelines using GitHub Actions for seamless code delivery.",
+                date: "May 15, 2025",
+                readMoreLink: "#"
+            }
+        ];
+
+        // --- Utility: Custom Alert/Modal Function (instead of alert()) ---
+        function showAlert(message) {
+            let alertModal = document.getElementById('custom-alert-modal');
+            if (!alertModal) {
+                // Create modal if it doesn't exist (should be in HTML, but as a fallback)
+                alertModal = document.createElement('div');
+                alertModal.id = 'custom-alert-modal';
+                alertModal.classList.add('hidden', 'fixed', 'inset-0', 'bg-black', 'bg-opacity-70', 'flex', 'items-center', 'justify-center', 'z-[1000]');
+                alertModal.innerHTML = `
+                    <div id="custom-alert-content" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-2xl text-center max-w-sm w-11/12 transform scale-95 opacity-0 transition-all duration-300 ease-out">
+                        <p id="custom-alert-message" class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-6"></p>
+                        <button id="custom-alert-ok-btn" class="btn-primary px-8 py-3">OK</button>
+                    </div>
+                `;
+                document.body.appendChild(alertModal);
+            }
+
+            document.getElementById('custom-alert-message').textContent = message;
+            alertModal.classList.remove('hidden');
+            // Trigger transition
+            setTimeout(() => {
+                document.getElementById('custom-alert-content').classList.remove('scale-95', 'opacity-0');
+                document.getElementById('custom-alert-content').classList.add('scale-100', 'opacity-100');
+            }, 10); // Small delay to ensure hidden class is removed first
+
+            const okButton = document.getElementById('custom-alert-ok-btn');
+            okButton.onclick = () => {
+                document.getElementById('custom-alert-content').classList.remove('scale-100', 'opacity-100');
+                document.getElementById('custom-alert-content').classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    alertModal.classList.add('hidden');
+                }, 300); // Match transition duration
+            };
+
+            // Close on clicking outside the content
+            alertModal.addEventListener('click', (e) => {
+                if (e.target === alertModal) {
+                    document.getElementById('custom-alert-content').classList.remove('scale-100', 'opacity-100');
+                    document.getElementById('custom-alert-content').classList.add('scale-95', 'opacity-0');
+                    setTimeout(() => {
+                        alertModal.classList.add('hidden');
+                    }, 300);
+                }
+            });
+        }
+
+
+        // --- Dark Mode Toggle ---
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+
+        // Function to set theme
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Check localStorage for preferred theme on load
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            setTheme(savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            setTheme('dark'); // Default to dark if system prefers it
+        } else {
+            setTheme('light'); // Default to light
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                setTheme('light');
+            } else {
+                setTheme('dark');
+            }
+        });
+
+
+        // --- Mobile Menu Toggle ---
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburgerMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+
+        // --- SPA Routing Logic ---
+        const pageSections = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function showPage(pageId) {
+            // Hide all sections
+            pageSections.forEach(section => {
+                section.classList.add('hidden');
+                // Reset animation state for hidden sections
+                section.querySelectorAll('.animate-fade-in-up, .animate-fade-in-left, .animate-fade-in-right, .animate-zoom-in, .animate-slide-in-up, .animate-bounce-once').forEach(el => {
+                    el.style.animation = 'none';
+                    el.offsetHeight; // Trigger reflow
+                    el.style.animation = null;
+                    el.classList.remove('animated'); // Remove flag
+                });
+            });
+
+            // Show the target section
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                // Apply animations to elements within the active section
+                targetSection.querySelectorAll('.animate-fade-in-up, .animate-fade-in-left, .animate-fade-in-right, .animate-zoom-in, .animate-slide-in-up, .animate-bounce-once').forEach(el => {
+                    if (!el.classList.contains('animated')) {
+                        el.style.animationPlayState = 'running';
+                        el.classList.add('animated'); // Add flag to prevent re-animation on subsequent visits
+                    }
+                });
+            }
+
+            // Update active nav link styling
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === `#${pageId}`) {
+                    link.classList.add('active'); // Add 'active' class for underline effect
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Scroll to top of the page when navigating
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle initial page load and hash changes
+        function handleHashChange() {
+            const hash = window.location.hash.substring(1); // Get hash without '#'
+            if (hash && document.getElementById(hash)) {
+                showPage(hash);
+            } else {
+                showPage('home'); // Default to home page
+            }
+        }
+
+        // Listen for hash changes (e.g., back/forward buttons, direct URL with hash)
+        window.addEventListener('hashchange', handleHashChange);
+
+        // Listen for clicks on nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent default anchor jump
+                const pageId = link.getAttribute('href').substring(1);
+                window.location.hash = pageId; // Update hash to trigger handleHashChange
+            });
+        });
+
+        // Initial page load
+        document.addEventListener('DOMContentLoaded', handleHashChange);
+
+
+        // --- Home Section: Dummy Visitor Counter ---
+        const visitorCountElement = document.getElementById('visitor-count');
+        let dummyVisitorCount = parseInt(localStorage.getItem('dummyVisitorCount')) || 1000; // Start from a base number
+
+        function updateVisitorCount() {
+            dummyVisitorCount++;
+            localStorage.setItem('dummyVisitorCount', dummyVisitorCount);
+            visitorCountElement.textContent = dummyVisitorCount.toLocaleString(); // Format with commas
+        }
+
+        // Simulate fetching count after a delay
+        setTimeout(() => {
+            updateVisitorCount();
+        }, 1000);
+
+
+        // --- Skills Section: Dynamic Rendering ---
+        function renderSkills() {
+            const frontendSkillsList = document.getElementById('frontend-skills');
+            const backendSkillsList = document.getElementById('backend-skills');
+            const devopsSkillsList = document.getElementById('devops-skills');
+
+            // Clear existing content
+            frontendSkillsList.innerHTML = '';
+            backendSkillsList.innerHTML = '';
+            devopsSkillsList.innerHTML = '';
+
+            skillsData.frontend.forEach(skill => {
+                const li = document.createElement('li');
+                li.classList.add('skill-item');
+                li.innerHTML = `<i class="${skill.icon} w-5 h-5"></i><span>${skill.name}</span>`;
+                frontendSkillsList.appendChild(li);
+            });
+
+            skillsData.backend.forEach(skill => {
+                const li = document.createElement('li');
+                li.classList.add('skill-item');
+                li.innerHTML = `<i class="${skill.icon} w-5 h-5"></i><span>${skill.name}</span>`;
+                backendSkillsList.appendChild(li);
+            });
+
+            skillsData.devops.forEach(skill => {
+                const li = document.createElement('li');
+                li.classList.add('skill-item');
+                li.innerHTML = `<i class="${skill.icon} w-5 h-5"></i><span>${skill.name}</span>`;
+                devopsSkillsList.appendChild(li);
+            });
+        }
+        // Call renderSkills when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', renderSkills);
+
+
+        // --- Projects Section: Dynamic Rendering ---
+        function renderProjects() {
+            const projectsGrid = document.getElementById('projects-grid');
+            projectsGrid.innerHTML = ''; // Clear existing projects
+
+            projectsData.forEach((project, index) => {
+                const projectCard = document.createElement('div');
+                projectCard.classList.add('project-card', `animate-slide-in-up`, `delay-${(index + 1) * 100}`); // Staggered animation
+                projectCard.innerHTML = `
+                    <img src="${project.architectureDiagram}" alt="${project.title} Architecture" class="rounded-t-lg">
+                    <div class="project-card-content">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2">${project.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">${project.description}</p>
+                        <div class="mb-3">
+                            <h4 class="font-semibold text-gray-700 dark:text-gray-300 text-sm mb-1">Tech Stack:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${project.techStack.map(tech => `<span class="text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-900 px-2 py-1 rounded-full shadow-sm">${tech}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-700 dark:text-gray-300 text-sm mb-1">Key Features:</h4>
+                            <ul class="list-disc list-inside text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                                ${project.features.map(feature => `<li>${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-card-links">
+                        <a href="${project.liveDemo}" target="_blank" class="text-indigo-600 dark:text-indigo-400 hover:underline text-sm font-medium flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            Live Demo
+                        </a>
+                        <a href="${project.github}" target="_blank" class="text-indigo-600 dark:text-indigo-400 hover:underline text-sm font-medium flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.529 2.341 1.088 2.91.829.092-.64.359-1.088.65-1.338-2.22-.253-4.555-1.113-4.555-4.931 0-1.088.39-1.979 1.029-2.679-.103-.253-.446-1.272.097-2.659 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.702.114 2.503.337 1.909-1.296 2.747-1.025 2.747-1.025.546 1.387.202 2.406.099 2.659.64.7 1.028 1.591 1.028 2.679 0 3.827-2.338 4.673-4.566 4.92.369.318.682.942.682 1.902 0 1.37-.012 2.47-.012 2.816 0 .268.18.578.688.482C21.137 20.218 24 16.463 24 12.017 24 6.484 19.522 2 14 2z" clip-rule="evenodd"></path></svg>
+                            GitHub Repo
+                        </a>
+                    </div>
+                `;
+                projectsGrid.appendChild(projectCard);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', renderProjects);
+
+
+        // --- API Playground: Dummy API Call ---
+        const callApiBtn = document.getElementById('call-api-btn');
+        const apiEndpointSelect = document.getElementById('api-endpoint');
+        const apiResponsePre = document.getElementById('api-response').querySelector('code');
+
+        callApiBtn.addEventListener('click', () => {
+            const selectedEndpoint = apiEndpointSelect.value;
+            let responseData = {};
+
+            apiResponsePre.textContent = 'Loading...'; // Show loading state
+
+            // Simulate network delay
+            setTimeout(() => {
+                switch (selectedEndpoint) {
+                    case '/api/users':
+                        responseData = {
+                            status: 200,
+                            message: "Dummy users fetched successfully.",
+                            data: [
+                                { id: 1, name: "Alice Smith", email: "alice@example.com" },
+                                { id: 2, name: "Bob Johnson", email: "bob@example.com" },
+                                { id: 3, name: "Charlie Brown", email: "charlie@example.com" }
+                            ]
+                        };
+                        break;
+                    case '/api/products':
+                        responseData = {
+                            status: 200,
+                            message: "Dummy products fetched successfully.",
+                            data: [
+                                { id: 101, name: "Laptop Pro", price: 1200, category: "Electronics" },
+                                { id: 102, name: "Wireless Mouse", price: 25, category: "Accessories" },
+                                { id: 103, name: "Mechanical Keyboard", price: 150, category: "Peripherals" }
+                            ]
+                        };
+                        break;
+                    case '/api/feedback':
+                        responseData = {
+                            status: 201,
+                            message: "Dummy feedback submitted. (No actual backend call)",
+                            receivedData: { name: "User", email: "user@example.com", message: "Great API!" }
+                        };
+                        break;
+                    default:
+                        responseData = { status: 404, message: "Endpoint not found." };
+                }
+
+                apiResponsePre.textContent = JSON.stringify(responseData, null, 2);
+                showAlert(`Simulated API call to ${selectedEndpoint} successful! Check response below.`);
+            }, 1000); // Simulate 1 second network delay
+        });
+
+
+        // --- Blog Section: Dynamic Rendering ---
+        function renderBlogPosts() {
+            const blogPostsGrid = document.getElementById('blog-posts-grid');
+            blogPostsGrid.innerHTML = ''; // Clear existing posts
+
+            blogPostsData.forEach((post, index) => {
+                const blogCard = document.createElement('div');
+                blogCard.classList.add('blog-post-card', `animate-slide-in-up`, `delay-${(index + 1) * 100}`); // Staggered animation
+                blogCard.innerHTML = `
+                    <div class="blog-post-card-content">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2">${post.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">${post.excerpt}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Published: ${post.date}</p>
+                        <a href="${post.readMoreLink}" class="read-more">Read More &rarr;</a>
+                    </div>
+                `;
+                blogPostsGrid.appendChild(blogCard);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', renderBlogPosts);
+
+
+        // --- Contact Form Handling (Dummy) ---
+        const contactForm = document.getElementById('contact-form');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevent default form submission
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                showAlert('Please fill in all fields.');
+                return;
+            }
+
+            // Basic email format validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showAlert('Please enter a valid email address.');
+                return;
+            }
+
+            // Simulate form submission
+            showAlert('Thank you for your message! I will get back to you soon. (This is a dummy submission)');
+
+            // Clear form fields
+            contactForm.reset();
+        });
+
+        // --- Intersection Observer for Scroll Animations ---
+        const observerOptions = {
+            root: null, // viewport
+            rootMargin: '0px',
+            threshold: 0.1 // Trigger when 10% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Check if the element has already been animated
+                    if (!entry.target.classList.contains('animated')) {
+                        entry.target.style.animationPlayState = 'running';
+                        entry.target.classList.add('animated'); // Mark as animated
+                    }
+                } else {
+                    // Optional: reset animation if element scrolls out of view
+                    // entry.target.style.animationPlayState = 'paused';
+                    // entry.target.classList.remove('animated'); // Uncomment to re-animate on scroll back
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animation classes
+        document.querySelectorAll('.animate-fade-in-up, .animate-fade-in-left, .animate-fade-in-right, .animate-zoom-in, .animate-slide-in-up, .animate-bounce-once').forEach(el => {
+            el.style.animationPlayState = 'paused'; // Pause animations initially
+            observer.observe(el);
+        });
+
+        // Ensure initial animations for the active section on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialPageId = window.location.hash.substring(1) || 'home';
+            const initialSection = document.getElementById(initialPageId);
+            if (initialSection) {
+                initialSection.querySelectorAll('.animate-fade-in-up, .animate-fade-in-left, .animate-fade-in-right, .animate-zoom-in, .animate-slide-in-up, .animate-bounce-once').forEach(el => {
+                    el.style.animationPlayState = 'running';
+                    el.classList.add('animated');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

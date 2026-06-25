@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-Fo3rlrZj/k7ujmHAJz8m6S2R1B8jVwN6/oP+R/m2f5k9P1Q4+F5F/K9E0q5lFz2yL6R1f8A3j0o6f5c0g0C1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Tone.js for music -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        :root {
+            --primary-color: #e53e3e;
+            --secondary-color: #f6ad55;
+            --background-color: #f0f4f8;
+            --text-color: #2d3748;
+            --card-bg-color: #ffffff;
+            --diya-glow: #ffcc00;
+        }
+
+        .dark {
+            --primary-color: #f6877e;
+            --secondary-color: #ecc94b;
+            --background-color: #1a202c;
+            --text-color: #e2e8f0;
+            --card-bg-color: #2d3748;
+            --diya-glow: #ffeb3b;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.5s, color 0.5s;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s infinite;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .nav-link.active {
+            @apply text-primary-color;
+        }
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            transform: scaleX(1);
+            transition: transform 0.3s ease;
+        }
+        .nav-link:not(.active)::after {
+            transform: scaleX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-500">
+    <div id="app" class="min-h-screen flex flex-col">
+        <!-- Message Box for alerts -->
+        <div id="message-box" class="fixed top-4 right-4 z-[100] p-4 rounded-lg shadow-lg hidden"></div>
+
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <a href="#home" class="text-3xl font-bold text-primary-color">Raksha Bandhan</a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="nav-link relative text-lg font-semibold hover:text-primary-color transition-colors duration-300">Home</a>
+                    <a href="#tradition" class="nav-link relative text-lg font-semibold hover:text-primary-color transition-colors duration-300">Tradition</a>
+                    <a href="#card-maker" class="nav-link relative text-lg font-semibold hover:text-primary-color transition-colors duration-300">E-Card Maker</a>
+                </nav>
+
+                <!-- Utility Buttons -->
+                <div class="flex items-center space-x-4">
+                    <button id="music-toggle-btn" class="p-2 rounded-full text-white bg-primary-color hover:bg-opacity-80 transition-all duration-300" aria-label="Toggle music">
+                        <i id="music-icon" class="fas fa-music w-6 h-6"></i>
+                        <i id="pause-icon" class="fas fa-pause w-6 h-6 hidden"></i>
+                    </button>
+                    <button id="dark-mode-toggle-btn" class="p-2 rounded-full text-white bg-secondary-color hover:bg-opacity-80 transition-all duration-300" aria-label="Toggle dark mode">
+                        <i id="moon-icon" class="fas fa-moon w-6 h-6"></i>
+                        <i id="sun-icon" class="fas fa-sun w-6 h-6 hidden"></i>
+                    </button>
+                    <button id="mobile-nav-toggle" class="md:hidden p-2 text-primary-color" aria-label="Toggle mobile navigation">
+                        <i id="menu-icon" class="fas fa-bars w-8 h-8"></i>
+                        <i id="close-icon" class="fas fa-times w-8 h-8 hidden"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <nav id="mobile-nav" class="md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 hidden">
+                <a href="#home" class="block py-3 px-6 text-lg font-semibold text-primary-color hover:bg-gray-100 dark:hover:bg-gray-700">Home</a>
+                <a href="#tradition" class="block py-3 px-6 text-lg font-semibold text-primary-color hover:bg-gray-100 dark:hover:bg-gray-700">Tradition</a>
+                <a href="#card-maker" class="block py-3 px-6 text-lg font-semibold text-primary-color hover:bg-gray-100 dark:hover:bg-gray-700">E-Card Maker</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow">
+            <!-- Home Section -->
+            <section id="home" class="relative flex items-center justify-center min-h-screen bg-cover bg-center text-white p-6" style="background-image: url('https://images.unsplash.com/photo-1591901614742-1e96191b292e?q=80&w=1968&auto=format&fit=crop');">
+                <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+                <div class="relative z-10 text-center animate-fade-in">
+                    <h1 class="text-6xl md:text-8xl font-bold mb-4 text-white drop-shadow-lg">Happy Raksha Bandhan!</h1>
+                    <p class="text-xl md:text-2xl font-medium mb-8 drop-shadow-md">The bond of love and protection between a brother and sister.</p>
+                    <div id="countdown-timer" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-3xl mx-auto">
+                        <!-- Countdown timer will be rendered here by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tradition Section -->
+            <section id="tradition" class="py-16 bg-white dark:bg-gray-800 animate-fade-in">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-5xl md:text-6xl font-bold text-center text-primary-color mb-12">The Tradition of Rakhi</h2>
+                    <div class="prose prose-lg max-w-none dark:prose-invert">
+                        <div class="grid md:grid-cols-2 gap-8 items-center mb-12">
+                            <img src="https://images.unsplash.com/photo-1597855365551-7e887f433991?q=80&w=1935&auto=format&fit=crop" alt="Rakhi on wrist" class="rounded-2xl shadow-xl"/>
+                            <p class="text-lg">Raksha Bandhan, a popular and traditional Hindu festival, celebrates the sacred bond between a brother and a sister. The term "Raksha Bandhan" literally means "the bond of protection." On this day, a sister ties a holy thread or a decorative bracelet, known as a Rakhi, around her brother's wrist. In return, the brother pledges to protect her for life and offers her a gift.</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-8 items-center mb-12">
+                            <p class="text-lg md:order-2">One of the most famous legends is the story of Lord Krishna and Draupadi. During the Mahabharata, when Krishna’s finger was cut, Draupadi, without a second thought, tore a piece of her sari and tied it around his wound to stop the bleeding. Moved by her selfless act, Krishna promised to protect her forever. This tale symbolizes the sacred promise of protection and love.</p>
+                            <img src="https://images.unsplash.com/photo-1627063462102-184e9d343c1b?q=80&w=1587&auto=format&fit=crop" alt="Krishna and Draupadi" class="rounded-2xl shadow-xl md:order-1"/>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <img src="https://images.unsplash.com/photo-1605338623696-271d4410a568?q=80&w=1974&auto=format&fit=crop" alt="Diya" class="rounded-2xl shadow-xl"/>
+                            <p class="text-lg">Another historical reference comes from the story of Emperor Humayun and Rani Karnavati. When Rani Karnavati, the widowed Queen of Mewar, faced an invasion, she sent a Rakhi to Humayun, a gesture seeking his protection. Humayun, respecting the thread, immediately mobilized his army to defend her, demonstrating the powerful significance of the Rakhi tradition.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- E-Card Maker Section -->
+            <section id="card-maker" class="py-16 bg-gray-100 dark:bg-gray-900 animate-fade-in">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-5xl md:text-6xl font-bold text-center text-primary-color mb-12">Create Your E-Card</h2>
+                    <div class="flex flex-col lg:flex-row space-y-8 lg:space-y-0 lg:space-x-8">
+                        <!-- Card Preview -->
+                        <div class="w-full lg:w-2/3">
+                            <div id="card-preview" class="relative w-full aspect-video border-[10px] border-double rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 cursor-crosshair" style="background-size: cover; background-position: center;">
+                                <div id="card-message" class="absolute inset-x-0 bottom-1/4 text-center px-4">
+                                    <p class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 drop-shadow-lg">Happy Raksha Bandhan!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls Panel -->
+                        <div class="w-full lg:w-1/3 p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-xl">
+                            <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Customize Your Card</h3>
+                            
+                            <!-- Background Selector -->
+                            <div class="mb-6">
+                                <label class="block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">Choose Background</label>
+                                <div id="background-selector" class="grid grid-cols-2 gap-4">
+                                    <!-- Background buttons will be here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Rakhi Selector -->
+                            <div class="mb-6">
+                                <label class="block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">Choose Rakhi to add</label>
+                                <div id="rakhi-selector" class="flex flex-wrap gap-2">
+                                    <!-- Rakhi SVG buttons will be here -->
+                                </div>
+                            </div>
+
+                            <!-- Text Message and Colors -->
+                            <div class="mb-6">
+                                <label class="block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2" for="message-input">Your Message</label>
+                                <textarea id="message-input" class="w-full h-24 p-3 border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-secondary-color focus:border-secondary-color" placeholder="Write a sweet message..."></textarea>
+                                <div class="mt-2 flex items-center space-x-2">
+                                    <label for="message-color-input" class="text-gray-700 dark:text-gray-300">Text Color:</label>
+                                    <input type="color" id="message-color-input" class="w-8 h-8 rounded-full border-2 border-gray-300 dark:border-gray-600" value="#1f2937">
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2" for="border-color-input">Border Color:</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="color" id="border-color-input" class="w-8 h-8 rounded-full border-2 border-gray-300 dark:border-gray-600" value="#e53e3e">
+                                </div>
+                            </div>
+
+                            <div class="flex space-x-2">
+                                <button id="download-card-btn" class="flex-1 flex items-center justify-center px-4 py-3 bg-primary-color text-white rounded-lg shadow-lg hover:bg-opacity-80 transition-colors duration-200 text-lg font-semibold">
+                                    <i class="fas fa-download mr-2"></i> Download Card
+                                </button>
+                                <button id="clear-rakhi-btn" class="p-3 bg-red-500 text-white rounded-lg shadow-lg hover:bg-opacity-80 transition-colors duration-200" aria-label="Clear all rakhis">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-gray-800 text-center py-6 mt-12 shadow-inner">
+            <p class="text-sm text-gray-500 dark:text-gray-400">&copy; 2024 Raksha Bandhan. All Rights Reserved.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Global state and utility functions
+        const app = document.getElementById('app');
+        const messageBox = document.getElementById('message-box');
+        let isMusicPlaying = false;
+        let isDarkMode = false;
+        let musicSynth = null;
+        let musicPart = null;
+
+        const showMessage = (message, type = 'success') => {
+            messageBox.textContent = message;
+            messageBox.className = `fixed top-4 right-4 z-[100] p-4 rounded-lg shadow-lg text-white font-semibold animate-fade-in ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            messageBox.style.display = 'block';
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 3000);
+        };
+        
+        // --- Page Navigation and Content Initialization ---
+        const initPage = () => {
+            initHomePage();
+            initCardMakerPage();
+            
+            // Highlight active nav link on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('href') === `#${entry.target.id}`) {
+                                link.classList.add('active');
+                            } else {
+                                link.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.5 }); // Adjust threshold as needed
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        };
+
+        // --- Home Page Logic ---
+        const initHomePage = () => {
+            const targetDate = new Date(new Date().getFullYear(), 7, 19); // August 19th
+            const countdownTimerDiv = document.getElementById('countdown-timer');
+            
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const distance = targetDate.getTime() - now;
+                if (distance < 0) {
+                    countdownTimerDiv.innerHTML = '<div class="col-span-4 text-center text-3xl font-bold">Happy Raksha Bandhan!</div>';
+                    return;
+                }
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                countdownTimerDiv.innerHTML = `
+                    <div class="bg-primary-color text-white rounded-xl p-4 shadow-xl transform transition-transform duration-300 hover:scale-105 animate-fade-in">
+                        <div class="text-4xl font-bold">${days}</div>
+                        <div class="text-sm mt-2">Days</div>
+                    </div>
+                    <div class="bg-primary-color text-white rounded-xl p-4 shadow-xl transform transition-transform duration-300 hover:scale-105 animate-fade-in" style="animation-delay: 0.1s;">
+                        <div class="text-4xl font-bold">${hours}</div>
+                        <div class="text-sm mt-2">Hours</div>
+                    </div>
+                    <div class="bg-primary-color text-white rounded-xl p-4 shadow-xl transform transition-transform duration-300 hover:scale-105 animate-fade-in" style="animation-delay: 0.2s;">
+                        <div class="text-4xl font-bold">${minutes}</div>
+                        <div class="text-sm mt-2">Minutes</div>
+                    </div>
+                    <div class="bg-primary-color text-white rounded-xl p-4 shadow-xl transform transition-transform duration-300 hover:scale-105 animate-fade-in" style="animation-delay: 0.3s;">
+                        <div class="text-4xl font-bold">${seconds}</div>
+                        <div class="text-sm mt-2">Seconds</div>
+                    </div>
+                `;
+            };
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        };
+        
+        // --- Card Maker Logic ---
+        const initCardMakerPage = () => {
+            const cardPreview = document.getElementById('card-preview');
+            const messageInput = document.getElementById('message-input');
+            const messageText = document.querySelector('#card-message p');
+            const messageColorInput = document.getElementById('message-color-input');
+            const borderColorInput = document.getElementById('border-color-input');
+            const backgroundSelector = document.getElementById('background-selector');
+            const rakhiSelector = document.getElementById('rakhi-selector');
+            const downloadBtn = document.getElementById('download-card-btn');
+            const clearBtn = document.getElementById('clear-rakhi-btn');
+            
+            let rakhiPositions = [];
+            let selectedRakhiType = 1;
+            let selectedBgIndex = 0;
+
+            const backgrounds = [
+                { name: 'Red & Gold', url: 'https://images.unsplash.com/photo-1591901614742-1e96191b292e?q=80&w=1968&auto=format&fit=crop' },
+                { name: 'Warm Diya', url: 'https://images.unsplash.com/photo-1614742542475-6804a622a59a?q=80&w=1780&auto=format&fit=crop' },
+                { name: 'Floral', url: 'https://images.unsplash.com/photo-1582236166567-9c989c938f4d?q=80&w=1968&auto=format&fit=crop' },
+                { name: 'Patterns', url: 'https://images.unsplash.com/photo-1579294520336-1e66c2409f53?q=80&w=1974&auto=format&fit=crop' }
+            ];
+
+            const rakhiSvgs = {
+                1: `<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="20" fill="#FFD700" stroke="#FF5722" stroke-width="3"/><path d="M25 5 L25 45 M5 25 L45 25" stroke="#FF5722" stroke-width="3" stroke-linecap="round"/></svg>`,
+                2: `<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 5 C35 5 45 15 45 25 C45 35 35 45 25 45 C15 45 5 35 5 25 C5 15 15 5 25 5 Z" fill="#9C27B0" stroke="#E91E63" stroke-width="3"/><path d="M25 15 L25 35 M15 25 L35 25" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="25" cy="25" r="5" fill="white"/></svg>`,
+                3: `<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 5 L5 25 L25 45 L45 25 L25 5 Z" fill="#00BCD4" stroke="#4CAF50" stroke-width="3"/><circle cx="25" cy="25" r="10" fill="#FFC107"/><text x="25" y="29" font-family="Arial" font-size="12" text-anchor="middle" fill="#E91E63">ॐ</text></svg>`,
+                4: `<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="20" fill="#F44336" stroke="#C2185B" stroke-width="3"/><circle cx="25" cy="25" r="15" fill="#E91E63"/><circle cx="25" cy="25" r="10" fill="#FFD700"/><circle cx="25" cy="25" r="5" fill="#fff"/></svg>`
+            };
+
+            // Set initial card state
+            cardPreview.style.backgroundImage = `url(${backgrounds[selectedBgIndex].url})`;
+            cardPreview.style.borderColor = borderColorInput.value;
+            messageInput.value = 'Happy Raksha Bandhan!';
+            messageText.textContent = messageInput.value;
+
+            // Render background buttons
+            backgrounds.forEach((bg, index) => {
+                const button = document.createElement('button');
+                button.className = `w-full h-24 rounded-lg border-4 transition-all duration-200 overflow-hidden shadow-sm hover:shadow-lg ${index === selectedBgIndex ? 'border-primary-color scale-105' : 'border-transparent'}`;
+                button.innerHTML = `<img src="${bg.url}" alt="${bg.name}" class="w-full h-full object-cover">`;
+                button.onclick = () => {
+                    selectedBgIndex = index;
+                    cardPreview.style.backgroundImage = `url(${bg.url})`;
+                    document.querySelectorAll('#background-selector button').forEach(b => b.classList.remove('border-primary-color', 'scale-105'));
+                    button.classList.add('border-primary-color', 'scale-105');
+                };
+                backgroundSelector.appendChild(button);
+            });
+
+            // Render rakhi buttons
+            Object.keys(rakhiSvgs).forEach(key => {
+                const button = document.createElement('button');
+                button.className = `w-16 h-16 flex items-center justify-center rounded-full border-4 transition-all duration-200 hover:scale-110 ${parseInt(key) === selectedRakhiType ? 'border-primary-color' : 'border-transparent'}`;
+                button.innerHTML = rakhiSvgs[key];
+                button.onclick = () => {
+                    selectedRakhiType = parseInt(key);
+                    document.querySelectorAll('#rakhi-selector button').forEach(b => b.classList.remove('border-primary-color'));
+                    button.classList.add('border-primary-color');
+                };
+                rakhiSelector.appendChild(button);
+            });
+            
+            // Event Listeners for controls
+            messageInput.addEventListener('input', (e) => messageText.textContent = e.target.value);
+            messageColorInput.addEventListener('input', (e) => messageText.style.color = e.target.value);
+            borderColorInput.addEventListener('input', (e) => cardPreview.style.borderColor = e.target.value);
+
+            // Card click to add rakhi
+            cardPreview.addEventListener('click', (e) => {
+                const rect = cardPreview.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const newRakhi = { x, y, type: selectedRakhiType, rotate: Math.random() * 360 };
+                rakhiPositions.push(newRakhi);
+
+                const rakhiDiv = document.createElement('div');
+                rakhiDiv.className = 'absolute animate-fade-in';
+                rakhiDiv.style.top = `${y - 25}px`;
+                rakhiDiv.style.left = `${x - 25}px`;
+                rakhiDiv.style.transform = `rotate(${newRakhi.rotate}deg)`;
+                rakhiDiv.innerHTML = rakhiSvgs[newRakhi.type];
+                cardPreview.appendChild(rakhiDiv);
+            });
+
+            // Clear rakhis button
+            clearBtn.addEventListener('click', () => {
+                rakhiPositions = [];
+                document.querySelectorAll('#card-preview > div:not(#card-message)').forEach(el => el.remove());
+                showMessage('All Rakhis cleared.', 'error');
+            });
+
+            // Download card button
+            downloadBtn.addEventListener('click', () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = cardPreview.offsetWidth;
+                canvas.height = cardPreview.offsetHeight;
+                const ctx = canvas.getContext('2d');
+                
+                const bgImage = new Image();
+                bgImage.crossOrigin = 'anonymous';
+                bgImage.src = backgrounds[selectedBgIndex].url;
+                bgImage.onload = () => {
+                    ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
+                    ctx.strokeStyle = borderColorInput.value;
+                    ctx.lineWidth = 10;
+                    ctx.strokeRect(5, 5, canvas.width - 10, canvas.height - 10);
+                    
+                    let imagesLoaded = 0;
+                    const totalImages = rakhiPositions.length;
+                    const drawTextAndDownload = () => {
+                        ctx.font = '700 36px "Dancing Script"';
+                        ctx.fillStyle = messageColorInput.value;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(messageInput.value, canvas.width / 2, canvas.height * 0.8);
+                        
+                        const link = document.createElement('a');
+                        link.download = 'raksha-bandhan-card.png';
+                        link.href = canvas.toDataURL('image/png');
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        showMessage('Card downloaded successfully!');
+                    };
+                    if (totalImages === 0) {
+                        drawTextAndDownload();
+                        return;
+                    }
+                    rakhiPositions.forEach(pos => {
+                        const img = new Image();
+                        img.crossOrigin = 'anonymous';
+                        img.src = 'data:image/svg+xml;base64,' + btoa(rakhiSvgs[pos.type]);
+                        img.onload = () => {
+                            ctx.save();
+                            ctx.translate(pos.x, pos.y);
+                            ctx.rotate(pos.rotate * Math.PI / 180);
+                            ctx.drawImage(img, -25, -25, 50, 50);
+                            ctx.restore();
+                            imagesLoaded++;
+                            if (imagesLoaded === totalImages) {
+                                drawTextAndDownload();
+                            }
+                        };
+                    });
+                };
+            });
+        };
+
+        // --- Global App Functionality ---
+        const handleMusicToggle = async () => {
+            if (!musicSynth) {
+                musicSynth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: "sine" } }).toDestination();
+                const melody = [{ note: 'C4', duration: '4n' }, { note: 'E4', duration: '4n' }, { note: 'G4', duration: '4n' }, { note: 'E4', duration: '4n' }, { note: 'C4', duration: '4n' }];
+                musicPart = new Tone.Part((time, value) => {
+                    musicSynth.triggerAttackRelease(value.note, value.duration, time);
+                }, melody).start(0);
+                musicPart.loop = true;
+                musicPart.loopEnd = '2m';
+            }
+            const musicIcon = document.getElementById('music-icon');
+            const pauseIcon = document.getElementById('pause-icon');
+            if (isMusicPlaying) {
+                Tone.Transport.stop();
+                isMusicPlaying = false;
+                musicIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            } else {
+                await Tone.start();
+                Tone.Transport.start();
+                isMusicPlaying = true;
+                musicIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            }
+        };
+
+        const handleDarkModeToggle = () => {
+            isDarkMode = !isDarkMode;
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            const moonIcon = document.getElementById('moon-icon');
+            const sunIcon = document.getElementById('sun-icon');
+            if (isDarkMode) {
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+            } else {
+                moonIcon.classList.remove('hidden');
+                sunIcon.classList.add('hidden');
+            }
+        };
+        
+        // Initial setup and event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            initPage();
+            
+            document.getElementById('music-toggle-btn').addEventListener('click', handleMusicToggle);
+            document.getElementById('dark-mode-toggle-btn').addEventListener('click', handleDarkModeToggle);
+            
+            const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            mobileNavToggle.addEventListener('click', () => {
+                mobileNav.classList.toggle('hidden');
+                menuIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.add('hidden');
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

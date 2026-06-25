@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Healthcare Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for animations and font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light gray background */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top for longer content */
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* More rounded corners */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Softer shadow */
+            padding: 2.5rem; /* Increased padding */
+            text-align: center;
+            opacity: 0; /* Hidden initially for fade-in */
+            transform: translateY(20px); /* Slightly below for slide-up */
+            animation: fadeInSlideUp 0.7s ease-out forwards;
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            min-height: 200px; /* Ensure consistent height for sections */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Align content to top */
+            align-items: center;
+            padding-top: 1rem;
+        }
+
+        .section-fade-out {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .section-fade-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .option-button, .btn-primary, .btn-secondary, .doctor-card {
+            transition: all 0.3s ease;
+        }
+
+        .option-button:hover, .btn-primary:hover, .btn-secondary:hover, .doctor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-button.selected {
+            background-color: #6366f1; /* Indigo 500 */
+            color: white;
+            border-color: #6366f1;
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background-color: #e0e7ff; /* Indigo 100 */
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #4f46e5; /* Indigo 600 */
+            border-radius: 9999px;
+            transition: width 0.4s ease-in-out;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            text-align: left;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .close-button:hover {
+            color: #1f2937;
+        }
+
+        .btn-primary {
+            @apply px-8 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50;
+        }
+
+        .btn-secondary {
+            @apply px-6 py-2 bg-gray-200 text-gray-800 font-semibold rounded-full shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50;
+        }
+
+        /* Health Dashboard Chart Placeholder */
+        .chart-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: #e2e8f0; /* Light blue-gray */
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b; /* Slate 500 */
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-5">
+
+    <div id="mainContainer" class="main-container">
+        <h1 class="text-4xl font-bold text-gray-800 mb-6">Smart Healthcare Portal</h1>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="section">
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6">Patient Login</h2>
+            <div class="w-full max-w-sm space-y-4">
+                <input type="text" id="loginUsername" placeholder="Username" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="password" id="loginPassword" placeholder="Password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                <button id="loginBtn" class="btn-primary w-full">Login</button>
+                <p id="loginMessage" class="text-red-500 text-sm mt-2 hidden">Invalid username or password.</p>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Section -->
+        <div id="dashboardSection" class="section hidden section-fade-out">
+            <div class="flex justify-between items-center w-full mb-6">
+                <h2 class="text-3xl font-bold text-indigo-600">Welcome, <span id="patientName"></span>!</h2>
+                <button id="logoutBtn" class="btn-secondary">Logout</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md flex flex-col items-center justify-center cursor-pointer hover:bg-gray-100" id="bookAppointmentCard">
+                    <span class="text-5xl mb-2">📅</span>
+                    <p class="text-xl font-semibold text-gray-800">Book Appointment</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md flex flex-col items-center justify-center cursor-pointer hover:bg-gray-100" id="symptomCheckerCard">
+                    <span class="text-5xl mb-2">🧠</span>
+                    <p class="text-xl font-semibold text-gray-800">Symptom Checker</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md flex flex-col items-center justify-center cursor-pointer hover:bg-gray-100" id="reportsCard">
+                    <span class="text-5xl mb-2">📄</span>
+                    <p class="text-xl font-semibold text-gray-800">My Reports</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md flex flex-col items-center justify-center cursor-pointer hover:bg-gray-100" id="medicationReminderCard">
+                    <span class="text-5xl mb-2">💊</span>
+                    <p class="text-xl font-semibold text-gray-800">Medication Reminders</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md flex flex-col items-center justify-center cursor-pointer hover:bg-gray-100" id="healthDashboardCard">
+                    <span class="text-5xl mb-2">📈</span>
+                    <p class="text-xl font-semibold text-gray-800">Health Dashboard</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md flex flex-col items-center justify-center cursor-pointer hover:bg-gray-100" id="adminPanelCard">
+                    <span class="text-5xl mb-2">⚙️</span>
+                    <p class="text-xl font-semibold text-gray-800">Admin Panel (Placeholder)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Appointment Section -->
+        <div id="appointmentSection" class="section hidden section-fade-out">
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6">Book Appointment</h2>
+            <button id="backToDashboardFromAppointment" class="btn-secondary self-start mb-4">← Back to Dashboard</button>
+
+            <div class="w-full mb-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Available Doctors:</h3>
+                <div id="doctorList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Doctor cards will be loaded here -->
+                </div>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Your Upcoming Appointments:</h3>
+            <div id="upcomingAppointments" class="w-full text-left space-y-3">
+                <!-- Upcoming appointments will be loaded here -->
+                <p id="noAppointmentsMessage" class="text-gray-500 italic">No upcoming appointments.</p>
+            </div>
+        </div>
+
+        <!-- AI Symptom Checker Section -->
+        <div id="symptomCheckerSection" class="section hidden section-fade-out">
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6">AI Symptom Checker</h2>
+            <button id="backToDashboardFromSymptom" class="btn-secondary self-start mb-4">← Back to Dashboard</button>
+
+            <div class="progress-bar-container w-full">
+                <div id="symptomProgressBar" class="progress-bar"></div>
+            </div>
+            <div id="symptomQuestionContent" class="w-full">
+                <!-- Symptom checker questions will be loaded here -->
+            </div>
+            <div id="symptomResult" class="hidden w-full text-left mt-6 p-6 bg-blue-50 rounded-xl shadow-md">
+                <h3 class="text-2xl font-bold text-blue-700 mb-3">Possible Condition: <span id="suggestedCondition"></span></h3>
+                <p id="conditionDescription" class="text-gray-700"></p>
+                <button id="retakeSymptomQuizBtn" class="btn-primary mt-6">Retake Symptom Quiz</button>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reportsSection" class="section hidden section-fade-out">
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6">My Reports</h2>
+            <button id="backToDashboardFromReports" class="btn-secondary self-start mb-4">← Back to Dashboard</button>
+
+            <div class="w-full max-w-md space-y-4 mb-6">
+                <input type="file" id="reportUploadInput" accept="image/*,.pdf" class="w-full p-3 border border-gray-300 rounded-lg">
+                <button id="uploadReportBtn" class="btn-primary w-full">Upload Report</button>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Uploaded Reports:</h3>
+            <div id="uploadedReportsList" class="w-full text-left space-y-3">
+                <!-- Uploaded reports will be listed here -->
+                <p id="noReportsMessage" class="text-gray-500 italic">No reports uploaded yet.</p>
+            </div>
+        </div>
+
+        <!-- Medication Reminder Section -->
+        <div id="medicationReminderSection" class="section hidden section-fade-out">
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6">Medication Reminders</h2>
+            <button id="backToDashboardFromMedication" class="btn-secondary self-start mb-4">← Back to Dashboard</button>
+
+            <div class="w-full max-w-md space-y-4 mb-6">
+                <input type="text" id="medicationName" placeholder="Medication Name" class="w-full p-3 border border-gray-300 rounded-lg">
+                <input type="text" id="medicationDosage" placeholder="Dosage (e.g., 1 pill)" class="w-full p-3 border border-gray-300 rounded-lg">
+                <input type="time" id="medicationTime" class="w-full p-3 border border-gray-300 rounded-lg">
+                <button id="addMedicationBtn" class="btn-primary w-full">Add Reminder</button>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Your Reminders:</h3>
+            <div id="medicationRemindersList" class="w-full text-left space-y-3">
+                <!-- Medication reminders will be listed here -->
+                <p id="noRemindersMessage" class="text-gray-500 italic">No medication reminders set.</p>
+            </div>
+        </div>
+
+        <!-- Health Dashboard Section -->
+        <div id="healthDashboardSection" class="section hidden section-fade-out">
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6">Your Health Dashboard</h2>
+            <button id="backToDashboardFromHealth" class="btn-secondary self-start mb-4">← Back to Dashboard</button>
+
+            <div class="w-full text-left space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Metrics:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg shadow-sm">
+                            <p class="text-gray-600">Last Blood Pressure:</p>
+                            <p class="text-lg font-bold text-blue-700">120/80 mmHg</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg shadow-sm">
+                            <p class="text-gray-600">Last Blood Sugar:</p>
+                            <p class="text-lg font-bold text-green-700">95 mg/dL</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg shadow-sm">
+                            <p class="text-gray-600">Weight:</p>
+                            <p class="text-lg font-bold text-yellow-700">70 kg</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg shadow-sm">
+                            <p class="text-gray-600">BMI:</p>
+                            <p class="text-lg font-bold text-purple-700">22.5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Health Trends:</h3>
+                    <div class="chart-placeholder">
+                        [Placeholder for Health Chart]
+                    </div>
+                    <p class="text-gray-500 text-sm mt-2">Charts would dynamically display here with a charting library (e.g., Chart.js).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel Placeholder Section -->
+        <div id="adminPanelSection" class="section hidden section-fade-out">
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6">Admin Panel</h2>
+            <button id="backToDashboardFromAdmin" class="btn-secondary self-start mb-4">← Back to Dashboard</button>
+            <p class="text-gray-700 text-lg">
+                This section would typically be for doctor profile management, user management, and other administrative tasks.
+                <br>
+                **Note:** This functionality requires a backend database and server-side logic, which is beyond the scope of a frontend-only application.
+            </p>
+            <div class="mt-6 p-6 bg-red-50 rounded-xl shadow-md text-red-700">
+                <p class="font-semibold">Backend Required!</p>
+                <p class="text-sm">Features like doctor profile management, secure user authentication, and persistent data storage need a server-side implementation (e.g., Node.js, Python, PHP) and a database (e.g., MongoDB, PostgreSQL, Firebase).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Appointment Booking Modal -->
+    <div id="appointmentModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-button" id="closeAppointmentModalBtn">&times;</button>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Book Appointment with <span id="modalDoctorName"></span></h3>
+            <div class="space-y-4">
+                <div>
+                    <label for="appointmentDate" class="block text-gray-700 text-sm font-semibold mb-1">Select Date:</label>
+                    <input type="date" id="appointmentDate" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="appointmentTime" class="block text-gray-700 text-sm font-semibold mb-1">Select Time Slot:</label>
+                    <select id="appointmentTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="">-- Select a Time --</option>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                    </select>
+                </div>
+                <button id="confirmAppointmentBtn" class="btn-primary w-full">Confirm Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Viewer Modal -->
+    <div id="reportViewerModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-button" id="closeReportViewerModalBtn">&times;</button>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">View Report: <span id="viewerReportName"></span></h3>
+            <div id="reportContent" class="w-full h-80 bg-gray-100 flex items-center justify-center rounded-lg overflow-hidden">
+                <!-- Image or PDF viewer placeholder -->
+                <p class="text-gray-500 italic">Report content would display here.</p>
+            </div>
+            <p class="text-gray-600 text-sm mt-3">Note: For a real application, this would embed an image or a PDF viewer.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- DOM Elements ---
+        const loginSection = document.getElementById('loginSection');
+        const loginUsername = document.getElementById('loginUsername');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginMessage = document.getElementById('loginMessage');
+
+        const dashboardSection = document.getElementById('dashboardSection');
+        const patientNameSpan = document.getElementById('patientName');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        const bookAppointmentCard = document.getElementById('bookAppointmentCard');
+        const symptomCheckerCard = document.getElementById('symptomCheckerCard');
+        const reportsCard = document.getElementById('reportsCard');
+        const medicationReminderCard = document.getElementById('medicationReminderCard');
+        const healthDashboardCard = document.getElementById('healthDashboardCard');
+        const adminPanelCard = document.getElementById('adminPanelCard');
+
+        // Sections
+        const appointmentSection = document.getElementById('appointmentSection');
+        const backToDashboardFromAppointment = document.getElementById('backToDashboardFromAppointment');
+        const doctorList = document.getElementById('doctorList');
+        const upcomingAppointmentsList = document.getElementById('upcomingAppointments');
+        const noAppointmentsMessage = document.getElementById('noAppointmentsMessage');
+
+        const symptomCheckerSection = document.getElementById('symptomCheckerSection');
+        const backToDashboardFromSymptom = document.getElementById('backToDashboardFromSymptom');
+        const symptomProgressBar = document.getElementById('symptomProgressBar');
+        const symptomQuestionContent = document.getElementById('symptomQuestionContent');
+        const symptomResultDiv = document.getElementById('symptomResult');
+        const suggestedConditionSpan = document.getElementById('suggestedCondition');
+        const conditionDescriptionP = document.getElementById('conditionDescription');
+        const retakeSymptomQuizBtn = document.getElementById('retakeSymptomQuizBtn');
+
+        const reportsSection = document.getElementById('reportsSection');
+        const backToDashboardFromReports = document.getElementById('backToDashboardFromReports');
+        const reportUploadInput = document.getElementById('reportUploadInput');
+        const uploadReportBtn = document.getElementById('uploadReportBtn');
+        const uploadedReportsList = document.getElementById('uploadedReportsList');
+        const noReportsMessage = document.getElementById('noReportsMessage');
+
+        const medicationReminderSection = document.getElementById('medicationReminderSection');
+        const backToDashboardFromMedication = document.getElementById('backToDashboardFromMedication');
+        const medicationNameInput = document.getElementById('medicationName');
+        const medicationDosageInput = document.getElementById('medicationDosage');
+        const medicationTimeInput = document.getElementById('medicationTime');
+        const addMedicationBtn = document.getElementById('addMedicationBtn');
+        const medicationRemindersList = document.getElementById('medicationRemindersList');
+        const noRemindersMessage = document.getElementById('noRemindersMessage');
+
+        const healthDashboardSection = document.getElementById('healthDashboardSection');
+        const backToDashboardFromHealth = document.getElementById('backToDashboardFromHealth');
+
+        const adminPanelSection = document.getElementById('adminPanelSection');
+        const backToDashboardFromAdmin = document.getElementById('backToDashboardFromAdmin');
+
+        // Modals
+        const appointmentModal = document.getElementById('appointmentModal');
+        const closeModalBtn = document.getElementById('closeAppointmentModalBtn');
+        const modalDoctorName = document.getElementById('modalDoctorName');
+        const appointmentDateInput = document.getElementById('appointmentDate');
+        const appointmentTimeSelect = document.getElementById('appointmentTime');
+        const confirmAppointmentBtn = document.getElementById('confirmAppointmentBtn');
+
+        const reportViewerModal = document.getElementById('reportViewerModal');
+        const closeReportViewerModalBtn = document.getElementById('closeReportViewerModalBtn');
+        const viewerReportName = document.getElementById('viewerReportName');
+        const reportContentDiv = document.getElementById('reportContent');
+
+        // --- Data (Simulated Backend/DB) ---
+        const patients = [
+            { username: 'patient1', password: 'password123', name: 'Alice Smith' }
+        ];
+
+        const doctors = [
+            { id: 'doc1', name: 'Dr. Emily White', specialization: 'General Physician', availability: ['Mon', 'Wed', 'Fri'] },
+            { id: 'doc2', name: 'Dr. John Davis', specialization: 'Pediatrician', availability: ['Tue', 'Thu'] },
+            { id: 'doc3', name: 'Dr. Sarah Lee', specialization: 'Dermatologist', availability: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] }
+        ];
+
+        const symptomQuestions = [
+            {
+                question: "What is your primary symptom?",
+                options: [
+                    { text: "Fever", scores: { flu: 2, cold: 1 } },
+                    { text: "Cough", scores: { cold: 2, flu: 1, bronchitis: 1 } },
+                    { text: "Headache", scores: { flu: 1, migraine: 2 } },
+                    { text: "Skin Rash", scores: { allergy: 2, eczema: 1 } },
+                    { text: "Stomach Pain", scores: { foodPoisoning: 2, indigestion: 1 } }
+                ]
+            },
+            {
+                question: "How long have you been experiencing this symptom?",
+                options: [
+                    { text: "Less than 24 hours", scores: { acute: 2 } },
+                    { text: "1-3 days", scores: { acute: 1, subacute: 1 } },
+                    { text: "More than 3 days", scores: { chronic: 1, subacute: 1 } }
+                ]
+            },
+            {
+                question: "Do you have any other symptoms?",
+                options: [
+                    { text: "Body aches and fatigue", scores: { flu: 2 } },
+                    { text: "Runny nose and sneezing", scores: { cold: 2 } },
+                    { text: "Nausea or vomiting", scores: { foodPoisoning: 2 } },
+                    { text: "Itching and redness", scores: { allergy: 1, eczema: 1 } },
+                    { text: "None of the above", scores: {} }
+                ]
+            }
+        ];
+
+        const possibleConditions = {
+            "flu": {
+                name: "Flu (Influenza)",
+                description: "Influenza is a viral infection that attacks your respiratory system. Common symptoms include fever, body aches, headache, and fatigue. Rest and hydration are key."
+            },
+            "cold": {
+                name: "Common Cold",
+                description: "A viral infection of your nose and throat. Symptoms often include runny nose, sneezing, cough, and sore throat. Usually mild and resolves on its own."
+            },
+            "migraine": {
+                name: "Migraine Headache",
+                description: "A severe headache accompanied by throbbing pain or a pulsing sensation, usually on one side of the head. It's often accompanied by nausea, vomiting, and extreme sensitivity to light and sound."
+            },
+            "allergy": {
+                name: "Allergic Reaction",
+                description: "Your immune system overreacts to a foreign substance. Symptoms can include skin rashes, itching, sneezing, or swelling. Identifying the allergen is important."
+            },
+            "foodPoisoning": {
+                name: "Food Poisoning",
+                description: "Illness caused by eating contaminated food. Common symptoms are nausea, vomiting, diarrhea, and stomach cramps. Stay hydrated and seek medical advice if severe."
+            },
+            "bronchitis": {
+                name: "Bronchitis",
+                description: "Inflammation of the lining of your bronchial tubes, which carry air to and from your lungs. Symptoms include a cough, mucus production, fatigue, shortness of breath, and chest discomfort."
+            },
+            "eczema": {
+                name: "Eczema (Atopic Dermatitis)",
+                description: "A condition that causes your skin to become dry, itchy, and inflamed. It's common in children but can occur at any age. It's a long-lasting (chronic) condition that may flare periodically."
+            },
+            "indigestion": {
+                name: "Indigestion (Dyspepsia)",
+                description: "Indigestion is a general term that describes discomfort in your upper abdomen. It's not a disease, but rather a group of symptoms, including bloating, nausea, and stomach pain."
+            },
+            // Default/fallback if no strong match
+            "unknown": {
+                name: "General Discomfort",
+                description: "Your symptoms suggest general discomfort. If symptoms persist or worsen, please consult a doctor for a proper diagnosis."
+            }
+        };
+
+
+        // --- Global State ---
+        let currentUser = null;
+        let currentSymptomQuestionIndex = 0;
+        let symptomScores = {};
+        let selectedSymptomOption = null;
+        let selectedDoctorForAppointment = null;
+
+        // --- Local Storage Keys ---
+        const LS_KEY_LOGGED_IN_USER = 'loggedInHealthcareUser';
+        const LS_KEY_APPOINTMENTS = 'healthcareAppointments';
+        const LS_KEY_REPORTS = 'healthcareReports';
+        const LS_KEY_MEDICATIONS = 'healthcareMedications';
+
+        // --- Helper Functions ---
+
+        /**
+         * Shows a specific section and hides all others.
+         * Applies fade-out/fade-in animations.
+         * @param {HTMLElement} sectionToShow - The section to make visible.
+         */
+        function showSection(sectionToShow) {
+            const allSections = document.querySelectorAll('.section');
+            allSections.forEach(section => {
+                if (section !== sectionToShow) {
+                    section.classList.add('hidden', 'section-fade-out');
+                    section.classList.remove('section-fade-in');
+                }
+            });
+
+            // Delay showing the target section to allow fade-out animation to start
+            setTimeout(() => {
+                sectionToShow.classList.remove('hidden', 'section-fade-out');
+                sectionToShow.classList.add('section-fade-in');
+            }, 100); // Small delay
+        }
+
+        /**
+         * Shows a modal overlay.
+         * @param {HTMLElement} modal - The modal element to show.
+         */
+        function showModal(modal) {
+            modal.classList.add('show');
+        }
+
+        /**
+         * Hides a modal overlay.
+         * @param {HTMLElement} modal - The modal element to hide.
+         */
+        function hideModal(modal) {
+            modal.classList.remove('show');
+        }
+
+        /**
+         * Saves data to LocalStorage.
+         * @param {string} key - The key for LocalStorage.
+         * @param {any} data - The data to save.
+         */
+        function saveToLocalStorage(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (e) {
+                console.error(`Error saving to LocalStorage for key "${key}":`, e);
+            }
+        }
+
+        /**
+         * Loads data from LocalStorage.
+         * @param {string} key - The key for LocalStorage.
+         * @param {any} defaultValue - The default value if data is not found.
+         * @returns {any} The loaded data or default value.
+         */
+        function loadFromLocalStorage(key, defaultValue) {
+            try {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : defaultValue;
+            } catch (e) {
+                console.error(`Error loading from LocalStorage for key "${key}":`, e);
+                return defaultValue;
+            }
+        }
+
+        // --- Login/Logout Logic ---
+        function handleLogin() {
+            const username = loginUsername.value.trim();
+            const password = loginPassword.value.trim();
+
+            const foundPatient = patients.find(p => p.username === username && p.password === password);
+
+            if (foundPatient) {
+                currentUser = foundPatient;
+                saveToLocalStorage(LS_KEY_LOGGED_IN_USER, currentUser);
+                patientNameSpan.textContent = currentUser.name;
+                loginMessage.classList.add('hidden');
+                showSection(dashboardSection);
+            } else {
+                loginMessage.classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem(LS_KEY_LOGGED_IN_USER);
+            showSection(loginSection);
+            loginUsername.value = '';
+            loginPassword.value = '';
+            loginMessage.classList.add('hidden');
+        }
+
+        function checkLoginStatus() {
+            const savedUser = loadFromLocalStorage(LS_KEY_LOGGED_IN_USER, null);
+            if (savedUser) {
+                currentUser = savedUser;
+                patientNameSpan.textContent = currentUser.name;
+                showSection(dashboardSection);
+            } else {
+                showSection(loginSection);
+            }
+        }
+
+        // --- Dashboard Navigation ---
+        bookAppointmentCard.addEventListener('click', () => {
+            showSection(appointmentSection);
+            renderDoctors();
+            renderUpcomingAppointments();
+        });
+        symptomCheckerCard.addEventListener('click', () => {
+            showSection(symptomCheckerSection);
+            resetSymptomChecker();
+            loadSymptomQuestion();
+        });
+        reportsCard.addEventListener('click', () => {
+            showSection(reportsSection);
+            renderUploadedReports();
+        });
+        medicationReminderCard.addEventListener('click', () => {
+            showSection(medicationReminderSection);
+            renderMedicationReminders();
+        });
+        healthDashboardCard.addEventListener('click', () => {
+            showSection(healthDashboardSection);
+            // Health dashboard content is mostly static for this demo.
+            // In a real app, charts would be rendered here.
+        });
+        adminPanelCard.addEventListener('click', () => {
+            showSection(adminPanelSection);
+        });
+
+        // Back to Dashboard buttons
+        document.querySelectorAll('[id^="backToDashboardFrom"]').forEach(btn => {
+            btn.addEventListener('click', () => showSection(dashboardSection));
+        });
+
+        // --- Appointment Booking Logic ---
+        function renderDoctors() {
+            doctorList.innerHTML = '';
+            doctors.forEach(doctor => {
+                const doctorCard = document.createElement('div');
+                doctorCard.className = 'doctor-card bg-white p-4 rounded-lg shadow-sm text-left cursor-pointer hover:bg-indigo-50';
+                doctorCard.innerHTML = `
+                    <h4 class="text-lg font-semibold text-gray-800">${doctor.name}</h4>
+                    <p class="text-gray-600 text-sm">${doctor.specialization}</p>
+                    <p class="text-gray-500 text-xs">Availability: ${doctor.availability.join(', ')}</p>
+                    <button class="btn-primary mt-3 text-sm px-4 py-2" data-doctor-id="${doctor.id}">Book</button>
+                `;
+                doctorCard.querySelector('button').addEventListener('click', (e) => {
+                    selectedDoctorForAppointment = doctors.find(d => d.id === e.target.dataset.doctorId);
+                    if (selectedDoctorForAppointment) {
+                        modalDoctorName.textContent = selectedDoctorForAppointment.name;
+                        appointmentDateInput.value = ''; // Clear previous selection
+                        appointmentTimeSelect.value = ''; // Clear previous selection
+                        showModal(appointmentModal);
+                    }
+                });
+                doctorList.appendChild(doctorCard);
+            });
+        }
+
+        function renderUpcomingAppointments() {
+            const appointments = loadFromLocalStorage(LS_KEY_APPOINTMENTS, []);
+            upcomingAppointmentsList.innerHTML = '';
+            if (appointments.length === 0) {
+                noAppointmentsMessage.classList.remove('hidden');
+            } else {
+                noAppointmentsMessage.classList.add('hidden');
+                appointments.forEach(appt => {
+                    const apptDiv = document.createElement('div');
+                    apptDiv.className = 'bg-blue-50 p-3 rounded-lg shadow-sm flex justify-between items-center';
+                    apptDiv.innerHTML = `
+                        <div>
+                            <p class="font-semibold text-blue-800">${appt.doctorName}</p>
+                            <p class="text-sm text-gray-700">${appt.date} at ${appt.time}</p>
+                        </div>
+                        <button class="btn-secondary text-sm px-3 py-1" data-appt-id="${appt.id}">Cancel</button>
+                    `;
+                    apptDiv.querySelector('button').addEventListener('click', (e) => cancelAppointment(e.target.dataset.apptId));
+                    upcomingAppointmentsList.appendChild(apptDiv);
+                });
+            }
+        }
+
+        function cancelAppointment(id) {
+            let appointments = loadFromLocalStorage(LS_KEY_APPOINTMENTS, []);
+            appointments = appointments.filter(appt => appt.id !== id);
+            saveToLocalStorage(LS_KEY_APPOINTMENTS, appointments);
+            renderUpcomingAppointments();
+        }
+
+        confirmAppointmentBtn.addEventListener('click', () => {
+            const date = appointmentDateInput.value;
+            const time = appointmentTimeSelect.value;
+
+            if (!date || !time || !selectedDoctorForAppointment) {
+                alert("Please select a date and time, and ensure a doctor is selected.");
+                return;
+            }
+
+            const newAppointment = {
+                id: Date.now().toString(), // Simple unique ID
+                patientUsername: currentUser.username,
+                doctorName: selectedDoctorForAppointment.name,
+                date: date,
+                time: time
+            };
+
+            const appointments = loadFromLocalStorage(LS_KEY_APPOINTMENTS, []);
+            appointments.push(newAppointment);
+            saveToLocalStorage(LS_KEY_APPOINTMENTS, appointments);
+
+            hideModal(appointmentModal);
+            renderUpcomingAppointments();
+            alert(`Appointment booked with ${selectedDoctorForAppointment.name} on ${date} at ${time}.`);
+        });
+
+        closeModalBtn.addEventListener('click', () => hideModal(appointmentModal));
+        appointmentModal.addEventListener('click', (e) => {
+            if (e.target === appointmentModal) hideModal(appointmentModal);
+        });
+
+        // --- AI Symptom Checker Logic ---
+        function resetSymptomChecker() {
+            currentSymptomQuestionIndex = 0;
+            symptomScores = { flu: 0, cold: 0, migraine: 0, allergy: 0, foodPoisoning: 0, bronchitis: 0, eczema: 0, indigestion: 0 };
+            selectedSymptomOption = null;
+            symptomResultDiv.classList.add('hidden');
+        }
+
+        function loadSymptomQuestion() {
+            if (currentSymptomQuestionIndex < symptomQuestions.length) {
+                symptomQuestionContent.classList.add('section-fade-out');
+                symptomQuestionContent.classList.remove('section-fade-in');
+
+                setTimeout(() => {
+                    const q = symptomQuestions[currentSymptomQuestionIndex];
+                    symptomQuestionContent.innerHTML = `
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">${q.question}</h3>
+                        <div class="flex flex-col space-y-4 w-full">
+                            ${q.options.map((option, index) => `
+                                <button
+                                    class="option-button w-full py-3 px-6 bg-gray-50 text-gray-700 rounded-xl border border-gray-200 text-lg font-medium shadow-sm hover:bg-indigo-50 hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50"
+                                    data-option-index="${index}"
+                                >
+                                    ${option.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <button id="nextSymptomQuestionBtn" class="btn-primary mt-8 opacity-50 cursor-not-allowed" disabled>
+                            Next
+                        </button>
+                    `;
+
+                    selectedSymptomOption = null;
+                    document.querySelectorAll('#symptomQuestionContent .option-button').forEach(button => {
+                        button.addEventListener('click', handleSymptomOptionClick);
+                    });
+                    document.getElementById('nextSymptomQuestionBtn').addEventListener('click', handleNextSymptomQuestion);
+                    updateSymptomProgressBar();
+
+                    symptomQuestionContent.classList.remove('section-fade-out');
+                    symptomQuestionContent.classList.add('section-fade-in');
+                }, 500);
+            } else {
+                showSymptomResult();
+            }
+        }
+
+        function handleSymptomOptionClick(event) {
+            if (selectedSymptomOption) {
+                selectedSymptomOption.classList.remove('selected');
+            }
+            const clickedButton = event.target;
+            clickedButton.classList.add('selected');
+            selectedSymptomOption = clickedButton;
+
+            const nextButton = document.getElementById('nextSymptomQuestionBtn');
+            nextButton.disabled = false;
+            nextButton.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        function handleNextSymptomQuestion() {
+            if (!selectedSymptomOption) return;
+
+            const optionIndex = parseInt(selectedSymptomOption.dataset.optionIndex);
+            const selectedScores = symptomQuestions[currentSymptomQuestionIndex].options[optionIndex].scores;
+
+            for (const condition in selectedScores) {
+                symptomScores[condition] += selectedScores[condition];
+            }
+
+            currentSymptomQuestionIndex++;
+            loadSymptomQuestion();
+        }
+
+        function updateSymptomProgressBar() {
+            const progress = (currentSymptomQuestionIndex / symptomQuestions.length) * 100;
+            symptomProgressBar.style.width = `${progress}%`;
+        }
+
+        function showSymptomResult() {
+            symptomQuestionContent.classList.add('section-fade-out');
+            setTimeout(() => {
+                symptomQuestionContent.classList.add('hidden');
+                symptomResultDiv.classList.remove('hidden');
+                symptomResultDiv.classList.add('section-fade-in');
+
+                let maxScore = -1;
+                let suggestedConditionKey = "unknown";
+
+                for (const condition in symptomScores) {
+                    if (symptomScores[condition] > maxScore) {
+                        maxScore = symptomScores[condition];
+                        suggestedConditionKey = condition;
+                    }
+                }
+
+                const result = possibleConditions[suggestedConditionKey] || possibleConditions["unknown"];
+                suggestedConditionSpan.textContent = result.name;
+                conditionDescriptionP.textContent = result.description;
+            }, 500);
+        }
+
+        retakeSymptomQuizBtn.addEventListener('click', () => {
+            symptomResultDiv.classList.add('section-fade-out');
+            setTimeout(() => {
+                symptomResultDiv.classList.add('hidden');
+                resetSymptomChecker();
+                loadSymptomQuestion();
+            }, 500);
+        });
+
+        // --- Reports Logic ---
+        function renderUploadedReports() {
+            const reports = loadFromLocalStorage(LS_KEY_REPORTS, []);
+            uploadedReportsList.innerHTML = '';
+            if (reports.length === 0) {
+                noReportsMessage.classList.remove('hidden');
+            } else {
+                noReportsMessage.classList.add('hidden');
+                reports.forEach(report => {
+                    const reportDiv = document.createElement('div');
+                    reportDiv.className = 'bg-gray-50 p-3 rounded-lg shadow-sm flex justify-between items-center';
+                    reportDiv.innerHTML = `
+                        <div>
+                            <p class="font-semibold text-gray-800">${report.name}</p>
+                            <p class="text-sm text-gray-600">${report.type} - Uploaded on ${new Date(report.date).toLocaleDateString()}</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="btn-secondary text-sm px-3 py-1" data-report-name="${report.name}" data-report-type="${report.type}">View</button>
+                            <button class="btn-secondary text-sm px-3 py-1 bg-red-100 text-red-700 hover:bg-red-200" data-report-id="${report.id}">Delete</button>
+                        </div>
+                    `;
+                    reportDiv.querySelector('[data-report-name]').addEventListener('click', (e) => viewReport(e.target.dataset.reportName, e.target.dataset.reportType));
+                    reportDiv.querySelector('[data-report-id]').addEventListener('click', (e) => deleteReport(e.target.dataset.reportId));
+                    uploadedReportsList.appendChild(reportDiv);
+                });
+            }
+        }
+
+        uploadReportBtn.addEventListener('click', () => {
+            const file = reportUploadInput.files[0];
+            if (file) {
+                const newReport = {
+                    id: Date.now().toString(),
+                    name: file.name,
+                    type: file.type,
+                    date: new Date().toISOString()
+                };
+                const reports = loadFromLocalStorage(LS_KEY_REPORTS, []);
+                reports.push(newReport);
+                saveToLocalStorage(LS_KEY_REPORTS, reports);
+                renderUploadedReports();
+                reportUploadInput.value = ''; // Clear file input
+                alert(`Report "${file.name}" uploaded successfully (simulated).`);
+            } else {
+                alert("Please select a file to upload.");
+            }
+        });
+
+        function viewReport(name, type) {
+            viewerReportName.textContent = name;
+            reportContentDiv.innerHTML = `<p class="text-gray-500 italic">Viewing simulated ${type} file: ${name}</p>`;
+            showModal(reportViewerModal);
+        }
+
+        function deleteReport(id) {
+            let reports = loadFromLocalStorage(LS_KEY_REPORTS, []);
+            reports = reports.filter(report => report.id !== id);
+            saveToLocalStorage(LS_KEY_REPORTS, reports);
+            renderUploadedReports();
+        }
+
+        closeReportViewerModalBtn.addEventListener('click', () => hideModal(reportViewerModal));
+        reportViewerModal.addEventListener('click', (e) => {
+            if (e.target === reportViewerModal) hideModal(reportViewerModal);
+        });
+
+        // --- Medication Reminder Logic ---
+        function renderMedicationReminders() {
+            const medications = loadFromLocalStorage(LS_KEY_MEDICATIONS, []);
+            medicationRemindersList.innerHTML = '';
+            if (medications.length === 0) {
+                noRemindersMessage.classList.remove('hidden');
+            } else {
+                noRemindersMessage.classList.add('hidden');
+                medications.forEach(med => {
+                    const medDiv = document.createElement('div');
+                    medDiv.className = 'bg-green-50 p-3 rounded-lg shadow-sm flex justify-between items-center';
+                    medDiv.innerHTML = `
+                        <div>
+                            <p class="font-semibold text-green-800">${med.name} - ${med.dosage}</p>
+                            <p class="text-sm text-gray-700">Reminder at: ${med.time}</p>
+                        </div>
+                        <button class="btn-secondary text-sm px-3 py-1 bg-red-100 text-red-700 hover:bg-red-200" data-med-id="${med.id}">Delete</button>
+                    `;
+                    medDiv.querySelector('button').addEventListener('click', (e) => deleteMedicationReminder(e.target.dataset.medId));
+                    medicationRemindersList.appendChild(medDiv);
+                });
+            }
+        }
+
+        addMedicationBtn.addEventListener('click', () => {
+            const name = medicationNameInput.value.trim();
+            const dosage = medicationDosageInput.value.trim();
+            const time = medicationTimeInput.value;
+
+            if (!name || !dosage || !time) {
+                alert("Please fill in all fields for the medication reminder.");
+                return;
+            }
+
+            const newMedication = {
+                id: Date.now().toString(),
+                name: name,
+                dosage: dosage,
+                time: time
+            };
+
+            const medications = loadFromLocalStorage(LS_KEY_MEDICATIONS, []);
+            medications.push(newMedication);
+            saveToLocalStorage(LS_KEY_MEDICATIONS, medications);
+            renderMedicationReminders();
+
+            medicationNameInput.value = '';
+            medicationDosageInput.value = '';
+            medicationTimeInput.value = '';
+            alert(`Reminder for "${name}" set for ${time}.`);
+        });
+
+        function deleteMedicationReminder(id) {
+            let medications = loadFromLocalStorage(LS_KEY_MEDICATIONS, []);
+            medications = medications.filter(med => med.id !== id);
+            saveToLocalStorage(LS_KEY_MEDICATIONS, medications);
+            renderMedicationReminders();
+        }
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+        // --- Login Event Listeners ---
+        loginBtn.addEventListener('click', handleLogin);
+        logoutBtn.addEventListener('click', handleLogout);
+        loginUsername.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleLogin(); });
+        loginPassword.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleLogin(); });
+    </script>
+</body>
+</html>
+
+<!-- username:- patient1 -->
+<!-- password:- password123 -->

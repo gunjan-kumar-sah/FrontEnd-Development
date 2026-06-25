@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+</head>
+<style>
+  body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background: #f4f4f4;
+  color: #333;
+}
+
+.hero {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero span {
+  color: #00bcd4;
+}
+
+.btn {
+  background: #00bcd4;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+}
+
+section {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.skills-container span {
+  display: inline-block;
+  background: #ddd;
+  margin: 5px;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.project-filters {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  margin: 0 5px;
+  padding: 8px 16px;
+  background: #eee;
+  border: none;
+  cursor: pointer;
+}
+
+.projects-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.project-card {
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  flex: 1 1 45%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+form input, form textarea {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+}
+
+form button {
+  background: #00bcd4;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.social-links a {
+  color: #00bcd4;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+</style>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1>Hello, I'm <span>Your Name</span></h1>
+    <p>Web Developer | JavaScript | React | Node.js</p>
+    <a href="#projects" class="btn">View Projects</a>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I’m a passionate web developer with experience in building web apps using HTML, CSS, JavaScript, and modern frameworks.
+    </p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>React</span>
+      <span>Node.js</span>
+      <span>MongoDB</span>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-filters">
+      <button class="filter-btn" onclick="filterProjects('all')">All</button>
+      <button class="filter-btn" onclick="filterProjects('frontend')">Frontend</button>
+      <button class="filter-btn" onclick="filterProjects('backend')">Backend</button>
+    </div>
+    <div class="projects-container">
+      <div class="project-card frontend">
+        <h3>Portfolio Website</h3>
+        <p>Built using HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="project-card backend">
+        <h3>REST API</h3>
+        <p>Node.js and Express-based API with MongoDB.</p>
+      </div>
+      <!-- Add more project cards here -->
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contact-form">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Your Name | Connect with me:</p>
+    <div class="social-links">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    function filterProjects(type) {
+  const cards = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    if (type === 'all' || card.classList.contains(type)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Contact form submission (dummy)
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  alert("Thanks for your message! I'll get back to you soon.");
+});
+
+  </script>
+</body>
+</html>
